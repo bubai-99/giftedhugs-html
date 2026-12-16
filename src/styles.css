@@ -135,4 +135,10 @@
   .mega-swap-tile { @apply animate-megaTile; animation-delay: .1s; }
   .swiper-pagination-bullet { @apply h-1.5 w-1.5 bg-current opacity-30 transition-all; }
   .swiper-pagination-bullet-active { @apply w-6 rounded-full opacity-100; }
+
+  /* BookMyShow-style banner: let neighbours peek past the swiper box and dim them */
+  .hero-swiper { overflow: visible; }
+  .hero-swiper .swiper-slide { height: auto; opacity: .45; transition: opacity .45s ease, transform .45s ease; }
+  .hero-swiper .swiper-slide-active { opacity: 1; }
+  .hero-dots { @apply flex items-center justify-center gap-1.5; }
 }

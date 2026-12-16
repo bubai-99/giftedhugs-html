@@ -1,10 +1,10 @@
 import Alpine from 'alpinejs'
 import collapse from '@alpinejs/collapse'
 import Swiper from 'swiper'
-import { Navigation, Pagination, Autoplay, EffectFade, FreeMode, Thumbs, A11y } from 'swiper/modules'
+import { Navigation, Pagination, Autoplay, FreeMode, Thumbs, A11y } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/pagination'
-import 'swiper/css/effect-fade'
+import 'swiper/css/navigation'
 import 'swiper/css/free-mode'
 import 'swiper/css/thumbs'
 import '@tabler/icons-webfont/dist/tabler-icons.min.css'
@@ -93,10 +93,18 @@ Alpine.data('hero', () => ({
     this.paint()
     this.$nextTick(() => {
       new Swiper(this.$refs.swiper, {
-        modules: [Autoplay, Pagination, EffectFade, A11y],
-        effect: 'fade', fadeEffect: { crossFade: true }, speed: 900, loop: true,
+        modules: [Autoplay, Pagination, Navigation, A11y],
+        // BookMyShow-style: one centred slide with neighbours peeking in on both edges
+        slidesPerView: 1, spaceBetween: 16, centeredSlides: true, speed: 600,
+        // seamless loop — keep extra duplicate slides rendered so an edge never flashes blank (only 3 real slides)
+        loop: true, loopAdditionalSlides: 3,
+        breakpoints: {
+          768: { slidesPerView: 1.12, spaceBetween: 20 },
+          1024: { slidesPerView: 1.18, spaceBetween: 24 },
+        },
         autoplay: reduceMotion ? false : { delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true },
         pagination: { el: this.$refs.dots, clickable: true },
+        navigation: { prevEl: this.$refs.prev, nextEl: this.$refs.next },
         on: { slideChange: (s) => { this.i = s.realIndex; this.paint() } },
       })
     })
