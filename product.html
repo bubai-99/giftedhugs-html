@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Merino crew knit, oat · GiftedHugs</title>
+  <meta name="description" content="Gifts that hug back — fashion, home and beauty, wrapped free." />
+  <link rel="icon" href="/assets/giftedhugs-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body style="--band:#13294B; --band-ink:#E3E9F2">
+  <!-- @include header {"active":"women"} -->
+  <main>
+    <nav x-data="crumb" class="container-gh pt-5 text-xs text-ink-soft" aria-label="Breadcrumb"><ol class="flex flex-wrap gap-2"><li><a href="/index.html" class="!text-ink-soft hover:!text-ink">Home</a></li><li aria-hidden="true">/</li><li><a href="/category.html" class="!text-ink-soft hover:!text-ink" x-text="title(p.dept)">Women</a></li><li aria-hidden="true">/</li><li><a href="/category.html" class="!text-ink-soft hover:!text-ink" x-text="title(p.cat)">Knitwear</a></li><li aria-hidden="true">/</li><li class="text-ink" aria-current="page" x-text="p.name">Merino crew knit, oat</li></ol></nav>
+    <section x-data="pdp" class="container-gh grid gap-8 pt-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-10">
+      <div class="min-w-0 lg:sticky lg:top-24 lg:self-start">
+        <div x-ref="gallery" class="swiper overflow-hidden rounded-3xl">
+          <div class="swiper-wrapper">
+            <template x-for="g in gallery" :key="g.src"><div class="swiper-slide"><div class="ph aspect-square"><img :src="g.src" :alt="g.alt" loading="lazy" class="ph-img" /></div></div></template>
+          </div>
+          <div class="absolute left-4 top-4 z-10 grid justify-items-start gap-2"><span class="badge" x-show="p.badge" :class="p.badgeCls" x-text="p.badge"></span><span class="badge bg-red-50 text-red-800" x-show="wool">RESPONSIBLE WOOL</span></div>
+          <div x-ref="gdots" class="swiper-pagination text-ink sm:hidden"></div>
+        </div>
+        <div x-ref="thumbs" class="swiper mt-3 hidden" :class="gallery.length > 1 && 'sm:block'">
+          <div class="swiper-wrapper">
+            <template x-for="g in gallery" :key="g.src"><div class="swiper-slide cursor-pointer overflow-hidden rounded-xl border border-line opacity-60 transition [&.swiper-slide-thumb-active]:border-ink [&.swiper-slide-thumb-active]:opacity-100"><div class="ph aspect-square"><img :src="g.src" :alt="g.alt" loading="lazy" class="ph-img" /></div></div></template>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid content-start gap-5">
+        <div>
+          <div class="eyebrow text-red-600">GiftedHugs Studio</div>
+          <h1 class="mt-2 font-display text-[34px] font-semibold leading-tight sm:text-[40px]" x-text="p.name">Merino crew knit, oat</h1>
+          <div class="mt-2 flex flex-wrap items-center gap-3 text-[13px]"><span class="tracking-wide text-sunny-700" x-text="p.stars">★★★★★</span><a href="#reviews" class="!text-ink-muted" x-text="p.rating + ' · ' + p.reviews + ' reviews'">4.8 · 1,204 reviews</a><span class="text-line-strong">|</span><a href="#" class="link">Size guide</a></div>
+        </div>
+        <div>
+          <div class="mb-2 text-[13px] text-ink-muted">Pack: <b class="text-ink" x-text="pack"></b></div>
+          <div class="flex gap-2.5"><template x-for="o in [['Single', p.price], ['Two-pack', twoPack]]"><button type="button" class="opt min-w-[120px] flex-col !gap-0.5" :class="pack === o[0] && 'opt-on'" @click="pack = o[0]"><span class="text-[13px] font-semibold" x-text="o[0]"></span><span class="text-[13px]" x-text="$money(o[1])"></span></button></template></div>
+        </div>
+        <div>
+          <div class="mb-2 text-[13px] text-ink-muted">Colour: <b class="text-ink" x-text="colour"></b></div>
+          <div class="flex flex-wrap gap-2.5"><template x-for="c in colours"><button type="button" class="h-10 w-10 rounded-full ring-offset-2 ring-offset-paper transition" :class="colour === c.n ? 'ring-2 ring-ink' : 'ring-1 ring-line-strong'" :style="'background:' + c.c" @click="colour = c.n" :aria-label="c.n"></button></template></div>
+        </div>
+        <div>
+          <div class="mb-2 flex justify-between text-[13px]"><span class="text-ink-muted">Size: <b class="text-ink" x-text="size"></b></span><span class="text-ink-soft">Model is 178cm, wearing M</span></div>
+          <div class="flex flex-wrap gap-2"><template x-for="s in sizes"><button type="button" class="opt" :class="[size === s.s && 'opt-on', !s.ok && '!border-dashed text-ink-faint line-through pointer-events-none']" @click="size = s.s" x-text="s.s"></button></template></div>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-baseline gap-3"><span class="text-[30px] font-bold" x-text="$money(price)"></span><span class="text-ink-faint line-through" x-show="p.was > p.price" x-text="$money(p.was * (pack === 'Two-pack' ? 2 : 1) * qty)"></span><span class="badge bg-sunny text-ink" x-show="p.was > p.price" x-text="'SAVE ' + $money(p.was - p.price)"></span></div>
+          <div class="mt-1 text-[13px] text-ink-muted">As low as <b x-text="$money(price / 3)"></b>/mo with <span class="rounded bg-sunny px-1.5 py-0.5 font-semibold text-ink">Klarna</span></div>
+        </div>
+        <div class="flex flex-wrap gap-3"><div class="inline-flex items-center rounded-full border border-line-strong bg-white"><button type="button" @click="qty > 1 && qty--" class="grid h-10 w-10 place-items-center rounded-full text-lg hover:bg-sunk" aria-label="Decrease">−</button><span class="w-8 text-center text-sm font-semibold" x-text="qty"></span><button type="button" @click="qty++" class="grid h-10 w-10 place-items-center rounded-full text-lg hover:bg-sunk" aria-label="Increase">+</button></div><button type="button" class="btn btn-lg btn-primary flex-1" @click="add()">Add to bag · <span x-text="$money(price)"></span></button></div>
+        <button type="button" class="btn btn-md btn-outline" @click="$store.wish.toggle(p.id)" x-text="$store.wish.has(p.id) ? 'Saved ♥' : 'Save for later'"></button>
+
+        <div class="card p-4">
+          <div class="text-sm font-semibold">Add a repair plan <span class="font-normal text-ink-soft">· one at a time</span></div>
+          <div class="mt-3 grid gap-2 sm:grid-cols-2"><template x-for="c in [[2, 18], [4, 30]]"><button type="button" class="opt justify-start" :class="care === c[0] && 'opt-on'" @click="care = care === c[0] ? null : c[0]"><span class="grid h-[18px] w-[18px] place-items-center rounded border" :class="care === c[0] ? 'border-red-600 bg-red-600 text-white' : 'border-line-strong'"><i class="ti ti-check text-[11px]" aria-hidden="true"></i></span><span class="text-[13px]" x-text="c[0] + '-year repair · ' + $money(c[1])"></span></button></template></div>
+        </div>
+        <div>
+          <div class="mb-2.5 text-sm font-semibold">How you'll get it</div>
+          <div class="grid gap-2.5 sm:grid-cols-2">
+            <button type="button" class="opt flex-col !items-start !gap-0.5 text-left" :class="delivery === 'ship' && 'opt-on'" @click="delivery = 'ship'"><span class="text-[13px] font-semibold">Shipping · <span class="text-success">Free</span></span><span class="text-[11px] font-normal text-ink-soft">Arrives Thu 17 Sep</span></button>
+            <button type="button" class="opt flex-col !items-start !gap-0.5 text-left" :class="delivery === 'collect' && 'opt-on'" @click="delivery = 'collect'"><span class="text-[13px] font-semibold">Collect in store</span><span class="text-[11px] font-normal text-ink-soft">Ready tomorrow, 240 stores</span></button>
+          </div>
+        </div>
+        <ul class="grid gap-2.5 text-[13px]"><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 place-items-center rounded-full bg-red-50 text-red-600"><i class="ti ti-check text-[11px]" aria-hidden="true"></i></span>Sold and made by <b>GiftedHugs Studio</b></li><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 place-items-center rounded-full bg-red-50 text-red-600"><i class="ti ti-check text-[11px]" aria-hidden="true"></i></span>Free carbon-neutral shipping</li><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 place-items-center rounded-full bg-red-50 text-red-600"><i class="ti ti-check text-[11px]" aria-hidden="true"></i></span>Free 30-day returns</li><li class="flex items-center gap-2.5"><span class="grid h-5 w-5 place-items-center rounded-full bg-red-50 text-red-600"><i class="ti ti-check text-[11px]" aria-hidden="true"></i></span>2-year repair promise, included</li></ul>
+      </div>
+    </section>
+
+    <section class="container-gh pt-10 lg:pt-12">
+      <h2 class="h-section mb-4">Specifications</h2>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"><div class="rounded-xl bg-sunk px-4 py-4 text-center"><div class="text-[13px] font-semibold">Composition</div><div class="mt-1 text-[13px] text-ink-muted">100% merino</div></div><div class="rounded-xl bg-sunk px-4 py-4 text-center"><div class="text-[13px] font-semibold">Weight</div><div class="mt-1 text-[13px] text-ink-muted">280 gsm</div></div><div class="rounded-xl bg-sunk px-4 py-4 text-center"><div class="text-[13px] font-semibold">Fit</div><div class="mt-1 text-[13px] text-ink-muted">Regular</div></div><div class="rounded-xl bg-sunk px-4 py-4 text-center"><div class="text-[13px] font-semibold">Neckline</div><div class="mt-1 text-[13px] text-ink-muted">Crew</div></div><div class="rounded-xl bg-sunk px-4 py-4 text-center"><div class="text-[13px] font-semibold">Care</div><div class="mt-1 text-[13px] text-ink-muted">Hand wash</div></div><div class="rounded-xl bg-sunk px-4 py-4 text-center"><div class="text-[13px] font-semibold">Made in</div><div class="mt-1 text-[13px] text-ink-muted">Portugal</div></div></div>
+    </section>
+
+    <section x-data="fbt" class="container-gh pt-10 lg:pt-12">
+      <h2 class="h-section mb-5">Frequently bought together</h2>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <template x-for="p in items" :key="p.id">
+          <button type="button" class="text-left" @click="p.on = !p.on">
+            <div class="ph relative aspect-square rounded-2xl transition" :class="p.on ? 'ring-2 ring-red-600' : 'ring-1 ring-line'"><img :src="p.img" :alt="p.name" loading="lazy" class="ph-img" /><span class="absolute right-2.5 top-2.5 grid h-6 w-6 place-items-center rounded-md border-[1.5px]" :class="p.on ? 'border-red-600 bg-red-600 text-white' : 'border-line-strong bg-white'"><span x-show="p.on"><i class="ti ti-check text-[14px]" aria-hidden="true"></i></span></span></div>
+            <div class="mt-2.5 line-clamp-2 min-h-[36px] text-[13px] font-semibold" x-text="p.name"></div>
+            <div class="mt-1 text-sm font-bold" x-text="$money(p.price)"></div>
+          </button>
+        </template>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center gap-4"><div class="text-sm">Total for <span x-text="picked.length"></span>: <b class="text-lg" x-text="$money(total)"></b></div><button type="button" class="btn btn-md btn-primary" :disabled="!picked.length" @click="addAll()">Add <span x-text="picked.length"></span> to bag</button></div>
+    </section>
+
+    <section class="container-gh pt-10 lg:pt-12">
+      <div class="grid overflow-hidden rounded-3xl bg-red-50 md:grid-cols-2">
+        <div class="grid content-center gap-2.5 p-8 sm:p-10"><div class="eyebrow text-red-800">How it's made</div><h2 class="font-display text-[32px] font-semibold leading-tight">19.5 micron merino, spun by one mill</h2><p class="max-w-[42ch] text-sm leading-relaxed text-red-900">Knitted in Guimarães by a family mill we've worked with since 2016. Fine enough to wear against the skin, heavy enough to hold its shape for years.</p></div>
+        <div class="ph min-h-[240px] !bg-transparent"><img src="/assets/photos/mill.webp" alt="Yarn cones at the mill" loading="lazy" class="ph-img" /></div>
+      </div>
+    </section>
+
+    <section x-data="{ open: 0 }" class="container-gh pt-10 lg:pt-12">
+      <div class="card divide-y divide-line">
+        <div><button type="button" class="flex w-full items-center justify-between px-5 py-4 text-left text-[15px] font-semibold" @click="open = open === 0 ? -1 : 0" :aria-expanded="open === 0">Description<span class="text-ink-soft" x-text="open === 0 ? '−' : '+'"></span></button><div x-show="open === 0" x-collapse><p class="max-w-[64ch] px-5 pb-5 text-sm leading-relaxed text-ink-muted">A mid-weight crew neck knitted from 100% extra-fine merino, finished with a fully-fashioned shoulder so the seam sits flat under a coat. Ribbed cuffs and hem hold their shape through the season.</p></div></div>
+        <div><button type="button" class="flex w-full items-center justify-between px-5 py-4 text-left text-[15px] font-semibold" @click="open = open === 1 ? -1 : 1" :aria-expanded="open === 1">Materials & care<span class="text-ink-soft" x-text="open === 1 ? '−' : '+'"></span></button><div x-show="open === 1" x-collapse><p class="max-w-[64ch] px-5 pb-5 text-sm leading-relaxed text-ink-muted">Hand wash cold with wool detergent, dry flat away from heat. Store folded with a cedar block.</p></div></div>
+        <div><button type="button" class="flex w-full items-center justify-between px-5 py-4 text-left text-[15px] font-semibold" @click="open = open === 2 ? -1 : 2" :aria-expanded="open === 2">Size & fit<span class="text-ink-soft" x-text="open === 2 ? '−' : '+'"></span></button><div x-show="open === 2" x-collapse><p class="max-w-[64ch] px-5 pb-5 text-sm leading-relaxed text-ink-muted">Regular fit, true to size. Chest 104cm and length 66cm in a size M.</p></div></div>
+        <div><button type="button" class="flex w-full items-center justify-between px-5 py-4 text-left text-[15px] font-semibold" @click="open = open === 3 ? -1 : 3" :aria-expanded="open === 3">Delivery & returns<span class="text-ink-soft" x-text="open === 3 ? '−' : '+'"></span></button><div x-show="open === 3" x-collapse><p class="max-w-[64ch] px-5 pb-5 text-sm leading-relaxed text-ink-muted">Free standard delivery over £50. Free returns within 30 days, collected from your door.</p></div></div>
+      </div>
+    </section>
+
+    <section id="reviews" x-data="site" class="container-gh pt-10 lg:pt-12 scroll-mt-24">
+      <div class="mb-5 flex items-end justify-between gap-4"><h2 class="h-section">What people say</h2><a href="#" class="link text-[13px]">Write a review</a></div>
+      <div class="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <div class="card self-start p-5">
+          <div class="flex items-baseline gap-2"><span class="text-[42px] font-bold leading-none">4.8</span><span class="text-sm text-ink-muted">out of 5</span></div>
+          <div class="mt-2 tracking-wide text-sunny-700">★★★★★</div>
+          <div class="mb-4 mt-1 text-xs text-ink-soft">1,204 verified purchases</div>
+          <div class="mb-2 flex items-center gap-2.5 text-[11px] text-ink-soft"><span class="w-6">5★</span><div class="h-1.5 flex-1 overflow-hidden rounded-full bg-sunk"><div class="h-full rounded-full bg-red-600" style="width:82%"></div></div><span class="w-8 text-right">82%</span></div><div class="mb-2 flex items-center gap-2.5 text-[11px] text-ink-soft"><span class="w-6">4★</span><div class="h-1.5 flex-1 overflow-hidden rounded-full bg-sunk"><div class="h-full rounded-full bg-red-600" style="width:11%"></div></div><span class="w-8 text-right">11%</span></div><div class="mb-2 flex items-center gap-2.5 text-[11px] text-ink-soft"><span class="w-6">3★</span><div class="h-1.5 flex-1 overflow-hidden rounded-full bg-sunk"><div class="h-full rounded-full bg-red-600" style="width:4%"></div></div><span class="w-8 text-right">4%</span></div><div class="mb-2 flex items-center gap-2.5 text-[11px] text-ink-soft"><span class="w-6">2★</span><div class="h-1.5 flex-1 overflow-hidden rounded-full bg-sunk"><div class="h-full rounded-full bg-red-600" style="width:2%"></div></div><span class="w-8 text-right">2%</span></div><div class="mb-2 flex items-center gap-2.5 text-[11px] text-ink-soft"><span class="w-6">1★</span><div class="h-1.5 flex-1 overflow-hidden rounded-full bg-sunk"><div class="h-full rounded-full bg-red-600" style="width:1%"></div></div><span class="w-8 text-right">1%</span></div>
+        </div>
+        <div class="grid gap-3.5">
+          <template x-for="r in reviews">
+            <article class="card p-5">
+              <div class="mb-2.5 flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-3"><span class="grid h-9 w-9 place-items-center rounded-full bg-red-50 text-xs font-bold text-red-600" x-text="r.name[0]"></span><div><div class="text-sm font-semibold" x-text="r.name"></div><div class="text-[11px] font-semibold text-success" x-text="'Verified purchase · ' + r.meta"></div></div></div><div class="text-xs"><span class="text-sunny-700" x-text="r.stars"></span> <span class="text-ink-soft" x-text="r.date"></span></div></div>
+              <h3 class="text-sm font-semibold" x-text="r.title"></h3><p class="mt-1 max-w-[72ch] text-sm leading-relaxed text-ink-muted" x-text="r.body"></p>
+            </article>
+          </template>
+          <button type="button" class="btn btn-md btn-outline justify-self-center">Load more reviews</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- @include rail {"key":"related","title":"You may also like","eyebrow":"Similar pieces"} -->
+
+    <div x-data class="fixed inset-x-0 bottom-[60px] z-30 border-t border-line bg-white/95 p-3 backdrop-blur lg:hidden">
+      <div class="flex items-center gap-3"><div class="flex-1"><div class="text-[13px] font-semibold">Merino crew knit</div><div class="text-xs text-ink-soft">In stock · arrives Thu</div></div><button type="button" class="btn btn-md btn-primary" @click="$store.cart.add(1, 'Oat · M')">Add · £78</button></div>
+    </div>
+  </main>
+  <!-- @include footer {"tab":"shop"} -->
+</body>
+</html>

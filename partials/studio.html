@@ -1,0 +1,139 @@
+<!-- name studio: type a name, see it printed live on a product. mode: "featured" (home page) or "all" (personalise.html).
+     Copy, products and options live in src/data.js → studio; behaviour in src/studio.js -->
+<section x-data="nameStudio('%%mode%%')" x-effect="sync()" class="studio %%spacing%%" :class="gl && 'studio-on'" aria-labelledby="studio-h">
+  <div class="studio-aura" aria-hidden="true"></div>
+  <div class="studio-line top-0" aria-hidden="true"></div><div class="studio-line bottom-0" aria-hidden="true"></div>
+  <div class="studio-marquee hidden lg:block" aria-hidden="true" x-text="[...S.names, ...S.names].join(' ♥ ') + ' ♥ '"></div>
+
+  <div class="container-gh grid gap-4 py-9 [grid-template-areas:'head'_'stage'_'ctrl'] lg:grid-cols-[1.1fr_.9fr] lg:gap-x-12 lg:gap-y-0 lg:py-12 lg:[grid-template-areas:'head_stage'_'ctrl_stage']">
+    <div class="min-w-0 [grid-area:head] lg:self-end">
+      <div class="studio-cd"><span class="studio-dot"></span>
+        <span x-show="days !== null"><b x-text="days === 0 ? 'Today' : days"></b> <span x-text="S.countdown.label"></span></span>
+        <span x-show="days === null" x-text="S.countdown.after"></span>
+      </div>
+      <%%htag%% id="studio-h" class="mb-2 mt-3 font-display text-[30px] font-semibold leading-none tracking-tight sm:text-[40px] lg:text-[48px]">See their name on it — <em class="studio-gold not-italic">live.</em></%%htag%%>
+      <p class="hidden max-w-[46ch] text-[15px] leading-relaxed text-white/75 sm:block">Pick a gift, type a name, choose the lettering. This is how we'll print it — and we'll WhatsApp you a proof before we do.</p>
+    </div>
+
+    <div class="min-w-0 [grid-area:ctrl] lg:mt-5 lg:self-start">
+      <!-- product picker: featured tabs (home) -->
+      <template x-if="mode !== 'all'">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div class="no-scrollbar -mx-4 max-w-[calc(100%+2rem)] overflow-x-auto px-4 sm:mx-0 sm:max-w-full sm:px-0">
+            <div class="inline-flex rounded-full border border-white/10 bg-white/[.07] p-1" role="radiogroup" aria-label="Choose a gift">
+              <template x-for="it in items" :key="it.type">
+                <button type="button" role="radio" class="studio-tab whitespace-nowrap" :aria-checked="type === it.type" @click="type = it.type">
+                  <span x-text="it.label"></span><small x-text="$money(it.p.price).replace('.00', '')"></small>
+                </button>
+              </template>
+            </div>
+          </div>
+          <a :href="'/personalise.html?product=' + type" class="text-[13px] font-semibold !text-[#E9C46A] underline decoration-1 underline-offset-4 hover:!text-white">All <span x-text="S.items.length"></span> products →</a>
+        </div>
+      </template>
+      <!-- product picker: every product by category (personalise.html) -->
+      <template x-if="mode === 'all'">
+        <div>
+          <div class="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Product categories">
+            <template x-for="c in S.categories" :key="c[0]">
+              <button type="button" role="tab" class="studio-tab whitespace-nowrap border border-white/10" :aria-selected="cat === c[0]" @click="setCat(c[0])" x-text="c[1]"></button>
+            </template>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Choose a product">
+            <template x-for="it in items" :key="it.type">
+              <button type="button" role="radio" class="studio-chip" :aria-checked="type === it.type" @click="type = it.type">
+                <span x-text="it.label"></span> <span class="opacity-60" x-text="$money(it.p.price).replace('.00', '')"></span>
+              </button>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      <label class="studio-field mt-3">
+        <span class="sr-only">Their name</span>
+        <input type="text" x-model="name" :maxlength="S.maxLength" placeholder="Type their name…" autocomplete="off" spellcheck="false" class="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-white outline-none placeholder:text-white/40 focus:ring-0" />
+        <span class="pr-2.5 text-xs text-white/45" x-text="name.length + '/' + S.maxLength" aria-hidden="true"></span>
+      </label>
+
+      <div class="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+        <div>
+          <div class="studio-lbl" id="studio-font">Lettering</div>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-labelledby="studio-font">
+            <template x-for="(f, i) in S.fonts" :key="f.label">
+              <button type="button" class="studio-chip" :aria-pressed="font === i" :style="f.chip" @click="font = i" x-text="f.label"></button>
+            </template>
+          </div>
+        </div>
+        <div x-show="item.colours">
+          <div class="studio-lbl" id="studio-col">Colour · <span class="normal-case tracking-normal text-white/80" x-text="S.colours[colour].name"></span></div>
+          <div class="flex flex-wrap gap-2" role="group" aria-labelledby="studio-col">
+            <template x-for="(c, i) in S.colours" :key="c.name">
+              <button type="button" class="studio-sw" :aria-pressed="colour === i" :aria-label="c.name" :style="'background:' + c.fab" @click="colour = i"></button>
+            </template>
+          </div>
+        </div>
+        <div x-show="item.sizes">
+          <div class="studio-lbl" id="studio-size">Size</div>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-labelledby="studio-size">
+            <template x-for="s in S.sizes" :key="s">
+              <button type="button" class="studio-chip min-w-[40px]" :aria-pressed="size === s" @click="size = s" x-text="s"></button>
+            </template>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-4">
+        <button type="button" class="studio-btn" @click="add()">Make it for them <span aria-hidden="true">→</span></button>
+        <span class="text-sm text-white/70"><b class="mr-1 text-lg text-white" x-text="$money(item.p.price)"></b><span x-text="'· ' + item.p.name.toLowerCase()"></span></span>
+        <a x-show="item.cat === 'apparel'" :href="'/apparel.html?product=' + item.type" class="text-[13px] font-semibold !text-[#E9C46A] underline decoration-1 underline-offset-4 hover:!text-white">See it in 3D →</a>
+      </div>
+
+      <div class="mt-5 hidden max-w-[520px] grid-cols-3 gap-2.5 lg:grid">
+        <template x-for="st in S.steps" :key="st[0]"><div class="studio-step"><b x-text="st[0]"></b><span x-text="st[1]"></span></div></template>
+      </div>
+    </div>
+
+    <!-- preview: drag (or arrow keys) to turn it round -->
+    <div x-ref="stage" class="studio-stage [grid-area:stage]" tabindex="0" role="img" :aria-label="`Preview: ${shown} in ${S.fonts[font].label.toLowerCase()} lettering on the ${item.p.name.toLowerCase()}${item.colours ? ', ' + S.colours[colour].name.toLowerCase() : ''}. Drag or use the arrow keys to turn it.`">
+      <div class="studio-glow"></div><div class="studio-ring"></div>
+      <div x-ref="prod" class="studio-prod" :data-flat="item.flat" :style="`--fab:${fab}`">
+        <div x-ref="flat" class="studio-3d">
+          <div class="studio-face">
+            <svg viewBox="0 0 1000 1000" data-shape="tee" aria-hidden="true"><defs><linearGradient id="studio-sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs>
+              <path class="fab" d="M352 80 Q500 150 648 80 L845 165 L965 385 L828 452 L778 392 L782 950 L218 950 L222 392 L172 452 L35 385 L155 165 Z"/>
+              <path d="M352 80 Q500 150 648 80 L845 165 L965 385 L828 452 L778 392 L782 950 L218 950 L222 392 L172 452 L35 385 L155 165 Z" fill="url(#studio-sh)"/>
+              <path d="M352 80 Q500 150 648 80 Q630 128 500 140 Q370 128 352 80Z" fill="#000" opacity=".14"/>
+              <path d="M300 300 Q320 600 290 940 M720 300 Q690 620 715 940" stroke="#000" stroke-opacity=".05" stroke-width="40" fill="none"/></svg>
+            <svg viewBox="0 0 1000 1000" data-shape="hoodie" aria-hidden="true">
+              <path class="fab" d="M330 215 C315 40 685 40 670 215 Q500 300 330 215Z"/><path d="M330 215 C315 40 685 40 670 215 Q500 300 330 215Z" fill="#000" opacity=".12"/>
+              <path class="fab" d="M300 200 L355 165 Q500 285 645 165 L700 200 L860 265 L955 585 L845 625 L782 455 L782 955 L218 955 L218 455 L155 625 L45 585 L140 265 Z"/>
+              <path d="M300 200 L355 165 Q500 285 645 165 L700 200 L860 265 L955 585 L845 625 L782 455 L782 955 L218 955 L218 455 L155 625 L45 585 L140 265 Z" fill="url(#studio-sh)"/>
+              <path d="M455 250 L445 400 M545 250 L555 400" stroke="#000" stroke-opacity=".25" stroke-width="8" stroke-linecap="round"/>
+              <path d="M350 720 L650 720 L690 850 L310 850 Z" fill="#000" opacity=".08"/><rect x="218" y="905" width="564" height="50" fill="#000" opacity=".07"/></svg>
+            <svg viewBox="0 0 1000 1000" data-shape="mug" aria-hidden="true">
+              <path d="M680 380 C900 380 900 700 680 700" stroke="#E9E6E0" stroke-width="56" fill="none"/><path d="M680 380 C900 380 900 700 680 700" stroke="#000" stroke-opacity=".08" stroke-width="56" fill="none"/>
+              <path d="M240 250 L700 250 L700 800 Q700 860 640 860 L300 860 Q240 860 240 800 Z" fill="#FBFAF7"/><path d="M240 250 L700 250 L700 800 Q700 860 640 860 L300 860 Q240 860 240 800 Z" fill="url(#studio-sh)"/>
+              <ellipse cx="470" cy="250" rx="230" ry="38" fill="#EDEAE4"/><ellipse cx="470" cy="252" rx="205" ry="26" fill="#3A2418" opacity=".85"/></svg>
+            <svg viewBox="0 0 1000 1000" data-shape="card" aria-hidden="true"><rect x="190" y="110" width="620" height="780" rx="26" fill="#FBF6EF"/><rect x="190" y="110" width="620" height="780" rx="26" fill="url(#studio-sh)"/><circle cx="500" cy="500" r="230" fill="#FFD0DA" opacity=".6"/></svg>
+            <!-- the print: heart sized from the name and stacked above it, so they never overlap -->
+            <div x-ref="print" class="studio-print" :style="area">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="flex-none" :style="`width:${hs}px;height:${hs}px;margin-bottom:${fs * 0.12}px`"><path d="M12 21C6 17 2 13.5 2 8.8 2 5.6 4.4 3.5 7.2 3.5c2 0 3.6 1.1 4.8 2.7 1.2-1.6 2.8-2.7 4.8-2.7 2.8 0 5.2 2.1 5.2 5.3C22 13.5 18 17 12 21z" :fill="ink"/></svg>
+              <div class="studio-name" :style="`font-family:${family};font-size:${fs}px;color:${ink}`" x-text="shown"></div>
+            </div>
+          </div>
+          <!-- back: same shape, mirrored, with the brand label -->
+          <div class="studio-face studio-back">
+            <svg viewBox="0 0 1000 1000" data-shape="tee" aria-hidden="true"><path class="fab" d="M352 80 Q500 150 648 80 L845 165 L965 385 L828 452 L778 392 L782 950 L218 950 L222 392 L172 452 L35 385 L155 165 Z"/><path d="M352 80 Q500 150 648 80 L845 165 L965 385 L828 452 L778 392 L782 950 L218 950 L222 392 L172 452 L35 385 L155 165 Z" fill="url(#studio-sh)"/><path d="M352 80 Q500 112 648 80 Q632 100 500 112 Q368 100 352 80Z" fill="#000" opacity=".14"/></svg>
+            <svg viewBox="0 0 1000 1000" data-shape="hoodie" aria-hidden="true"><path class="fab" d="M330 215 C315 40 685 40 670 215 Q500 300 330 215Z"/><path class="fab" d="M300 200 L355 165 Q500 285 645 165 L700 200 L860 265 L955 585 L845 625 L782 455 L782 955 L218 955 L218 455 L155 625 L45 585 L140 265 Z"/><path d="M300 200 L355 165 Q500 285 645 165 L700 200 L860 265 L955 585 L845 625 L782 455 L782 955 L218 955 L218 455 L155 625 L45 585 L140 265 Z" fill="url(#studio-sh)"/><rect x="218" y="905" width="564" height="50" fill="#000" opacity=".07"/></svg>
+            <svg viewBox="0 0 1000 1000" data-shape="mug" aria-hidden="true"><path d="M680 380 C900 380 900 700 680 700" stroke="#E9E6E0" stroke-width="56" fill="none"/><path d="M240 250 L700 250 L700 800 Q700 860 640 860 L300 860 Q240 860 240 800 Z" fill="#FBFAF7"/><path d="M240 250 L700 250 L700 800 Q700 860 640 860 L300 860 Q240 860 240 800 Z" fill="url(#studio-sh)"/><ellipse cx="470" cy="250" rx="230" ry="38" fill="#EDEAE4"/></svg>
+            <svg viewBox="0 0 1000 1000" data-shape="card" aria-hidden="true"><rect x="190" y="110" width="620" height="780" rx="26" fill="#E9E1D2"/></svg>
+            <div x-show="item.flat === 'tee' || item.flat === 'hoodie'" class="absolute inset-x-0 top-[17%] text-center text-[11px] font-bold uppercase tracking-[.22em] text-[rgba(128,128,128,.75)]">GiftedHugs</div>
+          </div>
+        </div>
+      </div>
+      <div class="studio-hint" :class="!hint && 'opacity-0'" aria-hidden="true"><i class="ti ti-rotate-clockwise text-[13px]"></i> Drag to rotate · 360°</div>
+      <div class="studio-tag2 hidden lg:block" aria-hidden="true">✓ <span x-text="S.tags.proof"></span></div>
+      <div class="studio-tag" aria-hidden="true"><span x-text="S.tags.small"></span><b x-text="S.tags.big"></b></div>
+    </div>
+  </div>
+</section>

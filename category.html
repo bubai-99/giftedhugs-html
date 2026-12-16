@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Women's knitwear · GiftedHugs</title>
+  <meta name="description" content="Gifts that hug back — fashion, home and beauty, wrapped free." />
+  <link rel="icon" href="/assets/giftedhugs-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body style="--band:#13294B; --band-ink:#E3E9F2">
+  <!-- @include header {"active":"women"} -->
+  <main>
+    <nav class="container-gh pt-5 text-xs text-ink-soft" aria-label="Breadcrumb"><ol class="flex flex-wrap gap-2"><li><a href="/index.html" class="!text-ink-soft hover:!text-ink">Home</a></li><li aria-hidden="true">/</li><li><a href="/category.html" class="!text-ink-soft hover:!text-ink">Women</a></li><li aria-hidden="true">/</li><li class="text-ink">Knitwear</li></ol></nav>
+    <div x-data="catalogue">
+      <section class="container-gh pt-4">
+        <div class="grid items-center gap-5 rounded-3xl bg-red-50 px-6 py-7 md:grid-cols-[1fr_auto] sm:px-8">
+          <div><h1 class="h-page">Women's knitwear</h1><p class="mt-2 max-w-[48ch] text-sm text-red-900">Merino, lambswool and cashmere, knitted in Portugal and Scotland. Every piece in stock.</p></div>
+          <div class="flex flex-wrap gap-2 md:justify-end"><a href="#" class="chip">Crew necks</a><a href="#" class="chip">Cardigans</a><a href="#" class="chip">Roll necks</a><a href="#" class="chip">Half-zips</a><a href="#" class="chip">Cashmere</a></div>
+        </div>
+      </section>
+      <section class="container-gh grid gap-7 pt-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <aside class="hidden lg:block"><div class="grid gap-4">
+            <div class="card p-4">
+              <div class="mb-3 flex items-baseline justify-between"><span class="text-sm font-bold">Filters</span><button type="button" class="text-xs font-semibold text-red-600" @click="clear()">Clear all</button></div>
+              <div class="flex flex-wrap gap-1.5"><template x-for="a in active"><button type="button" class="chip chip-on !py-1.5 !text-xs" @click="toggle(a.k, a.v)"><span x-text="a.v.toLowerCase().replace(/^./, c => c.toUpperCase())"></span> ✕</button></template><span x-show="!active.length" class="text-xs text-ink-soft">None selected</span></div>
+            </div>
+            <template x-for="g in groups" :key="g.key">
+              <div class="card p-4" x-data="{ o: true }">
+                <button type="button" class="flex w-full items-center justify-between text-[13px] font-bold" @click="o = !o"><span x-text="g.name"></span><span x-text="o ? '−' : '+'" class="text-ink-soft"></span></button>
+                <div x-show="o" x-collapse><div class="grid gap-2.5 pt-3">
+                  <template x-for="v in g.opts"><label class="flex cursor-pointer items-center gap-2.5 text-[13px]">
+                    <input type="checkbox" class="form-checkbox h-[18px] w-[18px] rounded border-line-strong text-red-600 focus:ring-red-600/20" :checked="f[g.key].includes(v)" @change="toggle(g.key, v)" />
+                    <span class="flex-1 capitalize" x-text="v.toLowerCase()"></span><span class="text-[11px] text-ink-soft" x-text="count(g.key, v)"></span>
+                  </label></template>
+                </div></div>
+              </div>
+            </template>
+            <div class="card p-4">
+              <div class="mb-3 flex justify-between text-[13px] font-bold"><span>Max price</span><span x-text="$money(max)"></span></div>
+              <input type="range" min="30" max="260" step="10" x-model.number="max" class="w-full accent-red-600" />
+            </div>
+          </div></aside>
+        <div class="min-w-0">
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-sm text-ink-muted"><b class="text-ink" x-text="results.length"></b> products</div>
+            <div class="flex items-center gap-2">
+              <button type="button" class="chip lg:hidden" @click="mobile = true">Filters <span x-show="active.length" class="rounded-full bg-red-600 px-1.5 text-[10px] font-bold text-white" x-text="active.length"></span></button>
+              <label class="sr-only" for="sort">Sort</label>
+              <select id="sort" x-model="sort" class="form-select rounded-full border-line-strong py-2.5 pl-4 pr-9 text-[13px] font-medium focus:border-red-600 focus:ring-red-600/20">
+                <option value="rec">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rated">Top rated</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"><template x-for="p in shown" :key="p.id"><div><!-- @include product-card --></div></template></div>
+          <div x-show="!results.length" class="card grid place-items-center gap-2 px-6 py-16 text-center"><div class="text-lg font-semibold">No matches</div><p class="text-sm text-ink-muted">Try removing a filter or raising the price.</p><button class="btn btn-sm btn-outline mt-2" @click="clear()">Clear filters</button></div>
+          <div x-show="results.length > limit" class="mt-8 flex flex-col items-center gap-2"><button type="button" class="btn btn-md btn-outline" @click="limit += 12">Load more</button><span class="text-xs text-ink-soft" x-text="shown.length + ' of ' + results.length + ' shown'"></span></div>
+        </div>
+      </section>
+      <div x-show="mobile" x-cloak class="fixed inset-0 z-[60] lg:hidden">
+        <div class="absolute inset-0 bg-ink/50" @click="mobile = false" x-show="mobile" x-transition.opacity></div>
+        <div class="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-3xl bg-paper p-4" x-show="mobile" x-transition:enter="transition duration-300 ease-soft" x-transition:enter-start="translate-y-full">
+          <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-line-strong"></div>
+          <div class="grid gap-4">
+            <div class="card p-4">
+              <div class="mb-3 flex items-baseline justify-between"><span class="text-sm font-bold">Filters</span><button type="button" class="text-xs font-semibold text-red-600" @click="clear()">Clear all</button></div>
+              <div class="flex flex-wrap gap-1.5"><template x-for="a in active"><button type="button" class="chip chip-on !py-1.5 !text-xs" @click="toggle(a.k, a.v)"><span x-text="a.v.toLowerCase().replace(/^./, c => c.toUpperCase())"></span> ✕</button></template><span x-show="!active.length" class="text-xs text-ink-soft">None selected</span></div>
+            </div>
+            <template x-for="g in groups" :key="g.key">
+              <div class="card p-4" x-data="{ o: true }">
+                <button type="button" class="flex w-full items-center justify-between text-[13px] font-bold" @click="o = !o"><span x-text="g.name"></span><span x-text="o ? '−' : '+'" class="text-ink-soft"></span></button>
+                <div x-show="o" x-collapse><div class="grid gap-2.5 pt-3">
+                  <template x-for="v in g.opts"><label class="flex cursor-pointer items-center gap-2.5 text-[13px]">
+                    <input type="checkbox" class="form-checkbox h-[18px] w-[18px] rounded border-line-strong text-red-600 focus:ring-red-600/20" :checked="f[g.key].includes(v)" @change="toggle(g.key, v)" />
+                    <span class="flex-1 capitalize" x-text="v.toLowerCase()"></span><span class="text-[11px] text-ink-soft" x-text="count(g.key, v)"></span>
+                  </label></template>
+                </div></div>
+              </div>
+            </template>
+            <div class="card p-4">
+              <div class="mb-3 flex justify-between text-[13px] font-bold"><span>Max price</span><span x-text="$money(max)"></span></div>
+              <input type="range" min="30" max="260" step="10" x-model.number="max" class="w-full accent-red-600" />
+            </div>
+          </div>
+          <button class="btn btn-md btn-primary mt-4 w-full" @click="mobile = false">Show <span x-text="results.length"></span> results</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- @include footer {"tab":"shop"} -->
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My account · GiftedHugs</title>
+  <meta name="description" content="Gifts that hug back — fashion, home and beauty, wrapped free." />
+  <link rel="icon" href="/assets/giftedhugs-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body style="--band:#13294B; --band-ink:#E3E9F2">
+  <!-- @include header {"active":""} -->
+  <main>
+    <nav class="container-gh pt-5 text-xs text-ink-soft" aria-label="Breadcrumb"><ol class="flex flex-wrap gap-2"><li><a href="/index.html" class="!text-ink-soft hover:!text-ink">Home</a></li><li aria-hidden="true">/</li><li class="text-ink">My account</li></ol></nav>
+    <section x-data="account" class="container-gh grid gap-6 pt-5 lg:grid-cols-[260px_minmax(0,1fr)]">
+      <aside class="card min-w-0 self-start p-4 lg:sticky lg:top-24">
+        <div class="mb-2 flex items-center gap-3 border-b border-line px-1.5 pb-4 pt-1"><span class="grid h-12 w-12 place-items-center rounded-full bg-sunny font-bold text-navy">AM</span><div><div class="font-semibold">Ada Mercer</div><div class="text-xs text-ink-soft">Member since 2023</div></div></div>
+        <nav class="-mx-1 flex gap-1 overflow-x-auto lg:grid"><template x-for="n in nav"><button type="button" class="flex flex-none items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-left text-sm transition" :class="section === n.key ? 'bg-ink font-semibold text-white' : 'hover:bg-sunk'" @click="section = n.key; history.replaceState(null, '', '?s=' + n.key)"><span class="flex-1" x-text="n.label"></span><span class="text-[11px] opacity-70" x-text="n.key === 'saved' ? $store.wish.ids.length : n.count"></span></button></template></nav>
+        <a href="/login.html" class="mt-2 block border-t border-line px-3 pt-3 text-[13px] font-semibold !text-red-600">Sign out</a>
+      </aside>
+      <div class="min-w-0">
+        <div x-show="section === 'overview'" class="grid gap-5">
+          <div class="relative grid items-center gap-6 overflow-hidden rounded-3xl bg-gradient-to-r from-navy to-[#2D5286] p-7 text-white sm:grid-cols-[1fr_auto]"><div class="absolute -right-14 -top-20 h-64 w-64 rounded-full bg-sunny/15"></div>
+            <div class="relative"><div class="eyebrow text-sunny">Gold hugger</div><div class="mt-2 font-display text-[34px] font-semibold leading-tight">Good afternoon, Ada</div><p class="mt-1.5 text-sm text-white/70">260 points until your next £5 reward.</p><div class="mt-4 h-1.5 max-w-sm overflow-hidden rounded-full bg-white/20"><div class="h-full w-[48%] rounded-full bg-sunny"></div></div></div>
+            <div class="relative sm:text-right"><div class="text-4xl font-bold leading-none">1,240</div><div class="mt-1 text-xs text-white/70">Hugs points · worth £12</div><button class="btn btn-sm btn-sunny mt-4">Redeem</button></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3.5 md:grid-cols-4">
+            <button type="button" class="card p-5 text-left transition hover:border-ink" @click="section = 'orders'"><div class="text-2xl font-bold">12</div><div class="mt-1 text-xs text-ink-soft">Orders placed</div></button>
+            <button type="button" class="card p-5 text-left transition hover:border-ink" @click="section = 'saved'"><div class="text-2xl font-bold" x-text="$store.wish.ids.length"></div><div class="mt-1 text-xs text-ink-soft">Saved gifts</div></button>
+            <button type="button" class="card p-5 text-left transition hover:border-ink" @click="section = 'orders'"><div class="text-2xl font-bold">1</div><div class="mt-1 text-xs text-ink-soft">Return in progress</div></button>
+            <button type="button" class="card p-5 text-left transition hover:border-ink" @click="section = 'settings'"><div class="text-2xl font-bold">2</div><div class="mt-1 text-xs text-ink-soft">Gift reminders</div></button>
+          </div>
+          <div class="card p-5"><div class="mb-2 flex items-baseline justify-between"><h2 class="text-lg font-semibold">Recent orders</h2><button type="button" class="link text-[13px]" @click="section = 'orders'">View all</button></div><template x-for="o in orders.slice(0, 2)"><a :href="o.href" class="flex flex-wrap items-center gap-4 border-t border-line py-3.5 !text-ink"><div class="min-w-[160px] flex-1"><div class="text-sm font-semibold" x-text="o.id"></div><div class="text-xs text-ink-soft" x-text="o.date"></div></div><span class="flex items-center gap-2 text-xs font-semibold"><span class="h-2 w-2 rounded-full" :class="o.dot"></span><span x-text="o.status"></span></span><b class="w-20 text-right" x-text="$money(o.total)"></b></a></template></div>
+          <div class="grid gap-4 md:grid-cols-2"><div class="grid gap-2 rounded-2xl bg-red-50 p-5"><div class="font-semibold text-red-800">Upcoming gift reminder</div><p class="text-[13px] text-red-900">Mum's birthday is in 12 days. Order by 3 Oct for guaranteed delivery.</p><a href="/shop.html" class="btn btn-sm btn-primary mt-1 justify-self-start">Find a gift</a></div><div class="card grid gap-2 p-5"><div class="font-semibold">Default address</div><p class="text-[13px] leading-relaxed text-ink-muted">14 Wharf Lane, Flat 3<br />London EC2A 4BX</p><button type="button" class="link justify-self-start text-[13px]" @click="section = 'addresses'">Manage addresses</button></div></div>
+        </div>
+
+        <div x-show="section === 'orders'" x-cloak class="grid gap-4">
+          <h1 class="h-page">Your orders</h1>
+          <template x-for="o in orders"><div class="card overflow-hidden"><div class="flex flex-wrap gap-5 border-b border-line bg-paper px-5 py-3 text-xs text-ink-soft"><span>Order <b class="text-ink" x-text="o.id"></b></span><span>Placed <b class="text-ink" x-text="o.date"></b></span><span>Total <b class="text-ink" x-text="$money(o.total)"></b></span></div><div class="flex flex-wrap items-center gap-4 p-5"><div class="flex"><div class="ph h-14 w-14 rounded-xl border-2 border-white"><img :src="o.imgs[0]" :alt="''" loading="lazy" class="ph-img" /></div><div class="ph -ml-3 h-14 w-14 rounded-xl border-2 border-white"><img :src="o.imgs[1]" :alt="''" loading="lazy" class="ph-img" /></div></div><div class="min-w-[180px] flex-1"><div class="flex items-center gap-2 font-semibold"><span class="h-2 w-2 rounded-full" :class="o.dot"></span><span x-text="o.status"></span></div><div class="mt-0.5 text-[13px] text-ink-muted" x-text="o.detail"></div></div><div class="flex gap-2"><a :href="o.href" class="btn btn-sm btn-primary" x-text="o.action"></a><button class="btn btn-sm btn-outline">Buy again</button></div></div></div></template>
+        </div>
+
+        <div x-show="section === 'saved'" x-cloak class="grid gap-4">
+          <div class="flex items-end justify-between"><h1 class="h-page">Saved gifts</h1><button class="link text-[13px]" @click="$store.toast.show('Share link copied')">Share list</button></div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"><template x-for="p in savedItems" :key="p.id"><div><!-- @include product-card --></div></template></div>
+          <p x-show="!savedItems.length" class="card p-10 text-center text-sm text-ink-muted">Tap the heart on any product to save it here.</p>
+        </div>
+
+        <div x-show="section === 'addresses'" x-cloak class="grid gap-4">
+          <h1 class="h-page">Addresses &amp; payment</h1>
+          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"><div class="card border-[1.5px] !border-red-600 p-5"><div class="flex justify-between"><b class="text-sm">Home</b><span class="badge bg-red-50 text-red-800">DEFAULT</span></div><p class="mt-2 text-[13px] leading-relaxed text-ink-muted">Ada Mercer<br />14 Wharf Lane, Flat 3<br />London EC2A 4BX</p></div><div class="card p-5"><b class="text-sm">Mum</b><p class="mt-2 text-[13px] leading-relaxed text-ink-muted">Helen Mercer<br />7 Orchard Close<br />Bath BA1 5QT</p></div><button class="grid min-h-[140px] place-items-center rounded-2xl border-[1.5px] border-dashed border-line-strong text-sm font-semibold text-ink-muted hover:border-ink hover:text-ink">+ Add address</button></div>
+          <h2 class="mt-2 text-lg font-semibold">Saved cards</h2>
+          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"><div class="grid aspect-[1.6/1] content-between rounded-2xl bg-gradient-to-br from-navy to-[#2D5286] p-5 text-white"><div class="flex justify-between"><b class="tracking-wider">VISA</b><span class="badge bg-white/15">DEFAULT</span></div><div><div class="font-mono tracking-[.14em]">•••• 4242</div><div class="mt-1 text-[11px] text-white/70">Ada Mercer · 08/28</div></div></div><button class="grid aspect-[1.6/1] place-items-center rounded-2xl border-[1.5px] border-dashed border-line-strong text-sm font-semibold text-ink-muted hover:border-ink hover:text-ink">+ Add a card</button></div>
+        </div>
+
+        <div x-show="section === 'settings'" x-cloak class="grid gap-4">
+          <h1 class="h-page">Profile &amp; settings</h1>
+          <form class="card p-6" @submit.prevent="$store.toast.show('Changes saved')"><div class="mb-4 font-semibold">Personal details</div><div class="grid gap-3.5 sm:grid-cols-2"><div><label class="label">First name</label><input class="input" value="Ada" /></div><div><label class="label">Last name</label><input class="input" value="Mercer" /></div><div><label class="label">Email</label><input class="input" value="ada@studio.co" /></div><div><label class="label">Phone</label><input class="input" value="+44 7700 900312" /></div></div><button class="btn btn-md btn-primary mt-5">Save changes</button></form>
+          <div class="card divide-y divide-line px-6"><div class="flex items-center gap-4 py-4"><div class="flex-1"><div class="text-sm font-semibold">Order updates by SMS</div><div class="mt-0.5 text-xs text-ink-soft">Dispatch and delivery-window texts</div></div><button type="button" role="switch" :aria-checked="prefs.sms" class="relative h-[26px] w-[46px] flex-none rounded-full transition" :class="prefs.sms ? 'bg-red-600' : 'bg-line-strong'" @click="prefs.sms = !prefs.sms"><span class="absolute top-[3px] h-5 w-5 rounded-full bg-white shadow transition-all" :class="prefs.sms ? 'left-[23px]' : 'left-[3px]'"></span></button></div><div class="flex items-center gap-4 py-4"><div class="flex-1"><div class="text-sm font-semibold">Gift reminders</div><div class="mt-0.5 text-xs text-ink-soft">An email 14 days before dates you’ve saved</div></div><button type="button" role="switch" :aria-checked="prefs.reminders" class="relative h-[26px] w-[46px] flex-none rounded-full transition" :class="prefs.reminders ? 'bg-red-600' : 'bg-line-strong'" @click="prefs.reminders = !prefs.reminders"><span class="absolute top-[3px] h-5 w-5 rounded-full bg-white shadow transition-all" :class="prefs.reminders ? 'left-[23px]' : 'left-[3px]'"></span></button></div><div class="flex items-center gap-4 py-4"><div class="flex-1"><div class="text-sm font-semibold">New arrivals newsletter</div><div class="mt-0.5 text-xs text-ink-soft">One email a fortnight</div></div><button type="button" role="switch" :aria-checked="prefs.news" class="relative h-[26px] w-[46px] flex-none rounded-full transition" :class="prefs.news ? 'bg-red-600' : 'bg-line-strong'" @click="prefs.news = !prefs.news"><span class="absolute top-[3px] h-5 w-5 rounded-full bg-white shadow transition-all" :class="prefs.news ? 'left-[23px]' : 'left-[3px]'"></span></button></div><div class="flex items-center gap-4 py-4"><div class="flex-1"><div class="text-sm font-semibold">Personalised recommendations</div><div class="mt-0.5 text-xs text-ink-soft">Uses your orders and saved items</div></div><button type="button" role="switch" :aria-checked="prefs.recs" class="relative h-[26px] w-[46px] flex-none rounded-full transition" :class="prefs.recs ? 'bg-red-600' : 'bg-line-strong'" @click="prefs.recs = !prefs.recs"><span class="absolute top-[3px] h-5 w-5 rounded-full bg-white shadow transition-all" :class="prefs.recs ? 'left-[23px]' : 'left-[3px]'"></span></button></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @include footer {"tab":"you"} -->
+</body>
+</html>

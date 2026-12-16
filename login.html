@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · GiftedHugs</title>
+  <meta name="description" content="Gifts that hug back — fashion, home and beauty, wrapped free." />
+  <link rel="icon" href="/assets/giftedhugs-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body style="--band:#13294B; --band-ink:#E3E9F2">
+  <!-- @include header {"active":""} -->
+  <main>
+    <section x-data="{ mode: 'in', show: false }" class="container-gh grid gap-6 pt-8 lg:grid-cols-2">
+      <div class="card grid content-start gap-5 p-6 sm:p-10">
+        <div class="flex gap-1 justify-self-start rounded-full bg-sunk p-1"><template x-for="t in [['in','Sign in'],['up','Create account']]"><button type="button" class="rounded-full px-5 py-2.5 text-[13px] font-semibold transition" :class="(mode === t[0] || (t[0] === 'in' && mode === 'reset')) ? 'bg-white shadow-pill' : 'text-ink-soft'" @click="mode = t[0]" x-text="t[1]"></button></template></div>
+        <div x-show="mode === 'in'" class="grid gap-4">
+          <div><h1 class="h-page">Welcome back</h1><p class="mt-1.5 text-sm text-ink-muted">Sign in to see your orders, saved gifts and Hugs points.</p></div>
+          <div class="grid grid-cols-2 gap-2.5"><button class="btn btn-md btn-outline !border-line-strong"> Apple</button><button class="btn btn-md btn-outline !border-line-strong"><b class="text-[#2C5A74]">G</b> Google</button></div>
+          <div class="flex items-center gap-3 text-xs text-ink-faint"><span class="h-px flex-1 bg-line"></span>or<span class="h-px flex-1 bg-line"></span></div>
+          <div><label class="label" for="em">Email address</label><input id="em" type="email" class="input" value="ada@studio.co" autocomplete="email" /></div>
+          <div><div class="mb-1.5 flex justify-between"><label class="text-xs font-semibold" for="pw">Password</label><button type="button" class="text-xs font-semibold text-red-600 underline" @click="mode = 'reset'">Forgot password?</button></div><div class="relative"><input id="pw" :type="show ? 'text' : 'password'" class="input pr-16" value="giftedhugs" autocomplete="current-password" /><button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold" @click="show = !show" x-text="show ? 'Hide' : 'Show'"></button></div></div>
+          <label class="flex items-center gap-2.5 text-sm"><input type="checkbox" checked class="form-checkbox h-5 w-5 rounded border-line-strong text-red-600 focus:ring-red-600/20" /> Keep me signed in</label>
+          <a href="/account.html" class="btn btn-lg btn-primary">Sign in</a>
+          <p class="text-center text-[13px] text-ink-muted">New to GiftedHugs? <button type="button" class="link" @click="mode = 'up'">Create an account</button></p>
+        </div>
+        <div x-show="mode === 'up'" x-cloak class="grid gap-4" x-data="{ pw: '' }">
+          <div><h1 class="h-page">Create your account</h1><p class="mt-1.5 text-sm text-ink-muted">Takes 30 seconds. 10% off your first order, applied automatically.</p></div>
+          <div class="grid grid-cols-2 gap-3"><div><label class="label">First name</label><input class="input" /></div><div><label class="label">Last name</label><input class="input" /></div></div>
+          <div><label class="label">Email address</label><input type="email" class="input" placeholder="you@example.com" /></div>
+          <div><label class="label">Password</label><input type="password" x-model="pw" class="input" placeholder="At least 8 characters" /><div class="mt-2 flex gap-1"><template x-for="n in 4"><span class="h-1 flex-1 rounded-full" :class="Math.min(4, Math.floor(pw.length / 3)) >= n ? 'bg-red-600' : 'bg-line'"></span></template></div></div>
+          <label class="flex items-start gap-2.5 text-[13px] text-ink-muted"><input type="checkbox" class="form-checkbox mt-0.5 h-5 w-5 rounded border-line-strong text-red-600 focus:ring-red-600/20" /> Send me new arrivals and gift reminders. One email a fortnight.</label>
+          <a href="/account.html" class="btn btn-lg btn-primary">Create account</a>
+          <p class="text-center text-[11px] text-ink-soft">By continuing you agree to our <a href="#" class="underline !text-ink-soft">Terms</a> and <a href="#" class="underline !text-ink-soft">Privacy policy</a>.</p>
+        </div>
+        <div x-show="mode === 'reset'" x-cloak class="grid gap-4" x-data="{ sent: false }">
+          <button type="button" class="justify-self-start text-[13px] font-semibold" @click="mode = 'in'">← Back to sign in</button>
+          <div><h1 class="h-page">Reset your password</h1><p class="mt-1.5 text-sm text-ink-muted">We'll email a secure link. It expires in 30 minutes.</p></div>
+          <div><label class="label">Email address</label><input type="email" class="input" value="ada@studio.co" /></div>
+          <button type="button" class="btn btn-lg btn-primary" @click="sent = true">Send reset link</button>
+          <div x-show="sent" x-transition class="flex gap-3 rounded-2xl bg-red-50 p-4 text-[13px] text-red-800"><span class="grid h-6 w-6 flex-none place-items-center rounded-full bg-red-600 text-white"><i class="ti ti-check text-[14px]" aria-hidden="true"></i></span>If an account exists for that address, a link is on its way.</div>
+        </div>
+      </div>
+      <div class="relative grid min-h-[520px] content-between gap-8 overflow-hidden rounded-3xl bg-gradient-to-br from-navy to-[#2D5286] p-8 text-white sm:p-10">
+        <div class="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-sunny/15"></div><div class="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-red-600/20"></div>
+        <img src="/assets/giftedhugs-logo-white.png" alt="GiftedHugs" class="relative h-11 w-auto justify-self-start drop-shadow" />
+        <div class="relative"><div class="eyebrow text-sunny">Members get more</div><div class="mt-3 max-w-[14ch] font-display text-[42px] font-semibold leading-tight">Every gift you send earns a hug back</div></div>
+        <div class="relative grid gap-3"><div class="flex items-center gap-3.5 rounded-2xl border border-white/15 bg-white/5 p-4"><span class="grid h-10 w-10 flex-none place-items-center rounded-full font-bold bg-sunny text-ink">%</span><div><div class="text-sm font-semibold">10% off your first order</div><div class="text-xs text-white/70">Applied automatically at checkout</div></div></div><div class="flex items-center gap-3.5 rounded-2xl border border-white/15 bg-white/5 p-4"><span class="grid h-10 w-10 flex-none place-items-center rounded-full font-bold bg-red-600 text-white">♥</span><div><div class="text-sm font-semibold">Hugs points on every order</div><div class="text-xs text-white/70">1 point per £1 — 500 points = £5</div></div></div><div class="flex items-center gap-3.5 rounded-2xl border border-white/15 bg-white/5 p-4"><span class="grid h-10 w-10 flex-none place-items-center rounded-full font-bold bg-white text-ink">✓</span><div><div class="text-sm font-semibold">Saved gifts & addresses</div><div class="text-xs text-white/70">Check out in one tap next time</div></div></div></div>
+      </div>
+    </section>
+    <p class="container-gh pt-5 text-center text-[13px] text-ink-muted">Just want to check out? <a href="/checkout.html" class="link">Continue as guest</a></p>
+  </main>
+  <!-- @include footer {"tab":"you"} -->
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>T-shirts &amp; hoodies in 3D · GiftedHugs</title>
+  <meta name="description" content="Turn our crew T-shirt and pullover hoodie round in 3D, zoom in on the fabric and stitching, and pick your colour and size." />
+  <link rel="icon" href="/assets/giftedhugs-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body style="--band:#0B1F3A; --band-ink:#E3E9F2">
+  <!-- @include header {"active":"new"} -->
+  <main x-data="apparel">
+    <nav class="container-gh pt-5 text-xs text-ink-soft" aria-label="Breadcrumb"><ol class="flex flex-wrap gap-2"><li><a href="/index.html" class="!text-ink-soft hover:!text-ink">Home</a></li><li aria-hidden="true">/</li><li><a href="/personalise.html" class="!text-ink-soft hover:!text-ink">Personalise</a></li><li aria-hidden="true">/</li><li class="text-ink" aria-current="page" x-text="product.name"></li></ol></nav>
+
+    <section class="container-gh grid gap-6 pt-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10">
+      <!-- viewer -->
+      <div class="relative min-w-0 lg:sticky lg:top-24 lg:self-start">
+        <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[radial-gradient(120%_90%_at_50%_30%,#f6f4f1_0%,#e6e2dc_55%,#d6d1ca_100%)] sm:aspect-[5/5] lg:aspect-auto lg:h-[min(78vh,760px)]">
+          <div x-ref="stage" class="absolute inset-0 cursor-grab active:cursor-grabbing" role="img" :aria-label="`3D view of the ${A.colours[colour].name.toLowerCase()} ${product.name.toLowerCase()}. Drag to turn it, scroll or pinch to zoom.`"></div>
+
+          <!-- loading / fallback -->
+          <div x-show="loading" x-transition.opacity class="pointer-events-none absolute inset-0 grid place-items-center">
+            <div class="flex items-center gap-2 rounded-full bg-white/85 px-4 py-2 text-[13px] font-semibold text-ink shadow-pill"><span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-ink/20 border-t-ink"></span> Loading 3D model…</div>
+          </div>
+          <div x-show="failed" x-cloak class="absolute inset-0 grid place-items-center p-8 text-center text-sm text-ink-muted">The 3D view isn't available on this device. Photos and details are on the right.</div>
+
+          <!-- view buttons -->
+          <div class="absolute inset-x-0 bottom-4 flex justify-center">
+            <div class="inline-flex rounded-full bg-white/90 p-1 shadow-pill backdrop-blur" role="group" aria-label="View">
+              <template x-for="v in A.views" :key="v[0]">
+                <button type="button" class="rounded-full px-4 py-2 text-[13px] font-semibold transition" :class="view === v[0] ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'" :aria-pressed="view === v[0]" @click="setView(v[0])" x-text="v[1]"></button>
+              </template>
+            </div>
+          </div>
+          <!-- rotate / zoom / reset -->
+          <div class="absolute right-3 top-3 grid gap-2">
+            <button type="button" class="icon-btn bg-white/90 shadow-pill" :class="spinning && '!bg-ink !text-white'" :aria-pressed="spinning" @click="spin()" aria-label="Turn it round"><i class="ti ti-rotate-360 text-[18px]" aria-hidden="true"></i></button>
+            <button type="button" class="icon-btn bg-white/90 shadow-pill" @click="zoom(0.8)" aria-label="Zoom in"><i class="ti ti-zoom-in text-[18px]" aria-hidden="true"></i></button>
+            <button type="button" class="icon-btn bg-white/90 shadow-pill" @click="zoom(1.25)" aria-label="Zoom out"><i class="ti ti-zoom-out text-[18px]" aria-hidden="true"></i></button>
+            <button type="button" class="icon-btn bg-white/90 shadow-pill" @click="reset()" aria-label="Reset view"><i class="ti ti-refresh text-[18px]" aria-hidden="true"></i></button>
+          </div>
+          <div class="pointer-events-none absolute left-4 top-4 hidden rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-semibold text-ink-muted sm:block"><i class="ti ti-hand-move text-[13px]" aria-hidden="true"></i> Drag to turn · scroll to zoom</div>
+        </div>
+      </div>
+
+      <!-- panel -->
+      <div class="grid content-start gap-6">
+        <div>
+          <div class="eyebrow text-red-600">GiftedHugs blanks · 3D view</div>
+          <h1 class="mt-2 font-display text-[34px] font-semibold leading-tight sm:text-[40px]" x-text="product.name"></h1>
+          <p class="mt-2 text-[15px] text-ink-muted" x-text="product.blurb"></p>
+          <div class="mt-3 text-[26px] font-bold" x-text="$money(item.price)"></div>
+        </div>
+
+        <div>
+          <div class="label !text-[13px]">Product</div>
+          <div class="inline-flex rounded-full border border-line-strong bg-white p-1" role="radiogroup" aria-label="Product">
+            <template x-for="p in A.products" :key="p.type">
+              <button type="button" role="radio" class="flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition" :class="type === p.type ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'" :aria-checked="type === p.type" @click="type = p.type">
+                <i class="ti text-[17px]" :class="p.type === 'tee' ? 'ti-shirt' : 'ti-hanger'" aria-hidden="true"></i><span x-text="p.label"></span>
+              </button>
+            </template>
+          </div>
+        </div>
+
+        <div>
+          <div class="label !text-[13px]">Colour · <span class="font-normal text-ink-muted" x-text="A.colours[colour].name"></span></div>
+          <div class="flex flex-wrap gap-2.5" role="radiogroup" aria-label="Colour">
+            <template x-for="(c, i) in A.colours" :key="c.name">
+              <button type="button" role="radio" class="h-10 w-10 rounded-full ring-offset-2 ring-offset-paper transition" :class="colour === i ? 'ring-2 ring-ink' : 'ring-1 ring-line-strong hover:ring-ink-faint'" :style="'background:' + c.hex" :aria-checked="colour === i" :aria-label="c.name" @click="colour = i"></button>
+            </template>
+          </div>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div>
+            <div class="label !text-[13px]">View</div>
+            <div class="flex gap-2"><template x-for="v in A.views" :key="v[0]"><button type="button" class="opt flex-1" :class="view === v[0] && 'opt-on'" @click="setView(v[0])" x-text="v[1]"></button></template></div>
+          </div>
+          <div>
+            <div class="label !text-[13px]">Rotate &amp; zoom</div>
+            <div class="flex gap-2">
+              <button type="button" class="opt flex-1" :class="spinning && 'opt-on'" @click="spin()" :aria-pressed="spinning"><i class="ti ti-rotate-360 text-[16px]" aria-hidden="true"></i><span class="sr-only">Turn it round</span></button>
+              <button type="button" class="opt flex-1" @click="zoom(0.8)" aria-label="Zoom in"><i class="ti ti-zoom-in text-[16px]" aria-hidden="true"></i></button>
+              <button type="button" class="opt flex-1" @click="zoom(1.25)" aria-label="Zoom out"><i class="ti ti-zoom-out text-[16px]" aria-hidden="true"></i></button>
+              <button type="button" class="opt flex-1" @click="reset()" aria-label="Reset view"><i class="ti ti-refresh text-[16px]" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="label !text-[13px]">Size · <span class="font-normal text-ink-muted" x-text="size"></span></div>
+          <div class="flex flex-wrap gap-2"><template x-for="s in A.sizes" :key="s"><button type="button" class="opt" :class="size === s && 'opt-on'" @click="size = s" x-text="s"></button></template></div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button type="button" class="btn btn-lg btn-primary flex-1" @click="add()">Add to bag · <span x-text="$money(item.price)"></span></button>
+          <a :href="'/personalise.html?product=' + type" class="btn btn-lg btn-outline">Add a name</a>
+        </div>
+
+        <ul class="grid gap-2 border-t border-line pt-5 text-[13px] text-ink-muted">
+          <template x-for="d in product.details" :key="d"><li class="flex gap-2.5"><i class="ti ti-check mt-0.5 text-red-600" aria-hidden="true"></i><span x-text="d"></span></li></template>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <!-- @include footer {"tab":"shop"} -->
+</body>
+</html>

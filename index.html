@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gifts that hug back · GiftedHugs</title>
+  <meta name="description" content="Gifts that hug back — fashion, home and beauty, wrapped free." />
+  <link rel="icon" href="/assets/giftedhugs-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Anton&family=Caveat:wght@700&family=Shrikhand&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body style="--band:#E8BE1E; --band-ink:#0B1F3A">
+  <!-- @include header {"active":"new","band":"hidden"} -->
+  <main>
+    <!-- hero band: reaches up behind the (transparent) header so the band + hearts run under both, then fades into the page -->
+    <section class="relative isolate -mt-px overflow-x-clip pb-6 lg:pb-8">
+      <div class="absolute inset-x-0 -top-40 bottom-0 -z-20 bg-[var(--band)] transition-colors duration-700"></div>
+      <div class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-b from-transparent to-paper"></div>
+      <canvas x-data="hearts" class="pointer-events-none absolute inset-x-0 -top-40 bottom-0 -z-10 h-[calc(100%+10rem)] w-full"></canvas>
+
+      <!-- category tab bar above the banner: sits straight on the band (colours follow --band-ink), icon + label; active tab = white tile + bold label -->
+      <nav x-data="site" class="container-gh pb-1 lg:pb-0" aria-label="Popular categories">
+        <div class="-mx-1.5 sm:mx-0">
+          <!-- phone: fades out on the right so it reads as scrollable -->
+          <div class="no-scrollbar flex snap-x overflow-x-auto px-1.5 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-40px),transparent)] sm:justify-between sm:px-2 sm:[mask-image:none] lg:px-4">
+            <template x-for="(c, i) in [{ name: 'For you', icon: 'sparkles', href: '/index.html', active: true }, ...categories]" :key="c.name">
+              <a :href="c.href" :aria-current="c.active && 'page'" class="mega-item group relative flex min-w-[64px] flex-none snap-start flex-col items-center gap-0.5 rounded-xl px-1.5 py-1.5 text-center outline-none !text-[var(--band-ink)] focus-visible:ring-2 focus-visible:ring-[var(--band-ink)] lg:min-w-0 lg:flex-row lg:gap-1.5 lg:px-2 lg:py-1" :style="`animation-delay:${80 + i * 40}ms`">
+                <span class="relative grid h-9 w-11 flex-none place-items-center rounded-xl transition duration-300 ease-soft group-active:scale-95 lg:w-10"
+                      :class="c.active ? 'bg-white/55 shadow-[0_2px_10px_rgba(11,31,58,.08)]' : 'group-hover:bg-white/30'">
+                  <i class="ti relative text-[22px] transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:-rotate-6" :class="'ti-' + c.icon" aria-hidden="true"></i>
+                  <span x-show="c.badge" class="absolute -right-2 -top-0.5 rounded-full bg-red-600 px-1 py-0.5 text-[8px] font-bold leading-none text-white ring-2 ring-white" x-text="c.badge"></span>
+                </span>
+                <span class="max-w-[76px] truncate text-xs leading-tight transition-opacity duration-200 lg:max-w-none lg:text-[13px]" :class="c.active ? 'font-bold' : 'font-medium opacity-80 group-hover:opacity-100'" x-text="c.name"></span>
+              </a>
+            </template>
+          </div>
+        </div>
+      </nav>
+
+      <div x-data="hero" class="container-gh grid gap-4 pt-2 lg:grid-cols-[minmax(0,2.1fr)_minmax(260px,1fr)] lg:gap-5">
+        <div x-ref="swiper" class="swiper w-full overflow-hidden rounded-4xl">
+          <div class="swiper-wrapper">
+            <template x-for="(s, i) in slides" :key="i">
+              <div class="swiper-slide">
+                <div class="relative isolate grid h-full min-h-[380px] grid-cols-1 overflow-hidden md:grid-cols-[1.05fr_.95fr] lg:min-h-[400px]" :style="'background:' + s.card">
+                  <!-- phone: the photo sits behind the text, under a wash of the slide colour (side by side from md up) -->
+                  <img :src="s.img" alt="" :loading="i ? 'lazy' : 'eager'" class="absolute inset-0 -z-10 h-full w-full object-cover md:hidden" />
+                  <div class="absolute inset-0 -z-10 md:hidden" :style="'background:' + s.scrim"></div>
+                  <div class="grid content-center gap-3 px-6 py-8 sm:px-10 lg:py-9">
+                    <div class="text-lg font-medium sm:text-xl" :class="s.sub" x-text="s.eyebrow"></div>
+                    <h1 class="font-display text-[40px] font-semibold leading-[1] tracking-tight sm:text-[50px]" :class="s.txt">
+                      <span class="inline-block px-3 pb-1" :class="s.hl" x-text="s.h1"></span><br /><span x-text="s.h2"></span>
+                    </h1>
+                    <p class="max-w-[34ch] text-[15px] leading-relaxed" :class="s.sub" x-text="s.body"></p>
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                      <a href="/shop.html" class="btn btn-md" :class="s.cta" x-text="s.label"></a>
+                      <template x-for="c in s.chips"><a href="/category.html" class="hidden rounded-full bg-white/90 px-4 py-2.5 text-xs font-semibold !text-ink hover:bg-white sm:inline-flex" x-text="c"></a></template>
+                    </div>
+                  </div>
+                  <div class="ph hidden !bg-transparent md:grid" style="background: repeating-linear-gradient(135deg, rgba(11,31,58,.05) 0 12px, transparent 12px 24px)"><img :src="s.img" alt="" :loading="i ? 'lazy' : 'eager'" class="ph-img" /></div>
+                </div>
+              </div>
+            </template>
+          </div>
+          <div x-ref="dots" class="swiper-pagination !bottom-4 !left-6 !w-auto sm:!left-10" :class="cur.txt"></div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-[1.25fr_1fr] lg:gap-4">
+          <a href="/product.html" class="grid content-between gap-2.5 rounded-4xl bg-white p-4 !text-ink transition hover:-translate-y-0.5">
+            <div class="ph min-h-[110px] rounded-2xl lg:min-h-[88px]"><img src="/assets/photos/side-trainer.webp" alt="White trainers" class="ph-img" /></div>
+            <div><div class="text-[17px] font-semibold">The trainer, reissued</div><div class="mt-1 text-[13px] text-ink-muted">Six colours, back in stock</div></div>
+            <span class="btn btn-sm btn-dark justify-self-start">Shop now</span>
+          </a>
+          <a href="/shop.html" class="grid content-between gap-2.5 rounded-4xl bg-red-50 p-4 !text-ink transition hover:-translate-y-0.5">
+            <div><div class="flex items-center gap-1.5 text-[15px] font-semibold"><i class="ti ti-gift text-[18px] text-red-600" aria-hidden="true"></i>Free gift wrapping</div><div class="mt-1 text-xs text-red-900">Every order, with a handwritten note</div></div>
+            <div class="flex items-center gap-2"><div class="ph h-14 flex-1 rounded-xl lg:h-12"><img src="/assets/photos/side-join.webp" alt="" class="ph-img" /></div><span class="btn btn-sm btn-primary">Find a gift</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section x-data="site" class="pt-4">
+      <div class="container-gh">
+        <div class="mb-6 flex items-end justify-between gap-4">
+          <div><div class="eyebrow mb-1.5 text-red-600">Gift finder</div><h2 class="h-section">Shop by occasion</h2></div>
+          <a href="/shop.html" class="link whitespace-nowrap text-[13px]">View all</a>
+        </div>
+        <div class="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-4 sm:px-0 lg:grid-cols-8">
+          <template x-for="o in occasions" :key="o.name">
+            <a :href="o.href" class="ph group aspect-[4/5] w-[140px] flex-none snap-start items-end justify-items-start rounded-2xl p-3 text-left !text-white sm:w-auto">
+              <img :src="o.img" alt="" loading="lazy" class="ph-img transition duration-500 ease-soft group-hover:scale-105" />
+              <span class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent"></span>
+              <span><span class="block font-display text-[17px] font-semibold leading-tight" x-text="o.name"></span><span class="mt-0.5 block text-xs text-white/85" x-text="o.note"></span></span>
+            </a>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- @include rail {"key":"deals","title":"Today's best deals for you","eyebrow":"Ends Sunday"} -->
+
+    <!-- @include studio {"mode":"featured","htag":"h2","spacing":"mt-10 lg:mt-12"} -->
+
+    <section class="pt-10 lg:pt-12">
+      <div class="container-gh grid gap-4 md:grid-cols-3">
+        <a href="/category.html" class="grid grid-rows-[160px_1fr] overflow-hidden rounded-3xl bg-red-50 !text-ink"><div class="ph !bg-transparent" style="background: repeating-linear-gradient(135deg, rgba(11,31,58,.06) 0 12px, transparent 12px 24px)"><img src="/assets/photos/life-home.webp" alt="Living room with cushions" loading="lazy" class="ph-img" /></div><div class="grid grid-rows-[auto_auto_1fr_auto] gap-2 p-5"><div class="eyebrow text-red-800">Fresh this week</div><div class="font-display text-2xl font-semibold leading-tight">Home &amp; living, up to 30% off</div><div></div><span class="btn btn-sm btn-dark justify-self-start">Shop now</span></div></a>
+        <a href="/category.html" class="grid grid-rows-[160px_1fr] overflow-hidden rounded-3xl bg-sunk !text-ink"><div class="ph !bg-transparent" style="background: repeating-linear-gradient(135deg, rgba(11,31,58,.06) 0 12px, transparent 12px 24px)"><img src="/assets/photos/life-rain.webp" alt="Yellow raincoat in the rain" loading="lazy" class="ph-img" /></div><div class="grid grid-rows-[auto_auto_1fr_auto] gap-2 p-5"><div class="eyebrow text-ink-muted">New season</div><div class="font-display text-2xl font-semibold leading-tight">Outerwear built for rain</div><div></div><span class="btn btn-sm btn-dark justify-self-start">Shop now</span></div></a>
+        <a href="/category.html" class="grid grid-rows-[160px_1fr] overflow-hidden rounded-3xl bg-red-50 !text-ink"><div class="ph !bg-transparent" style="background: repeating-linear-gradient(135deg, rgba(11,31,58,.06) 0 12px, transparent 12px 24px)"><img src="/assets/photos/life-gift.webp" alt="Wrapped gift box" loading="lazy" class="ph-img" /></div><div class="grid grid-rows-[auto_auto_1fr_auto] gap-2 p-5"><div class="eyebrow text-red-800">Gifting</div><div class="font-display text-2xl font-semibold leading-tight">Under £50, wrapped free</div><div></div><span class="btn btn-sm btn-dark justify-self-start">Shop now</span></div></a>
+      </div>
+    </section>
+
+    <!-- @include rail {"key":"outerwear","title":"30% off or more on outerwear","eyebrow":"Mid-season"} -->
+
+    <section class="pt-10 lg:pt-12">
+      <div class="container-gh">
+        <a href="/search.html" class="relative grid place-items-center overflow-hidden rounded-3xl border border-line bg-sunk px-5 py-14 text-center !text-ink">
+          <div class="absolute inset-0 grid grid-cols-4 grid-rows-2 gap-2 p-2 sm:grid-cols-6 lg:grid-cols-8 max-lg:[&>*:nth-child(n+13)]:hidden max-sm:[&>*:nth-child(n+9)]:hidden" aria-hidden="true"><!-- product mosaic: fills the card in 2 rows (4 / 6 / 8 per row) --><div class="ph rounded-xl"><img src="/assets/photos/p1.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p9.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p26.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p13.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p3.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p5.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p16.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p11.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p24.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p2.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p10.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p20.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p14.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p25.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p8.webp" alt="" loading="lazy" class="ph-img" /></div><div class="ph rounded-xl"><img src="/assets/photos/p15.webp" alt="" loading="lazy" class="ph-img" /></div></div>
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_62%_80%_at_center,theme(colors.paper)_42%,theme(colors.paper/80%)_68%,theme(colors.paper/30%)_100%)]"></div>
+          <div class="relative w-full max-w-xl">
+            <div class="font-display text-4xl font-semibold">GiftedHugs <span class="text-red-600">AI</span></div>
+            <p class="mb-5 mt-2 text-[13px] text-ink-muted">Describe what you need — we'll find it across 12,000 products.</p>
+            <div class="flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-5 pr-1.5 shadow-lift">
+              <span class="flex-1 text-left text-sm text-ink-soft">“A warm coat for a rainy commute, under £200”</span>
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-red-600 text-white"><i class="ti ti-arrow-right text-[16px]" aria-hidden="true"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="pt-10 lg:pt-12">
+      <div class="container-gh grid gap-5 md:grid-cols-2">
+        <div class="ph relative min-h-[300px] items-end justify-items-start rounded-3xl p-6"><img src="/assets/photos/editorial.webp" alt="Garments being made in a studio" loading="lazy" class="ph-img" />
+          <div class="rounded-2xl bg-white/95 p-5"><div class="eyebrow text-red-600">The edit</div><div class="mt-2 font-display text-[28px] font-semibold leading-tight">How we choose what we sell</div><p class="mb-3 mt-2 text-[13px] text-ink-muted">Four questions every product answers before it reaches the shelf.</p><a href="#" class="link text-[13px]">Read the standard →</a></div>
+        </div>
+        <div class="grid gap-5">
+          <div class="grid gap-2 rounded-3xl bg-red-600 p-7 text-white"><div class="eyebrow text-white/80">Mid-season</div><div class="font-display text-[30px] font-semibold leading-tight">Up to 30% off selected</div><div class="text-[13px] text-white/85">Ends Sunday. No code needed.</div><a href="/sale.html" class="btn btn-md btn-ghost mt-2 justify-self-start">Shop the sale</a></div>
+          <div class="grid gap-2 rounded-3xl bg-ink p-7 text-white"><div class="eyebrow text-sunny">App only</div><div class="font-display text-[30px] font-semibold leading-tight">Early access, every Thursday</div><div class="text-[13px] text-white/75">Get the app and shop new in 24 hours ahead.</div><a href="#" class="btn btn-md btn-sunny mt-2 justify-self-start">Get the app</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- @include rail {"key":"home","title":"Best sellers in home & living","eyebrow":"Customer favourites"} -->
+
+    <section class="pt-10 lg:pt-12">
+      <div class="container-gh">
+        <div class="relative isolate grid items-center gap-6 overflow-hidden rounded-4xl bg-red-50 px-6 py-9 sm:px-10 md:grid-cols-[minmax(0,1fr)_minmax(300px,460px)]">
+          <svg class="absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="1130" cy="-20" r="150" fill="#FFD0DA"/><circle cx="60" cy="250" r="120" fill="#FFD0DA"/>
+            <path d="M-20 170 C 180 110, 320 230, 520 160 S 860 90, 1220 170" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+            <g fill="#FF1A4B" opacity=".18"><path d="M620 40 c-9 -9 -20 -3 -20 6 c0 11 20 20 20 20 c0 0 20 -9 20 -20 c0 -9 -11 -15 -20 -6 z"/><path d="M1010 150 c-13 -13 -30 -4 -30 9 c0 16 30 30 30 30 c0 0 30 -14 30 -30 c0 -13 -17 -22 -30 -9 z"/></g>
+          </svg>
+          <div>
+            <h2 class="font-display text-[30px] font-semibold leading-tight">Get 10% off your first order</h2>
+            <p class="mt-1.5 text-sm text-ink-muted">New arrivals and gift reminders. One email a fortnight.</p>
+          </div>
+          <form class="flex gap-2 rounded-full bg-white p-1.5 shadow-pill" @submit.prevent="$store.toast.show('You’re subscribed — check your inbox')" x-data>
+            <label for="nl" class="sr-only">Email</label>
+            <input id="nl" type="email" required placeholder="you@example.com" class="min-w-0 flex-1 rounded-full bg-transparent px-4 text-[15px] outline-none" />
+            <button class="btn btn-md btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @include footer {"tab":"home"} -->
+</body>
+</html>

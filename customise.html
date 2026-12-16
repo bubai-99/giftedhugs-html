@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customise your knit · GiftedHugs</title>
+  <meta name="description" content="Gifts that hug back — fashion, home and beauty, wrapped free." />
+  <link rel="icon" href="/assets/giftedhugs-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body style="--band:#13294B; --band-ink:#E3E9F2">
+  <!-- @include header {"active":"women"} -->
+  <main>
+    <nav class="container-gh pt-5 text-xs text-ink-soft" aria-label="Breadcrumb"><ol class="flex flex-wrap gap-2"><li><a href="/index.html" class="!text-ink-soft hover:!text-ink">Home</a></li><li aria-hidden="true">/</li><li><a href="/category.html" class="!text-ink-soft hover:!text-ink">Knitwear</a></li><li aria-hidden="true">/</li><li class="text-ink">Customise your knit</li></ol></nav>
+    <section x-data="customise" class="container-gh grid gap-8 pt-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,1fr)] lg:gap-10">
+      <div class="lg:sticky lg:top-24 lg:self-start">
+        <div class="ph relative aspect-square rounded-3xl"><img src="/assets/photos/g-front.webp" alt="Your custom merino crew" class="ph-img" />
+          <span class="badge absolute left-4 top-4 bg-red-600 text-white">MADE TO ORDER</span>
+          <div class="absolute inset-x-4 bottom-4 flex flex-wrap items-center gap-3 rounded-2xl bg-white/95 px-4 py-3"><span class="flex-1 text-xs text-ink-muted" x-text="summary"></span><button type="button" class="link text-xs" @click="pick = { body: 'Oat', cuff: 'None', fit: 'Regular', size: 'M' }; mono = ''">Reset</button></div>
+        </div>
+      </div>
+      <div class="grid content-start gap-4">
+        <div><div class="eyebrow text-red-600">Made for you</div><h1 class="h-page mt-2">Customise your knit</h1></div>
+        <template x-for="s in steps" :key="s.key">
+          <div class="card p-5">
+            <div class="mb-3 flex items-baseline justify-between"><div><div class="text-sm font-semibold" x-text="s.title"></div><div class="mt-0.5 text-[11px] text-ink-soft" x-text="s.hint"></div></div><span class="text-xs font-semibold" :class="extra(s.key) ? 'text-ink' : 'text-success'" x-text="extra(s.key) ? '+' + $money(extra(s.key)) : 'Included'"></span></div>
+            <div class="flex flex-wrap gap-2"><template x-for="o in s.opts"><button type="button" class="chip" :class="pick[s.key] === o[0] && '!border-red-600 !bg-red-50 font-semibold'" @click="pick[s.key] = o[0]"><span x-show="o[1]" class="h-3.5 w-3.5 rounded-full ring-1 ring-ink/15" :style="'background:' + o[1]"></span><span x-text="o[0]"></span></button></template></div>
+          </div>
+        </template>
+        <div class="card p-5">
+          <div class="text-sm font-semibold">Monogram <span class="font-normal text-ink-soft">· +£12, adds 2 days</span></div>
+          <div class="mt-3 flex flex-wrap gap-2.5"><label class="sr-only" for="mono">Initials</label><input id="mono" x-model="mono" maxlength="3" placeholder="Up to 3 letters" class="input min-w-[140px] flex-1 font-mono uppercase tracking-[.2em]" /><div class="flex gap-2"><template x-for="f in ['Serif', 'Block']"><button type="button" class="opt" :class="font === f && 'opt-on'" @click="font = f" x-text="f"></button></template></div></div>
+        </div>
+        <div class="grid gap-2 rounded-2xl bg-red-50 p-5 text-[13px]">
+          <div class="flex justify-between"><span class="text-red-900">Base knit, size <span x-text="pick.size"></span></span><span>£78.00</span></div>
+          <div class="flex justify-between" x-show="extra('cuff')"><span class="text-red-900">Contrast cuffs</span><span x-text="$money(extra('cuff'))"></span></div>
+          <div class="flex justify-between" x-show="monoPrice"><span class="text-red-900">Monogram</span><span>£12.00</span></div>
+          <div class="my-1 h-px bg-red-100"></div>
+          <div class="flex items-baseline justify-between"><span class="text-sm font-semibold">Total</span><span class="text-2xl font-bold" x-text="$money(total)"></span></div>
+          <div class="text-xs text-red-900">Made to order · ships in 10–12 days · final sale</div>
+        </div>
+        <button type="button" class="btn btn-lg btn-primary" @click="add()">Add customised knit · <span x-text="$money(total)"></span></button>
+        <button type="button" class="btn btn-md btn-outline" @click="$store.toast.show('Design saved to your account')">Save this design</button>
+      </div>
+    </section>
+  </main>
+  <!-- @include footer {"tab":"shop"} -->
+</body>
+</html>

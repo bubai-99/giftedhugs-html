@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout · GiftedHugs</title>
+  <meta name="description" content="Gifts that hug back — fashion, home and beauty, wrapped free." />
+  <link rel="icon" href="/assets/giftedhugs-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body style="--band:#13294B; --band-ink:#E3E9F2">
+  <!-- @include header {"active":""} -->
+  <main>
+    <section x-data="checkout" class="container-gh max-w-[1040px] pt-8">
+      <h1 class="h-page">Checkout</h1>
+      <ol class="mb-7 mt-5 flex items-center gap-2 text-xs font-semibold">
+        <template x-for="(t, i) in ['Contact', 'Delivery', 'Payment']"><li class="flex flex-1 items-center gap-2"><span class="grid h-7 w-7 flex-none place-items-center rounded-full" :class="step > i + 1 ? 'bg-red-600 text-white' : step === i + 1 ? 'bg-ink text-white' : 'border border-line-strong text-ink-faint'" x-text="step > i + 1 ? '✓' : i + 1"></span><span :class="step < i + 1 && 'text-ink-faint'" x-text="t"></span><span x-show="i < 2" class="h-0.5 flex-1 rounded" :class="step > i + 1 ? 'bg-red-600' : 'bg-line'"></span></li></template>
+      </ol>
+      <div class="grid gap-7 lg:grid-cols-[minmax(0,1.4fr)_minmax(300px,1fr)]">
+        <div class="grid content-start gap-4">
+          <div class="card p-5"><div class="flex items-center justify-between"><span class="font-semibold">1 · Contact</span><button type="button" class="text-xs font-semibold text-red-600" @click="step = 1">Edit</button></div><p class="mt-1 text-sm text-ink-muted">ada@studio.co · +44 7700 900312</p></div>
+          <div class="card p-5" :class="step === 2 && '!border-red-600 border-[1.5px]'">
+            <div class="mb-4 font-semibold">2 · Delivery</div>
+            <div class="grid gap-2.5"><template x-for="o in options"><label class="flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3.5 transition" :class="ship === o.key ? 'border-red-600 bg-red-50' : 'border-line hover:border-line-strong'"><input type="radio" name="ship" class="form-radio h-5 w-5 border-line-strong text-red-600 focus:ring-red-600/20" :value="o.key" x-model="ship" /><span class="flex-1"><span class="block text-sm font-semibold" x-text="o.title"></span><span class="text-xs text-ink-muted" x-text="o.detail"></span></span><span class="text-sm font-semibold" :class="!o.price && 'text-success'" x-text="o.price ? $money(o.price) : 'Free'"></span></label></template></div>
+            <div class="my-5 h-px bg-line"></div>
+            <div class="mb-3 text-sm font-semibold">Delivery address</div>
+            <div class="grid gap-3 sm:grid-cols-2"><div class=""><label class="label">First name</label><input class="input" value="Ada" /></div><div class=""><label class="label">Last name</label><input class="input" value="Mercer" /></div><div class="sm:col-span-2"><label class="label">Address</label><input class="input" value="14 Wharf Lane, Flat 3" /></div><div class=""><label class="label">City</label><input class="input" value="London" /></div><div class=""><label class="label">Postcode</label><input class="input font-mono" value="EC2A 4BX" /></div></div>
+            <label class="mt-4 flex items-center gap-2.5 text-sm"><input type="checkbox" x-model="billingSame" class="form-checkbox h-5 w-5 rounded border-line-strong text-red-600 focus:ring-red-600/20" /> Billing address is the same</label>
+            <button type="button" class="btn btn-lg btn-primary mt-5 w-full" @click="step = 3">Continue to payment</button>
+          </div>
+          <div class="card p-5" :class="step < 3 ? 'opacity-60' : '!border-red-600 border-[1.5px]'">
+            <div class="font-semibold">3 · Payment</div>
+            <p class="mt-1 text-sm text-ink-muted" x-show="step < 3">Card, PayPal, Apple Pay or Klarna — nothing is charged until you confirm.</p>
+            <div x-show="step === 3" x-collapse>
+              <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4"><template x-for="m in [['card','Card'],['apple',' Pay'],['paypal','PayPal'],['klarna','Klarna']]"><button type="button" class="opt" :class="pay === m[0] && 'opt-on'" @click="pay = m[0]" x-text="m[1]"></button></template></div>
+              <div x-show="pay === 'card'" class="mt-4 grid gap-3 sm:grid-cols-2"><div class="sm:col-span-2"><label class="label">Card number</label><input class="input font-mono" value="4242 4242 4242 4242" /></div><div class=""><label class="label">Expiry</label><input class="input font-mono" value="08 / 28" /></div><div class=""><label class="label">CVC</label><input class="input font-mono" value="•••" /></div></div>
+              <a href="/order-success.html" class="btn btn-lg btn-primary mt-5 w-full">Pay <span x-text="$money(total)"></span></a>
+            </div>
+          </div>
+        </div>
+        <div class="grid content-start gap-4 lg:sticky lg:top-24 lg:self-start">
+          <div class="card p-5">
+            <div class="mb-3.5 font-semibold"><span x-text="$store.cart.count"></span> items</div>
+            <div class="grid gap-3"><template x-for="l in $store.cart.lines"><div class="flex items-center gap-3"><div class="ph h-12 w-12 flex-none rounded-lg"><img :src="l.p.img" :alt="l.p.name" loading="lazy" class="ph-img" /></div><div class="min-w-0 flex-1"><div class="truncate text-[13px] font-semibold" x-text="l.p.name"></div><div class="text-[11px] text-ink-soft" x-text="l.variant + ' · ' + l.qty"></div></div><div class="text-[13px] font-bold" x-text="$money(l.p.price * l.qty)"></div></div></template></div>
+            <div class="my-4 h-px bg-line"></div>
+            <div class="grid gap-2 text-[13px]"><div class="flex justify-between"><span class="text-ink-muted">Subtotal</span><span x-text="$money($store.cart.subtotal)"></span></div><div class="flex justify-between"><span class="text-ink-muted">Delivery</span><span :class="!shipPrice && 'text-success font-semibold'" x-text="shipPrice ? $money(shipPrice) : 'Free'"></span></div><div class="flex justify-between"><span class="text-ink-muted">Discount</span><span class="text-red-600" x-text="'−' + $money($store.cart.discount)"></span></div><div class="flex items-baseline justify-between pt-2"><span class="text-sm font-semibold">Total</span><span class="text-[22px] font-bold" x-text="$money(total)"></span></div></div>
+          </div>
+          <div class="grid gap-1.5 rounded-2xl bg-red-50 p-4 text-xs text-red-900"><b class="text-[13px] text-red-800">Arrives Thu 17 Sep</b><span>Free 30-day returns · collected from your door</span><span>Secure checkout · we never store card details</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @include footer {"tab":"bag"} -->
+</body>
+</html>

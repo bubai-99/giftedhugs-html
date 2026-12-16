@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live shopping · GiftedHugs</title>
+  <meta name="description" content="Gifts that hug back — fashion, home and beauty, wrapped free." />
+  <link rel="icon" href="/assets/giftedhugs-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body style="--band:#13294B; --band-ink:#E3E9F2">
+  <!-- @include header {"active":"live"} -->
+  <main>
+    <section x-data="live" class="container-gh pt-6">
+      <div class="mb-5 flex flex-wrap gap-2"><span class="chip !border-red-600 !bg-red-600 !text-white"><span class="h-1.5 w-1.5 rounded-full bg-white"></span>Live now</span><span class="chip chip-on">Discover</span><span class="chip">Following</span><span class="chip">Schedule</span></div>
+      <div class="grid gap-5 lg:grid-cols-[minmax(0,1.85fr)_minmax(300px,1fr)]">
+        <div class="min-w-0">
+          <div class="ph relative aspect-video rounded-3xl" style="background: repeating-linear-gradient(135deg,#2a2f3a 0 16px,#343a47 16px 32px)"><img src="/assets/photos/live-stream.webp" alt="Live stream: styling the autumn edit" class="ph-img" />
+            <div class="absolute left-4 top-4 flex gap-2"><span class="badge flex items-center gap-1.5 bg-red-600 text-white"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-white"></span>LIVE</span><span class="badge bg-ink/70 text-white" x-text="watching.toLocaleString() + ' watching'"></span></div>
+            <div class="absolute inset-x-0 bottom-0 flex items-center gap-4 bg-gradient-to-t from-ink/70 to-transparent px-5 py-4 text-white"><span>❚❚</span><div class="h-1 flex-1 rounded-full bg-white/30"><div class="h-full w-[62%] rounded-full bg-red-600"></div></div><span class="text-xs tabular-nums">1:04:22</span></div>
+          </div>
+          <div class="my-4 flex flex-wrap items-center gap-3"><span class="h-11 w-11 rounded-full bg-red-50"></span><div class="min-w-[160px] flex-1"><div class="font-semibold">Best of the week with Elin M.</div><div class="text-xs text-ink-soft">GiftedHugs Studio · knitwear &amp; outerwear</div></div><button class="btn btn-sm btn-dark">Follow</button><button class="btn btn-sm btn-outline">Notify me</button></div>
+          <div x-data="list([16, 6, 9, 10])" class="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"><template x-for="p in items"><div class="card flex w-[230px] flex-none items-center gap-3 p-2.5"><div class="ph h-14 w-14 flex-none rounded-xl"><img :src="p.img" :alt="p.name" loading="lazy" class="ph-img" /></div><div class="min-w-0 flex-1"><div class="truncate text-[13px] font-semibold" x-text="p.name"></div><div class="text-[13px]"><b x-text="$money(p.price)"></b> <span class="text-[11px] text-ink-faint line-through" x-text="$money(p.was)"></span></div></div><button class="grid h-8 w-8 flex-none place-items-center rounded-full bg-red-600 text-white" @click="$store.cart.add(p.id)" :aria-label="'Add ' + p.name">+</button></div></template></div>
+        </div>
+        <div class="card flex h-[520px] flex-col overflow-hidden lg:h-auto">
+          <div class="border-b border-line px-5 py-3.5 font-semibold">Live chat</div>
+          <div x-ref="log" class="grid flex-1 content-start gap-3 overflow-y-auto px-5 py-4" aria-live="polite"><template x-for="(c, i) in chat" :key="i"><div class="flex gap-2.5 text-[13px]"><span class="grid h-7 w-7 flex-none place-items-center rounded-full text-[10px] font-bold" :class="c.host ? 'bg-red-600 text-white' : c.me ? 'bg-ink text-white' : 'bg-sunk'" x-text="c.n[0]"></span><p class="leading-relaxed"><b x-text="c.n"></b> <span class="text-ink-muted" x-text="c.t"></span></p></div></template></div>
+          <form class="border-t border-line p-3" @submit.prevent="send()"><div class="flex items-center gap-2 rounded-full bg-sunk py-1.5 pl-4 pr-1.5"><input x-model="msg" placeholder="Send a message…" class="min-w-0 flex-1 bg-transparent text-sm outline-none" aria-label="Message" /><button class="grid h-9 w-9 place-items-center rounded-full bg-red-600 text-white" aria-label="Send"><i class="ti ti-arrow-up text-[16px]" aria-hidden="true"></i></button></div></form>
+        </div>
+      </div>
+    </section>
+    <section class="container-gh pt-10 lg:pt-12">
+      <div class="mb-5 flex items-end justify-between"><h2 class="h-section">Coming up this week</h2><a href="#" class="link text-[13px]">Full schedule</a></div>
+      <div class="grid gap-4 md:grid-cols-2"><div class="grid min-h-[200px] grid-cols-[1.1fr_.9fr] overflow-hidden rounded-3xl bg-red-50"><div class="grid content-center gap-2 p-6"><span class="badge justify-self-start bg-ink text-white">THU 8PM</span><div class="font-display text-[26px] font-semibold leading-tight">Winter outerwear, unpacked</div><div class="text-xs text-ink-muted">Up to 30% off during the stream</div><button class="btn btn-sm btn-dark mt-1 justify-self-start">Set a reminder</button></div><div class="ph !bg-transparent"><img src="/assets/photos/host-1.webp" alt="Host" loading="lazy" class="ph-img" /></div></div><div class="grid min-h-[200px] grid-cols-[1.1fr_.9fr] overflow-hidden rounded-3xl bg-sunk"><div class="grid content-center gap-2 p-6"><span class="badge justify-self-start bg-ink text-white">SAT 11AM</span><div class="font-display text-[26px] font-semibold leading-tight">Home refresh with the buyers</div><div class="text-xs text-ink-muted">First look at the spring range</div><button class="btn btn-sm btn-dark mt-1 justify-self-start">Set a reminder</button></div><div class="ph !bg-transparent"><img src="/assets/photos/host-2.webp" alt="Host" loading="lazy" class="ph-img" /></div></div></div>
+    </section>
+    <section class="container-gh pt-10 lg:pt-12">
+      <h2 class="h-section mb-5">Watch again</h2>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"><a href="#" class="group !text-ink"><div class="ph relative aspect-[4/5] rounded-2xl transition group-hover:-translate-y-0.5"><img src="/assets/photos/replay-1.webp" alt="Replay" loading="lazy" class="ph-img" /><span class="absolute bottom-2.5 right-2.5 rounded bg-ink/75 px-2 py-1 text-[10px] text-white">▶ 24:30</span></div><div class="mt-2.5 text-sm font-semibold">Knitwear, five ways</div><div class="text-xs text-ink-soft">Elin M. · 24k views</div></a><a href="#" class="group !text-ink"><div class="ph relative aspect-[4/5] rounded-2xl transition group-hover:-translate-y-0.5"><img src="/assets/photos/replay-2.webp" alt="Replay" loading="lazy" class="ph-img" /><span class="absolute bottom-2.5 right-2.5 rounded bg-ink/75 px-2 py-1 text-[10px] text-white">▶ 36:12</span></div><div class="mt-2.5 text-sm font-semibold">The sale edit, unboxed</div><div class="text-xs text-ink-soft">Tomas R. · 18k views</div></a><a href="#" class="group !text-ink"><div class="ph relative aspect-[4/5] rounded-2xl transition group-hover:-translate-y-0.5"><img src="/assets/photos/replay-3.webp" alt="Replay" loading="lazy" class="ph-img" /><span class="absolute bottom-2.5 right-2.5 rounded bg-ink/75 px-2 py-1 text-[10px] text-white">▶ 12:40</span></div><div class="mt-2.5 text-sm font-semibold">How we test wool</div><div class="text-xs text-ink-soft">Aisha K. · 9.4k views</div></a><a href="#" class="group !text-ink"><div class="ph relative aspect-[4/5] rounded-2xl transition group-hover:-translate-y-0.5"><img src="/assets/photos/replay-4.webp" alt="Replay" loading="lazy" class="ph-img" /><span class="absolute bottom-2.5 right-2.5 rounded bg-ink/75 px-2 py-1 text-[10px] text-white">▶ 41:05</span></div><div class="mt-2.5 text-sm font-semibold">Home refresh under £100</div><div class="text-xs text-ink-soft">Savannah · 31k views</div></a></div>
+    </section>
+  </main>
+  <!-- @include footer {"tab":"live"} -->
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop · GiftedHugs</title>
+  <meta name="description" content="Gifts that hug back — fashion, home and beauty, wrapped free." />
+  <link rel="icon" href="/assets/giftedhugs-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body style="--band:#13294B; --band-ink:#E3E9F2">
+  <!-- @include header {"active":"new"} -->
+  <main>
+    <section class="relative isolate overflow-hidden pb-6">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[var(--band)] to-paper"></div>
+      <div class="container-gh grid gap-4 pt-2 lg:grid-cols-[minmax(0,1.6fr)_minmax(260px,1fr)]">
+        <div class="grid min-h-[320px] overflow-hidden rounded-4xl md:grid-cols-[1.05fr_.95fr]" style="background:linear-gradient(100deg,#FFE3E9,#FFFAF8 60%,#F7EFEF)">
+          <div class="grid content-center gap-3 px-6 py-10 sm:px-9">
+            <div class="eyebrow text-red-600">All departments</div>
+            <h1 class="font-display text-[44px] font-semibold leading-none"><span class="inline-block bg-ink px-3 pb-1 text-white">Shop</span> everything</h1>
+            <p class="max-w-[34ch] text-sm leading-relaxed text-ink-muted">Twelve thousand products across eight departments — filtered by what's actually in stock in your size.</p>
+            <a href="/category.html" class="btn btn-md btn-primary mt-1 justify-self-start">Browse new in</a>
+          </div>
+          <div class="ph hidden md:grid !bg-transparent"><img src="/assets/photos/hero-3.webp" alt="" class="ph-img" /></div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          <a href="/sale.html" class="grid content-center gap-1.5 rounded-4xl bg-red-600 p-6 !text-white"><div class="eyebrow text-white/80">Mid-season</div><div class="font-display text-[26px] font-semibold">Up to 30% off</div><div class="text-xs text-white/85">Ends Sunday, no code needed</div></a>
+          <a href="/login.html" class="grid content-center gap-1.5 rounded-4xl bg-ink p-6 !text-white"><div class="eyebrow text-sunny">Members</div><div class="font-display text-[26px] font-semibold">Early access Thursdays</div><div class="text-xs text-white/75">Join free in 30 seconds</div></a>
+        </div>
+      </div>
+    </section>
+    <section x-data="site" class="pt-6">
+      <div class="container-gh">
+        <h2 class="h-section mb-5">Shop by department</h2>
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+          <template x-for="c in categories">
+            <a href="/category.html" class="overflow-hidden rounded-2xl border border-line bg-white !text-ink transition hover:-translate-y-0.5 hover:shadow-lift">
+              <div class="ph h-32" :class="c.tint"><img :src="c.img" :alt="c.name" loading="lazy" class="ph-img" /></div>
+              <div class="p-4"><div class="text-[15px] font-semibold" x-text="c.name"></div><div class="mt-0.5 text-xs text-ink-soft" x-text="c.count"></div></div>
+            </a>
+          </template>
+        </div>
+      </div>
+    </section>
+    <!-- @include rail {"key":"trending","title":"Trending in every department","eyebrow":"This week"} -->
+    <!-- @include rail {"key":"deals","title":"Deals worth unwrapping","eyebrow":"Ends Sunday"} -->
+  </main>
+  <!-- @include footer {"tab":"shop"} -->
+</body>
+</html>

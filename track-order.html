@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Track order · GiftedHugs</title>
+  <meta name="description" content="Gifts that hug back — fashion, home and beauty, wrapped free." />
+  <link rel="icon" href="/assets/giftedhugs-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body style="--band:#13294B; --band-ink:#E3E9F2">
+  <!-- @include header {"active":""} -->
+  <main>
+    <nav class="container-gh pt-5 text-xs text-ink-soft" aria-label="Breadcrumb"><ol class="flex flex-wrap gap-2"><li><a href="/account.html" class="!text-ink-soft hover:!text-ink">Account</a></li><li aria-hidden="true">/</li><li><a href="/account.html?s=orders" class="!text-ink-soft hover:!text-ink">Orders</a></li><li aria-hidden="true">/</li><li class="text-ink">GH-84120</li></ol></nav>
+    <section x-data="site" class="container-gh max-w-[960px] pt-4">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-4"><div><div class="eyebrow text-red-600">Order GH-84120 · placed 12 Sep</div><h1 class="h-page mt-2">Out for delivery</h1></div><div class="flex gap-2.5"><a href="#" class="btn btn-sm btn-outline">Contact courier</a><button type="button" class="btn btn-sm btn-dark" @click="$store.toast.show('We’ll text you updates')">Get updates</button></div></div>
+      <div class="card overflow-hidden">
+        <div class="ph relative h-56" style="background: repeating-linear-gradient(135deg,#FFE3E9 0 14px,#FFF3F5 14px 28px)"><img src="/assets/photos/map.webp" alt="Map of the delivery route" class="ph-img" />
+          <div class="absolute bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3"><span class="grid h-10 w-10 place-items-center rounded-full bg-red-600 text-white"><i class="ti ti-truck text-[18px]" aria-hidden="true"></i></span><div><div class="text-[13px] font-semibold">4 stops away · arriving 14:20–15:05</div><div class="text-[11px] text-ink-muted">Driver: Marcus · carbon-neutral fleet</div></div></div>
+        </div>
+        <ol class="p-6">
+          <template x-for="(t, i) in timeline"><li class="grid grid-cols-[28px_minmax(0,1fr)] gap-4">
+            <div class="grid justify-items-center"><span class="grid h-5 w-5 place-items-center rounded-full text-[10px] text-white" :class="t.state === 'done' ? 'bg-red-600' : t.state === 'now' ? 'bg-sunny ring-4 ring-sunny/30' : 'border-[1.5px] border-line-strong'" x-text="t.state === 'done' ? '✓' : ''"></span><span x-show="i < timeline.length - 1" class="min-h-[24px] w-0.5 flex-1" :class="t.state === 'done' ? 'bg-red-600' : 'bg-line'"></span></div>
+            <div class="pb-5"><div class="text-sm font-semibold" :class="t.state === 'next' && 'text-ink-faint'" x-text="t.title"></div><div class="mt-0.5 text-xs text-ink-soft" x-text="t.detail"></div></div>
+          </li></template>
+        </ol>
+      </div>
+      <div class="mt-4 grid gap-4 md:grid-cols-3">
+        <div class="card p-5"><div class="mb-3 font-semibold">In this delivery</div><div class="grid gap-3"><template x-for="l in $store.cart.lines"><div class="flex items-center gap-3"><div class="ph h-11 w-11 flex-none rounded-lg"><img :src="l.p.img" :alt="l.p.name" loading="lazy" class="ph-img" /></div><div class="min-w-0"><div class="truncate text-xs font-semibold" x-text="l.p.name"></div><div class="text-[11px] text-ink-soft" x-text="l.variant"></div></div></div></template></div></div>
+        <div class="card p-5"><div class="eyebrow mb-2.5 text-ink-soft">Delivering to</div><div class="text-sm font-semibold">Ada Mercer</div><div class="mt-1 text-[13px] leading-relaxed text-ink-muted">14 Wharf Lane, Flat 3<br />London EC2A 4BX</div><a href="#" class="link mt-3 inline-block text-[13px]">Leave delivery instructions</a></div>
+        <div class="grid content-start gap-2 rounded-2xl bg-red-50 p-5"><div class="font-semibold text-red-800">Something wrong?</div><p class="text-[13px] leading-relaxed text-red-900">Report a missing or damaged item within 48 hours and we'll replace it the next working day.</p><a href="#" class="btn btn-sm btn-primary mt-1 justify-self-start">Get help</a></div>
+      </div>
+    </section>
+  </main>
+  <!-- @include footer {"tab":"you"} -->
+</body>
+</html>
