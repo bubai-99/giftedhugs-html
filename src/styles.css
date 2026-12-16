@@ -24,6 +24,15 @@
   p { text-wrap: pretty; }
   [x-cloak] { display: none !important; }
   ::selection { @apply bg-red-100; }
+  /* brand-tinted caret instead of the OS default */
+  input, textarea { caret-color: theme(colors.red.600); }
+  /* themed page scrollbar on pointer devices; mobile keeps its overlay scrollbar */
+  @media (pointer: fine) {
+    html { scrollbar-width: thin; scrollbar-color: theme(colors.line.strong) transparent; }
+    html::-webkit-scrollbar { width: 11px; }
+    html::-webkit-scrollbar-thumb { background-color: theme(colors.line.strong); border-radius: 9999px; border: 3px solid theme(colors.paper); }
+    html::-webkit-scrollbar-thumb:hover { background-color: theme(colors.ink.faint); }
+  }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 }
 
@@ -34,7 +43,7 @@
   .eyebrow { @apply font-mono text-[10px] uppercase tracking-[.16em]; }
   .link { @apply font-semibold text-ink underline decoration-[1.5px] underline-offset-4 hover:text-red-600; }
 
-  .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100; }
   .btn-sm { @apply px-4 py-2.5 text-[13px]; }
   .btn-md { @apply px-6 py-3.5 text-[15px]; }
   .btn-lg { @apply px-8 py-4 text-base; }
@@ -52,7 +61,7 @@
   .badge { @apply rounded px-2.5 py-1 font-mono text-[10px] tracking-[.1em]; }
   .input { @apply w-full rounded-xl border border-line-strong bg-white px-4 py-3.5 text-[15px] text-ink outline-none transition placeholder:text-ink-faint focus:border-red-600 focus:ring-4 focus:ring-red-600/10; }
   .label { @apply mb-1.5 block text-xs font-semibold; }
-  .icon-btn { @apply relative grid h-10 w-10 place-items-center rounded-full text-ink transition hover:bg-sunk; }
+  .icon-btn { @apply relative grid h-10 w-10 place-items-center rounded-full text-ink transition hover:bg-sunk active:scale-90; }
   .count { @apply absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full border-2 border-white px-1 text-[9px] font-bold; }
 
   /* image box: the stripes show while the photo loads (or when there is none); put <img class="ph-img"> inside */

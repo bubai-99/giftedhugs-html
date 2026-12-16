@@ -1,8 +1,8 @@
-<a :href="'/product.html?id=' + p.id" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white !text-ink transition duration-200 ease-soft hover:-translate-y-0.5 hover:shadow-lift">
+<a :href="'/product.html?id=' + p.id" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white !text-ink transition duration-200 ease-soft hover:-translate-y-0.5 hover:shadow-lift active:scale-[.985]">
   <div class="ph aspect-square">
-    <img :src="p.img" :alt="p.name" loading="lazy" class="ph-img" />
+    <img :src="p.img" :alt="p.name" loading="lazy" class="ph-img transition-transform duration-500 ease-soft group-hover:scale-[1.04]" />
     <span x-show="p.badge" class="badge absolute left-3 top-3" :class="p.badgeCls" x-text="p.badge"></span>
-    <button type="button" @click.prevent="$store.wish.toggle(p.id)" class="absolute right-2.5 top-2.5 grid h-9 w-9 place-items-center rounded-full bg-white/90 transition hover:scale-105" :class="$store.wish.has(p.id) ? 'text-red-600' : 'text-ink-muted'" :aria-label="'Save ' + p.name">
+    <button type="button" @click.prevent="$store.wish.toggle(p.id)" class="absolute right-2.5 top-2.5 grid h-9 w-9 place-items-center rounded-full bg-white/90 shadow-[0_2px_8px_rgba(11,31,58,.12)] backdrop-blur-sm transition hover:scale-105 active:scale-90" :class="$store.wish.has(p.id) ? 'text-red-600' : 'text-ink-muted'" :aria-label="'Save ' + p.name">
       <i class="ti text-[16px]" :class="$store.wish.has(p.id) ? 'ti-heart-solid' : 'ti-heart'" aria-hidden="true"></i>
     </button>
   </div>
