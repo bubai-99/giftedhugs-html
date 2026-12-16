@@ -78,9 +78,10 @@
           <div><div class="eyebrow mb-1.5 text-red-600">Gift finder</div><h2 class="h-section">Shop by occasion</h2></div>
           <a href="/shop.html" class="link whitespace-nowrap text-[13px]">View all</a>
         </div>
-        <div class="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-4 sm:px-0 lg:grid-cols-8">
+        <!-- phones <360px: horizontal scroll; xs+ : 2-up grid; sm: 4-up; lg: 8-up -->
+        <div class="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 xs:mx-0 xs:grid xs:grid-cols-2 xs:gap-4 xs:px-0 sm:grid-cols-4 lg:grid-cols-8">
           <template x-for="o in occasions" :key="o.name">
-            <a :href="o.href" class="ph group aspect-[4/5] w-[140px] flex-none snap-start items-end justify-items-start rounded-2xl p-3 text-left !text-white sm:w-auto">
+            <a :href="o.href" class="ph group aspect-[4/5] w-[140px] flex-none snap-start items-end justify-items-start rounded-2xl p-3 text-left !text-white xs:w-auto">
               <img :src="o.img" alt="" loading="lazy" class="ph-img transition duration-500 ease-soft group-hover:scale-105" />
               <span class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent"></span>
               <span><span class="block font-display text-[17px] font-semibold leading-tight" x-text="o.name"></span><span class="mt-0.5 block text-xs text-white/85" x-text="o.note"></span></span>

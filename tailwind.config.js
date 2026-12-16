@@ -5,6 +5,7 @@ export default {
   content: ['./*.html', './partials/**/*.html', './src/**/*.js'],
   theme: {
     extend: {
+      screens: { xs: '360px' }, // very small phones keep scrolling card rows; xs+ switches to a 2-up grid
       colors: {
         red: { 50: '#FFE3E9', 100: '#FFD0DA', 400: '#FF1A4B', 600: '#E0063A', 800: '#B8002F', 900: '#8A1332' },
         ink: { DEFAULT: '#0B1F3A', muted: '#3F4A5E', soft: '#6B7485', faint: '#9AA1AE' },

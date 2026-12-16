@@ -244,7 +244,8 @@ Alpine.data('rail', (key) => {
         sw = new Swiper(this.$refs.swiper, {
           modules: [Navigation, FreeMode, A11y], freeMode: { enabled: true, sticky: true },
           slidesPerView: 1.6, spaceBetween: 14,
-          breakpoints: { 640: { slidesPerView: 2.5 }, 900: { slidesPerView: 3.5, spaceBetween: 18 }, 1200: { slidesPerView: 5, spaceBetween: 18 } },
+          // <360px keeps the 1.6 peek; normal phones show 2 full cards per view
+          breakpoints: { 360: { slidesPerView: 2, spaceBetween: 12 }, 640: { slidesPerView: 2.5 }, 900: { slidesPerView: 3.5, spaceBetween: 18 }, 1200: { slidesPerView: 5, spaceBetween: 18 } },
         })
       })
     },
