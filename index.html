@@ -17,8 +17,7 @@
     <!-- hero band: reaches up behind the (transparent) header so the band + hearts run under both, then fades into the page -->
     <section class="relative isolate -mt-px overflow-x-clip pb-3 lg:pb-4">
       <div class="absolute inset-x-0 -top-40 bottom-0 -z-20 bg-[var(--band)] transition-colors duration-700"></div>
-      <!-- band fades into the page by the banner's vertical middle (~50% of the section) -->
-      <div class="absolute inset-x-0 inset-y-0 -z-10 bg-gradient-to-b from-transparent from-[12%] via-paper via-[54%] to-paper"></div>
+      <div class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-b from-transparent to-paper"></div>
       <canvas x-data="hearts" class="pointer-events-none absolute inset-x-0 -top-40 bottom-0 -z-10 h-[calc(100%+10rem)] w-full"></canvas>
 
       <!-- category tab bar above the banner: sits straight on the band (colours follow --band-ink), icon + label; active tab = white tile + bold label -->
