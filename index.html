@@ -22,20 +22,25 @@
 
       <!-- category tab bar above the banner: sits straight on the band (colours follow --band-ink), icon + label; active tab = white tile + bold label -->
       <nav x-data="site" class="container-gh pb-1 lg:pb-0" aria-label="Popular categories">
-        <div class="-mx-1.5 sm:mx-0">
+        <div class="relative -mx-1.5 sm:mx-0">
           <!-- phone: fades out on the right so it reads as scrollable -->
           <div class="no-scrollbar flex snap-x overflow-x-auto px-1.5 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-40px),transparent)] sm:justify-between sm:px-2 sm:[mask-image:none] lg:px-4">
             <template x-for="(c, i) in [{ name: 'For you', icon: 'sparkles', href: '/index.html', active: true }, ...categories]" :key="c.name">
-              <a :href="c.href" :aria-current="c.active && 'page'" class="mega-item group relative flex min-w-[64px] flex-none snap-start flex-col items-center gap-0.5 rounded-xl px-1.5 py-1.5 text-center outline-none !text-[var(--band-ink)] focus-visible:ring-2 focus-visible:ring-[var(--band-ink)] lg:min-w-0 lg:flex-row lg:gap-1.5 lg:px-2 lg:py-1" :style="`animation-delay:${80 + i * 40}ms`">
+              <a :href="c.href" :aria-current="c.active && 'page'" class="mega-item group relative flex min-w-[64px] flex-none snap-start flex-col items-center gap-0.5 rounded-xl px-1.5 pb-3 pt-1.5 text-center outline-none !text-[var(--band-ink)] focus-visible:ring-2 focus-visible:ring-[var(--band-ink)] lg:min-w-0 lg:flex-row lg:gap-1.5 lg:px-2.5 lg:pb-3 lg:pt-1.5" :style="`animation-delay:${80 + i * 40}ms`">
                 <span class="relative grid h-9 w-11 flex-none place-items-center rounded-xl transition duration-300 ease-soft group-active:scale-95 lg:w-10"
                       :class="c.active ? 'bg-white/55 shadow-[0_2px_10px_rgba(11,31,58,.08)]' : 'group-hover:bg-white/30'">
                   <i class="ti relative text-[22px] transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:-rotate-6" :class="'ti-' + c.icon" aria-hidden="true"></i>
                   <span x-show="c.badge" class="absolute -right-2 -top-0.5 rounded-full bg-red-600 px-1 py-0.5 text-[8px] font-bold leading-none text-white ring-2 ring-white" x-text="c.badge"></span>
                 </span>
                 <span class="max-w-[76px] truncate text-xs leading-tight transition-opacity duration-200 lg:max-w-none lg:text-[13px]" :class="c.active ? 'font-bold' : 'font-medium opacity-80 group-hover:opacity-100'" x-text="c.name"></span>
+                <!-- underline indicator: solid for the active tab, grows in faintly on hover; sits on the section divider below -->
+                <span class="pointer-events-none absolute inset-x-2 bottom-0 h-[2.5px] origin-center rounded-full bg-[var(--band-ink)] transition-all duration-300 ease-soft"
+                      :class="c.active ? 'scale-x-100 opacity-100' : 'scale-x-50 opacity-0 group-hover:scale-x-100 group-hover:opacity-40'"></span>
               </a>
             </template>
           </div>
+          <!-- subtle divider under the whole category bar; follows the band ink colour at low opacity -->
+          <div class="pointer-events-none absolute inset-x-1.5 bottom-0 h-px bg-[var(--band-ink)] opacity-[.15] sm:inset-x-2 lg:inset-x-4"></div>
         </div>
       </nav>
 
