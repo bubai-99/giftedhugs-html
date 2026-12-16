@@ -2,10 +2,10 @@
   <!-- band colour; pass {"band":"hidden"} when the page paints its own band behind the header (home hero) -->
   <div class="absolute inset-0 -z-20 bg-[var(--band)] transition-colors duration-700 %%band%%"></div>
 
-  <!-- utility strip (above the sheet, which reaches up behind it) -->
-  <div class="relative z-[55] hidden md:block">
-    <div class="container-gh flex h-9 items-center justify-between gap-6 whitespace-nowrap text-xs">
-      <div class="flex gap-5">
+  <!-- utility strip (above the sheet, which reaches up behind it); phones show only the offer slider -->
+  <div class="relative z-[55] bg-black/[.06] md:bg-transparent">
+    <div class="container-gh flex h-8 items-center justify-center gap-6 whitespace-nowrap text-xs md:h-9 md:justify-between">
+      <div class="hidden gap-5 md:flex">
         <a href="/track-order.html" class="!text-current hover:opacity-75">Track order</a>
         <a href="#" class="!text-current hover:opacity-75">Help</a>
       </div>
@@ -22,11 +22,11 @@
                               const left = (this.n - this.dir + this.msgs.length) % this.msgs.length
                               return (k === left) === (this.dir > 0) ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-full opacity-0 pointer-events-none' } }"
            x-init="play()" @mouseenter="stop()" @mouseleave="play()" @focusin="stop()" @focusout="play()"
-           class="flex items-center gap-1" role="region" aria-roledescription="carousel" aria-label="Announcements">
-        <button type="button" @click="go(-1)" class="grid h-6 w-6 place-items-center rounded-full transition hover:bg-black/5" aria-label="Previous announcement">
+           class="flex min-w-0 flex-1 items-center justify-center gap-1 md:flex-none" role="region" aria-roledescription="carousel" aria-label="Announcements">
+        <button type="button" @click="go(-1)" class="grid h-8 w-8 flex-none place-items-center rounded-full transition hover:bg-black/5 md:h-6 md:w-6" aria-label="Previous announcement">
           <i class="ti ti-chevron-left text-[14px]" aria-hidden="true"></i>
         </button>
-        <div class="relative h-9 w-[300px] overflow-hidden text-center font-semibold" aria-live="polite">
+        <div class="relative h-8 min-w-0 flex-1 overflow-hidden text-center font-semibold md:h-9 md:w-[300px] md:flex-none" aria-live="polite">
           <template x-for="(m, k) in msgs" :key="k">
             <a :href="m.href" class="group absolute inset-0 flex items-center justify-center !text-current transition duration-500 ease-soft"
                :class="pos(k)" :aria-hidden="k !== n" :tabindex="k === n ? 0 : -1">
@@ -35,11 +35,11 @@
             </a>
           </template>
         </div>
-        <button type="button" @click="go(1)" class="grid h-6 w-6 place-items-center rounded-full transition hover:bg-black/5" aria-label="Next announcement">
+        <button type="button" @click="go(1)" class="grid h-8 w-8 flex-none place-items-center rounded-full transition hover:bg-black/5 md:h-6 md:w-6" aria-label="Next announcement">
           <i class="ti ti-chevron-right text-[14px]" aria-hidden="true"></i>
         </button>
       </div>
-      <div class="flex gap-5">
+      <div class="hidden gap-5 md:flex">
         <span>GBP £</span>
         <a href="/login.html" class="!text-current hover:opacity-75">Sign in</a>
       </div>
