@@ -83,7 +83,7 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
 
   /* ---------- name studio (home page): night-sky band, gold accents ---------- */
-  .studio { --gold: #E9C46A; position: relative; isolation: isolate; overflow: hidden; color: #fff; background: radial-gradient(90% 120% at 85% 10%, #1f3f6e 0%, #0B1F3A 50%, #06121f 100%); }
+  .studio { --gold: #E9C46A; position: relative; isolation: isolate; overflow: hidden; overflow: clip; color: #fff; background: radial-gradient(90% 120% at 85% 10%, #1f3f6e 0%, #0B1F3A 50%, #06121f 100%); }
   .studio::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: radial-gradient(rgba(233,196,106,.32) 1px, transparent 1.4px); background-size: 28px 28px; mask-image: radial-gradient(70% 80% at 75% 50%, #000, transparent); }
   .studio-aura { position: absolute; z-index: -1; width: 60vw; max-width: 820px; aspect-ratio: 1; right: -10vw; top: -20%; border-radius: 50%; background: conic-gradient(from 0deg, rgba(233,196,106,0), rgba(233,196,106,.28), rgba(255,77,109,.18), rgba(79,195,247,.14), rgba(233,196,106,0)); filter: blur(70px); animation: studio-spin 22s linear infinite; }
   .studio-line { position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(233,196,106,.6), transparent); }
@@ -98,6 +98,33 @@
   .studio-field { display: flex; max-width: 400px; align-items: center; gap: .5rem; border-radius: 18px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); padding: .4rem .4rem .4rem 1.15rem; backdrop-filter: blur(6px); transition: .2s; }
   .studio-field:focus-within { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(233,196,106,.16); }
   .studio-lbl { margin-bottom: .4rem; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+  /* compact option row: inner labels lighter, chips + swatches a touch smaller */
+  .studio-opts .studio-lbl { margin-bottom: .3rem; font-size: 10px; color: rgba(255,255,255,.45); }
+  .studio-opts .studio-chip { padding: .3rem .62rem; font-size: 12.5px; min-width: 0; }
+  .studio-opts [aria-labelledby="studio-size"] .studio-chip { min-width: 32px; padding: .3rem .5rem; }
+  .studio-opts .studio-sw { height: 24px; width: 24px; }
+  /* viewer card (apparel-page style): stage + rotate/zoom buttons + Front/Back/Side, on the night sky */
+  .studio-view { overflow: hidden; border-radius: 28px; background: radial-gradient(80% 70% at 50% 40%, rgba(255,255,255,.07), rgba(255,255,255,.02)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+  .studio-view .studio-stage { height: 360px; }
+  .studio-view .studio-prod { transition: scale .35s ease; }
+  .studio-view .studio-hint { top: 14px; bottom: auto; left: 14px; transform: none; }
+  .studio-view .studio-tag { top: 14px; left: 14px; right: auto; transform: none; }
+  .studio-ib { display: grid; height: 40px; width: 40px; place-items: center; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.08); color: #fff; backdrop-filter: blur(6px); transition: .15s; }
+  .studio-ib:hover { background: rgba(255,255,255,.16); }
+  .studio-ib-on { border-color: var(--gold); background: var(--gold); color: #0B1F3A; }
+  .studio-views { display: inline-flex; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(6,18,31,.55); padding: 4px; backdrop-filter: blur(8px); }
+  .studio-views button { border-radius: 999px; padding: .45rem 1rem; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.7); transition: .15s; }
+  .studio-views button:hover { color: #fff; }
+  .studio-views button.is-on { background: var(--gold); color: #0B1F3A; }
+  .studio-ib:focus-visible, .studio-views button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  @media (max-width: 1023px) { .studio-view .studio-hint { display: none; } }
+  @media (max-width: 639px) { .studio-views button { padding: .4rem .62rem; font-size: 12px; } }
+  @media (min-width: 1024px) {
+    .studio-view .studio-stage { height: min(68vh, 540px); }
+    .studio-view .studio-prod { width: 400px; }
+    .studio-view .studio-tag { top: auto; left: auto; right: 16px; bottom: 16px; }
+  }
+  .studio-num { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: .5rem; border-radius: 50%; background: var(--gold); color: #0B1F3A; font-size: 10px; font-weight: 700; letter-spacing: 0; vertical-align: 1px; }
   .studio-chip { border-radius: 999px; border: 1px solid rgba(255,255,255,.22); padding: .4rem .85rem; font-size: 13px; color: #fff; transition: .15s; }
   .studio-chip:hover { border-color: rgba(255,255,255,.5); }
   .studio-chip[aria-pressed="true"], .studio-chip[aria-checked="true"] { border-color: var(--gold); background: var(--gold); color: #0B1F3A; }

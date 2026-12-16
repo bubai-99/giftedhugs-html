@@ -364,6 +364,8 @@ export function objectBuilders(T, { maxAniso = 4 }) {
     const grp = new T.Group(), c = cnv(2048, 888), map = texOf(c)
     const fabric = (o) => new T.MeshPhysicalMaterial({ roughness: 0.92, metalness: 0, sheen: 1, sheenRoughness: 0.5, sheenColor: new T.Color(0x8d99b0), normalMap: knit(), normalScale: new T.Vector2(0.3, 0.3), ...o })
     const outer = fabric({ map }), rib = fabric({}), inner = std({ roughness: 1, side: T.BackSide })
+    const tinted = [] // extra cloth parts (hoodie pocket) that follow the fabric colour
+    const ud0 = { hood: url.includes('hoodie') } // hoodie: lighter inside, so underarm gaps don't read as holes
     let last = null
     const paint = (s, pn) => {
       last = [s, pn]
@@ -371,7 +373,8 @@ export function objectBuilders(T, { maxAniso = 4 }) {
       const g = c.getContext('2d'); g.font = '700 15px Figtree, sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(128,128,128,.7)'
       g.fillText('G I F T E D H U G S', label.u * c.width, label.v * c.height)
       map.needsUpdate = true
-      rib.color.set(s.fab); inner.color.set(s.fab).multiplyScalar(0.55)
+      rib.color.set(s.fab); inner.color.set(s.fab).multiplyScalar(ud0.hood ? 0.85 : 0.55)
+      for (const m of tinted) m.color.set(s.fab)
     }
     import('three/examples/jsm/loaders/GLTFLoader.js')
       .then(({ GLTFLoader }) => new GLTFLoader().loadAsync(url))
@@ -386,6 +389,56 @@ export function objectBuilders(T, { maxAniso = 4 }) {
           for (let pass = 0; pass < 3; pass++) pts = pts.map((p, i) => p.clone().multiplyScalar(0.5).addScaledVector(pts[(i + pts.length - 1) % pts.length], 0.25).addScaledVector(pts[(i + 1) % pts.length], 0.25))
           model.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts, true, 'centripetal'), pts.length * 2, r, 10, true), rib))
         }
+        // hoodie extras, as on the apparel page: rolled hood edge, drawstrings with tips, kangaroo pocket
+        const ud = node.userData
+        // ribbed cuffs + waistband (hoodie): a short band of rib running on from each open edge, gathered in a little
+        if (ud.hoodRim) {
+          const ribBand = fabric({ side: T.DoubleSide, normalScale: new T.Vector2(0.9, 0.9) }); tinted.push(ribBand)
+          const bandTex = knit().clone(); bandTex.repeat.set(90, 3); bandTex.needsUpdate = true; ribBand.normalMap = bandTex
+          const ad = ud.armDir ?? [0.545, -0.839]
+          for (const [name, dir, h, taper] of [['cuffR', [ad[0], ad[1], 0], 0.07, 0.12], ['cuffL', [-ad[0], ad[1], 0], 0.07, 0.12], ['hem', [0, -1, 0], 0.075, 0.05]]) {
+            const ring = (loops[name] ?? []).map((p) => new T.Vector3(...p)); if (ring.length < 4) continue
+            const c = ring.reduce((a, p) => a.add(p), new T.Vector3()).multiplyScalar(1 / ring.length), d = new T.Vector3(...dir).normalize()
+            const pos = [], uv = [], idx = [], n = ring.length
+            ring.forEach((p, i) => {
+              const q = p.clone().lerp(c, taper).addScaledVector(d, h)
+              pos.push(p.x, p.y, p.z, q.x, q.y, q.z); uv.push(i / n, 0, i / n, 1)
+              const j = (i + 1) % n; idx.push(2 * i, 2 * j, 2 * i + 1, 2 * j, 2 * j + 1, 2 * i + 1)
+            })
+            const bg = new T.BufferGeometry(); bg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); bg.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); bg.setIndex(idx); bg.computeVertexNormals()
+            model.add(new T.Mesh(bg, ribBand))
+          }
+        }
+        if (ud.hoodRim?.length > 4) {
+          const rim = ud.hoodRim.map((p) => new T.Vector3(...p))
+          model.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(rim, false, 'centripetal'), rim.length * 2, 0.009, 10, false), rib))
+        }
+        if (ud.strings?.length === 2) {
+          const tipMat = std({ color: 0xd9d6d0, metalness: 0.6, roughness: 0.35 })
+          ud.strings.forEach((a, i) => {
+            const sx = i === 0 ? -1 : 1, p = new T.Vector3(...a), V = (x, y, z) => p.clone().add(new T.Vector3(x, y, z))
+            const path = new T.CatmullRomCurve3([V(sx * 0.012, -0.03, 0.02), V(sx * 0.016, -0.09, 0.032), V(sx * 0.012, -0.2, 0.03), V(sx * 0.018, -0.3, 0.024)])
+            const tip = new T.Mesh(new T.CylinderGeometry(0.0055, 0.005, 0.03, 16), tipMat), tg = path.getTangent(1)
+            tip.position.copy(path.getPoint(1)).addScaledVector(tg, 0.012); tip.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), tg)
+            model.add(new T.Mesh(new T.TubeGeometry(path, 60, 0.0042, 8, false), rib), tip)
+          })
+          // pocket: a patch on the front that follows its folds (decal), stitched round the edge
+          import('three/examples/jsm/geometries/DecalGeometry.js').then(({ DecalGeometry }) => {
+            const body = new T.Mesh(geo), hit = new T.Raycaster(new T.Vector3(0, -0.44, 1), new T.Vector3(0, 0, -1)).intersectObject(body)[0]
+            if (!hit) return
+            const pc = Object.assign(document.createElement('canvas'), { width: 840, height: 440 }), g = pc.getContext('2d'), shape = new Path2D()
+            shape.moveTo(150, 10); shape.lineTo(690, 10); shape.quadraticCurveTo(760, 160, 820, 430); shape.lineTo(20, 430); shape.quadraticCurveTo(80, 160, 150, 10); shape.closePath()
+            g.fillStyle = '#fff'; g.fill(shape); g.save(); g.clip(shape)
+            const sh = (x0, x1) => { const gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, 'rgba(0,0,0,.28)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); return gr }
+            g.fillStyle = sh(40, 190); g.fillRect(0, 0, 200, 440); g.fillStyle = sh(800, 650); g.fillRect(640, 0, 200, 440); g.restore()
+            g.setLineDash([9, 7]); g.lineWidth = 2.2; g.strokeStyle = 'rgba(0,0,0,.35)'
+            const st = new Path2D(); st.moveTo(158, 24); st.lineTo(682, 24); st.moveTo(150, 30); st.quadraticCurveTo(95, 165, 40, 416); st.lineTo(800, 416); st.quadraticCurveTo(745, 165, 690, 30); g.stroke(st)
+            const pm = fabric({ map: texOf(pc), transparent: true, alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -4 })
+            pm.color.set(rib.color); tinted.push(pm)
+            const orient = new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), hit.face.normal.clone().setY(0).normalize()))
+            model.add(new T.Mesh(new DecalGeometry(body, hit.point, orient, new T.Vector3(0.42, 0.22, 0.3)), pm))
+          }).catch(() => {})
+        }
         geo.computeBoundingBox()
         const b = geo.boundingBox, k = height / (b.max.y - b.min.y)
         model.scale.setScalar(k); model.position.y = -((b.max.y + b.min.y) / 2) * k + 0.08
@@ -398,6 +451,7 @@ export function objectBuilders(T, { maxAniso = 4 }) {
 
   return {
     tee: () => draped('/assets/models/tee.glb'),
+    hoodie: () => draped('/assets/models/hoodie.glb', { print: { u: 0.25, v: 0.4, w: 0.11 } }),
     'mug-white': () => mug(),
     'mug-black': () => mug({ outer: '#17181B', inner: '#17181B' }),
     'mug-colour': () => mug({ inner: '#E0063A', handle: '#E0063A', rim: '#E0063A' }),

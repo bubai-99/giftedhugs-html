@@ -3,9 +3,9 @@
 <section x-data="nameStudio('%%mode%%')" x-effect="sync()" class="studio %%spacing%%" :class="gl && 'studio-on'" aria-labelledby="studio-h">
   <div class="studio-aura" aria-hidden="true"></div>
   <div class="studio-line top-0" aria-hidden="true"></div><div class="studio-line bottom-0" aria-hidden="true"></div>
-  <div class="studio-marquee hidden lg:block" aria-hidden="true" x-text="[...S.names, ...S.names].join(' ♥ ') + ' ♥ '"></div>
+  <div class="studio-marquee hidden opacity-50 lg:block" aria-hidden="true" x-text="[...S.names, ...S.names].join(' ♥ ') + ' ♥ '"></div>
 
-  <div class="container-gh grid gap-4 py-9 [grid-template-areas:'head'_'stage'_'ctrl'] lg:grid-cols-[1.1fr_.9fr] lg:gap-x-12 lg:gap-y-0 lg:py-12 lg:[grid-template-areas:'head_stage'_'ctrl_stage']">
+  <div class="container-gh grid gap-5 py-9 [grid-template-areas:'head'_'stage'_'ctrl'] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-x-12 lg:gap-y-0 lg:py-14 lg:[grid-template-areas:'stage_head'_'stage_ctrl']">
     <div class="min-w-0 [grid-area:head] lg:self-end">
       <div class="studio-cd"><span class="studio-dot"></span>
         <span x-show="days !== null"><b x-text="days === 0 ? 'Today' : days"></b> <span x-text="S.countdown.label"></span></span>
@@ -15,20 +15,23 @@
       <p class="hidden max-w-[46ch] text-[15px] leading-relaxed text-white/75 sm:block">Pick a gift, type a name, choose the lettering. This is how we'll print it — and we'll WhatsApp you a proof before we do.</p>
     </div>
 
-    <div class="min-w-0 [grid-area:ctrl] lg:mt-5 lg:self-start">
+    <div class="min-w-0 [grid-area:ctrl] lg:mt-6 lg:self-start">
+      <div class="mb-2 flex items-center justify-between gap-3">
+        <div class="studio-lbl !mb-0"><span class="studio-num">1</span>Choose a gift</div>
+        <a x-show="mode !== 'all'" :href="'/personalise.html?product=' + type" class="text-[12.5px] font-semibold !text-[#E9C46A] hover:!text-white">All <span x-text="S.items.length"></span> products →</a>
+      </div>
       <!-- product picker: featured tabs (home) -->
       <template x-if="mode !== 'all'">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
           <div class="no-scrollbar -mx-4 max-w-[calc(100%+2rem)] overflow-x-auto px-4 sm:mx-0 sm:max-w-full sm:px-0">
-            <div class="inline-flex rounded-full border border-white/10 bg-white/[.07] p-1" role="radiogroup" aria-label="Choose a gift">
+            <div class="flex gap-2 sm:flex-wrap" role="radiogroup" aria-label="Choose a gift">
               <template x-for="it in items" :key="it.type">
-                <button type="button" role="radio" class="studio-tab whitespace-nowrap" :aria-checked="type === it.type" @click="type = it.type">
+                <button type="button" role="radio" class="studio-tab whitespace-nowrap border border-white/15 bg-white/[.06]" :aria-checked="type === it.type" @click="type = it.type">
                   <span x-text="it.label"></span><small x-text="$money(it.p.price).replace('.00', '')"></small>
                 </button>
               </template>
             </div>
           </div>
-          <a :href="'/personalise.html?product=' + type" class="text-[13px] font-semibold !text-[#E9C46A] underline decoration-1 underline-offset-4 hover:!text-white">All <span x-text="S.items.length"></span> products →</a>
         </div>
       </template>
       <!-- product picker: every product by category (personalise.html) -->
@@ -49,13 +52,16 @@
         </div>
       </template>
 
-      <label class="studio-field mt-3">
+      <div class="studio-lbl mt-4"><span class="studio-num">2</span>Their name</div>
+      <label class="studio-field">
         <span class="sr-only">Their name</span>
+        <i class="ti ti-pencil text-[16px] text-white/45" aria-hidden="true"></i>
         <input type="text" x-model="name" :maxlength="S.maxLength" placeholder="Type their name…" autocomplete="off" spellcheck="false" class="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-white outline-none placeholder:text-white/40 focus:ring-0" />
         <span class="pr-2.5 text-xs text-white/45" x-text="name.length + '/' + S.maxLength" aria-hidden="true"></span>
       </label>
 
-      <div class="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+      <div class="studio-lbl mt-4"><span class="studio-num">3</span>Make it theirs</div>
+      <div class="studio-opts flex flex-wrap gap-x-5 gap-y-3">
         <div>
           <div class="studio-lbl" id="studio-font">Lettering</div>
           <div class="flex flex-wrap gap-1.5" role="group" aria-labelledby="studio-font">
@@ -82,19 +88,17 @@
         </div>
       </div>
 
-      <div class="mt-5 flex flex-wrap items-center gap-4">
-        <button type="button" class="studio-btn" @click="add()">Make it for them <span aria-hidden="true">→</span></button>
-        <span class="text-sm text-white/70"><b class="mr-1 text-lg text-white" x-text="$money(item.p.price)"></b><span x-text="'· ' + item.p.name.toLowerCase()"></span></span>
+      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/10 pt-4">
+        <button type="button" class="studio-btn" @click="add()">Add to bag · <span x-text="$money(item.p.price)"></span> <span aria-hidden="true">→</span></button>
+        <span class="grid text-[12.5px] leading-snug text-white/60"><span class="text-white/85" x-text="item.p.name"></span><span><i class="ti ti-brand-whatsapp text-[13px] text-[#25D366]" aria-hidden="true"></i> Free proof before we print</span></span>
         <a x-show="item.cat === 'apparel'" :href="'/apparel.html?product=' + item.type" class="text-[13px] font-semibold !text-[#E9C46A] underline decoration-1 underline-offset-4 hover:!text-white">See it in 3D →</a>
       </div>
 
-      <div class="mt-5 hidden max-w-[520px] grid-cols-3 gap-2.5 lg:grid">
-        <template x-for="st in S.steps" :key="st[0]"><div class="studio-step"><b x-text="st[0]"></b><span x-text="st[1]"></span></div></template>
-      </div>
     </div>
 
     <!-- preview: drag (or arrow keys) to turn it round -->
-    <div x-ref="stage" class="studio-stage [grid-area:stage]" tabindex="0" role="img" :aria-label="`Preview: ${shown} in ${S.fonts[font].label.toLowerCase()} lettering on the ${item.p.name.toLowerCase()}${item.colours ? ', ' + S.colours[colour].name.toLowerCase() : ''}. Drag or use the arrow keys to turn it.`">
+    <div class="studio-view relative min-w-0 [grid-area:stage] lg:sticky lg:top-24 lg:self-start">
+    <div x-ref="stage" class="studio-stage" tabindex="0" role="img" :aria-label="`Preview: ${shown} in ${S.fonts[font].label.toLowerCase()} lettering on the ${item.p.name.toLowerCase()}${item.colours ? ', ' + S.colours[colour].name.toLowerCase() : ''}. Drag or use the arrow keys to turn it.`">
       <div class="studio-glow"></div><div class="studio-ring"></div>
       <div x-ref="prod" class="studio-prod" :data-flat="item.flat" :style="`--fab:${fab}`">
         <div x-ref="flat" class="studio-3d">
@@ -132,8 +136,23 @@
         </div>
       </div>
       <div class="studio-hint" :class="!hint && 'opacity-0'" aria-hidden="true"><i class="ti ti-rotate-clockwise text-[13px]"></i> Drag to rotate · 360°</div>
-      <div class="studio-tag2 hidden lg:block" aria-hidden="true">✓ <span x-text="S.tags.proof"></span></div>
       <div class="studio-tag" aria-hidden="true"><span x-text="S.tags.small"></span><b x-text="S.tags.big"></b></div>
+    </div>
+    <!-- rotate / zoom / reset -->
+    <div class="absolute right-3 top-3 z-10 grid gap-2">
+      <button type="button" class="studio-ib" :class="spinning && 'studio-ib-on'" :aria-pressed="spinning" @click="toggleSpin()" aria-label="Turn it round"><i class="ti ti-rotate-360 text-[18px]" aria-hidden="true"></i></button>
+      <button type="button" class="studio-ib" @click="zoom(1.2)" aria-label="Zoom in"><i class="ti ti-zoom-in text-[18px]" aria-hidden="true"></i></button>
+      <button type="button" class="studio-ib" @click="zoom(1 / 1.2)" aria-label="Zoom out"><i class="ti ti-zoom-out text-[18px]" aria-hidden="true"></i></button>
+      <button type="button" class="studio-ib" @click="resetView()" aria-label="Reset view"><i class="ti ti-refresh text-[18px]" aria-hidden="true"></i></button>
+    </div>
+    <!-- front / back / side -->
+    <div class="absolute inset-x-0 bottom-4 z-10 flex justify-center">
+      <div class="studio-views" role="group" aria-label="View">
+        <template x-for="v in views" :key="v[0]">
+          <button type="button" :class="view === v[0] && 'is-on'" :aria-pressed="view === v[0]" @click="setView(v[0])" x-text="v[1]"></button>
+        </template>
+      </div>
+    </div>
     </div>
   </div>
 </section>

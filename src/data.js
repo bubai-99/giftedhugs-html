@@ -180,7 +180,7 @@ export const studio = {
   categories: [['apparel', 'Clothing'], ['drinkware', 'Mugs & bottles'], ['decor', 'Wall & desk'], ['accessories', 'Accessories']],
   items: [
     { type: 'tee', label: 'Tee', id: 27, cat: 'apparel', flat: 'tee', colours: true, sizes: true, featured: true, model3d: true },
-    { type: 'hoodie', label: 'Hoodie', id: 28, cat: 'apparel', flat: 'hoodie', colours: true, sizes: true, featured: true },
+    { type: 'hoodie', label: 'Hoodie', id: 28, cat: 'apparel', flat: 'hoodie', colours: true, sizes: true, featured: true, model3d: true },
     { type: 'mug-white', label: 'Mug', id: 29, cat: 'drinkware', flat: 'mug', featured: true },
     { type: 'mug-black', label: 'Black mug', id: 30, cat: 'drinkware', flat: 'mug' },
     { type: 'mug-colour', label: 'Colour-inside mug', id: 31, cat: 'drinkware', flat: 'mug' },

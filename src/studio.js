@@ -10,6 +10,8 @@ const HEART = 'M12 21C6 17 2 13.5 2 8.8 2 5.6 4.4 3.5 7.2 3.5c2 0 3.6 1.1 4.8 2.
 // flat preview: where the name prints on each drawing, as a share of the 1000 board
 const AREA = { tee: { x: 0.5, y: 0.45, w: 0.38 }, hoodie: { x: 0.5, y: 0.53, w: 0.34 }, mug: { x: 0.44, y: 0.56, w: 0.34 }, card: { x: 0.5, y: 0.5, w: 0.5 } }
 
+// viewer angles, as on the apparel page, plus top and bottom: [key, label, turn°, tilt°] (negative tilt = looking down on it)
+const VIEWS = [['front', 'Front', 0, 0], ['back', 'Back', 180, 0], ['side', 'Side', 90, 0], ['top', 'Top', 0, -62], ['bottom', 'Bottom', 0, 55]]
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 // name size for a print area `w` wide: big for short names, shrinks to fit long ones
 const nameSize = (w, name) => Math.max(14, Math.min(w * 0.42, (w * 1.15) / Math.max(name.length, 1)))
@@ -28,6 +30,11 @@ export default (Alpine) => {
       S, mode, all,
       type: start.type, cat: start.cat, name: S.defaultName, font: 0, colour: 0, size: 'M',
       days: null, glReady: false, hint: true, fs: 40, hs: 22,
+      views: VIEWS, view: 'front', spinning: false, zm: 1,
+      setView(v) { this.view = v; this.spinning = false; this.hint = false; this.kick?.() },
+      toggleSpin() { this.spinning = !this.spinning; this.hint = false; if (!this.spinning) this.kick?.() },
+      zoom(f) { this.zm = Math.min(1.6, Math.max(0.75, +(this.zm * f).toFixed(3))) },
+      resetView() { this.view = 'front'; this.spinning = false; this.zm = 1; this.kick?.() },
       // 3D view on? Clothing without a draped model yet (model3d) stays on the flat drawing
       get gl() { return this.glReady && (this.item.cat !== 'apparel' || !!this.item.model3d) },
 
@@ -79,37 +86,49 @@ export default (Alpine) => {
       /* ---------- rotation: one loop drives the flat preview or the 3D scene ---------- */
       spin() {
         const stage = this.$refs.stage, flat = this.$refs.flat, RM = reduceMotion()
-        let ang = 0, vel = 0, drag = false, lx = 0, last = Date.now(), tilt = 0, tl = 0, raf = 0, visible = false
+        let ang = 0, vel = 0, drag = false, lx = 0, ly = 0, pitch = 0, last = Date.now(), tilt = 0, tl = 0, raf = 0, visible = false
         this.rot = () => ({ ang, tl })
+        this.kick = () => { vel = 0; last = 0 } // a view button: head straight for that angle
         this.$watch('type', () => { last = 0 }) // switching product: settle back to the front straight away
 
         const up = () => { if (drag) { drag = false; last = Date.now() } }
         stage.addEventListener('pointerdown', (e) => {
-          drag = true; lx = e.clientX; vel = 0; this.hint = false
+          drag = true; lx = e.clientX; ly = e.clientY; vel = 0; this.hint = false
           try { stage.setPointerCapture(e.pointerId) } catch {}
         })
         stage.addEventListener('pointermove', (e) => {
           // a mouse with no button held means the release was missed (e.g. it happened outside the window)
           if (drag && e.pointerType === 'mouse' && !e.buttons) up()
-          if (drag) { const dx = e.clientX - lx; lx = e.clientX; ang += dx * 0.6; vel = dx * 0.6; last = Date.now() }
+          if (drag) {
+            const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; ang += dx * 0.6; vel = dx * 0.6; last = Date.now()
+            if (e.pointerType === 'mouse') pitch = Math.max(-75, Math.min(75, pitch - dy * 0.45)) // drag down to look from above, up to look from below
+          }
           else if (e.pointerType === 'mouse') { const b = stage.getBoundingClientRect(); tilt = ((e.clientY - b.top) / b.height - 0.5) * -12 }
         })
         // any way the pointer can let go ends the drag, so it can never get stuck spinning
         for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) stage.addEventListener(t, up)
         window.addEventListener('blur', up)
         stage.addEventListener('pointerleave', () => { tilt = 0 })
-        stage.addEventListener('keydown', (e) => { // keyboard: arrows turn it 30°
-          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
-          e.preventDefault(); this.hint = false; ang += e.key === 'ArrowLeft' ? -30 : 30; last = Date.now()
+        stage.addEventListener('keydown', (e) => { // keyboard: left/right turn it 30°, up/down tilt it 20°
+          if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return
+          e.preventDefault(); this.hint = false; last = Date.now()
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') ang += e.key === 'ArrowLeft' ? -30 : 30
+          else pitch = Math.max(-75, Math.min(75, pitch + (e.key === 'ArrowDown' ? -20 : 20)))
         })
 
         const tick = (t) => {
-          if (!drag) {
+          if (!drag && this.spinning) ang += RM ? 0 : 0.5 // "turn it round": a slow continuous turn
+          else if (!drag) {
             ang += vel; vel *= 0.94; if (Math.abs(vel) < 0.05) vel = 0
-            // idle: drift back to the nearest front view, with a gentle sway
-            if (vel === 0 && Date.now() - last > 2500) { const tgt = Math.round(ang / 360) * 360 + (RM ? 0 : Math.sin(t / 1500) * 16); ang += (tgt - ang) * 0.05 }
+            // idle: settle on the chosen view (front gets a gentle sway)
+            const [, , base, tiltTo] = VIEWS.find((v) => v[0] === this.view)
+            if (vel === 0 && Date.now() - last > 2500) {
+              const tgt = Math.round((ang - base) / 360) * 360 + base + (RM || this.view !== 'front' ? 0 : Math.sin(t / 1500) * 16)
+              ang += (tgt - ang) * 0.06; pitch += (tiltTo - pitch) * 0.06
+            }
           }
-          tl += (tilt - tl) * 0.1
+          this.$refs.prod.style.scale = this.zm
+          tl += (pitch + tilt - tl) * 0.1
           if (this.gl) this.render3d?.(ang, tl, t)
           else {
             flat.style.transform = `rotateX(${tl.toFixed(2)}deg) rotateY(${ang.toFixed(2)}deg)`
