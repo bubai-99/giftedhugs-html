@@ -46,46 +46,8 @@
         </div>
       </nav>
 
-      <!-- winter: a snowy village sits on the band between the categories and the banner (snow falls above it) -->
-      <div aria-hidden="true" class="pointer-events-none relative z-[1] -mb-px h-[58px] w-full overflow-hidden sm:h-[78px] lg:h-[100px]">
-        <svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" class="h-full w-full">
-          <!-- sky sparkles -->
-          <g fill="#fff"><circle cx="120" cy="22" r="1.5"/><circle cx="360" cy="14" r="1.2"/><circle cx="610" cy="20" r="1.4"/><circle cx="860" cy="15" r="1.2"/><circle cx="1090" cy="24" r="1.5"/></g>
-          <g fill="#FFC83D" opacity=".9"><path d="M250 18 c.8 3 1.2 3.4 4 4 c-2.8 .6 -3.2 1 -4 4 c-.8 -3 -1.2 -3.4 -4 -4 c2.8 -.6 3.2 -1 4 -4 z"/><path d="M980 28 c.8 3 1.2 3.4 4 4 c-2.8 .6 -3.2 1 -4 4 c-.8 -3 -1.2 -3.4 -4 -4 c2.8 -.6 3.2 -1 4 -4 z"/></g>
-          <!-- distant frosted pines -->
-          <g opacity=".55"><path d="M190 96 L205 124 L175 124 Z" fill="#E6F0EA"/><path d="M405 96 L420 124 L390 124 Z" fill="#E6F0EA"/><path d="M745 94 L762 124 L728 124 Z" fill="#E6F0EA"/></g>
-          <!-- snow ground (two layers for depth) -->
-          <path d="M0 122 C 170 110 300 118 440 114 C 620 108 760 120 900 112 C 1040 106 1150 118 1200 112 L1200 150 L0 150 Z" fill="#E8F1FB"/>
-          <path d="M0 130 C 190 118 330 126 470 122 C 650 116 830 128 1010 120 C 1110 116 1160 124 1200 120 L1200 150 L0 150 Z" fill="#FFFFFF"/>
-          <!-- left trees -->
-          <g transform="translate(55,82)"><rect x="-2.5" y="30" width="5" height="12" fill="#C79A6E"/><path d="M0 -8 L15 20 L-15 20 Z" fill="#DCEAE0"/><path d="M0 4 L19 34 L-19 34 Z" fill="#CFE2D6"/><path d="M0 -8 L7 6 Q0 1 -7 6 Z" fill="#fff"/><path d="M0 4 L9 18 Q0 12 -9 18 Z" fill="#fff"/></g>
-          <!-- house 1 -->
-          <g transform="translate(110,70)"><rect x="0" y="0" width="86" height="54" fill="#FBFDFF"/><path d="M-9 3 L43 -22 L95 3 Z" fill="#fff"/><path d="M-9 3 L43 -22 L37 3 Z" fill="#E9F1FB"/><rect x="64" y="-20" width="9" height="15" fill="#D9A679"/><rect x="61" y="-23" width="15" height="6" rx="3" fill="#fff"/><rect class="xmas-win" x="12" y="14" width="15" height="17" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="58" y="14" width="15" height="17" rx="2" fill="#FFC83D"/><rect x="36" y="28" width="15" height="26" rx="2" fill="#E0063A"/></g>
-          <!-- tree -->
-          <g transform="translate(252,80)"><rect x="-3" y="34" width="6" height="12" fill="#C79A6E"/><path d="M0 -10 L18 22 L-18 22 Z" fill="#DCEAE0"/><path d="M0 4 L23 38 L-23 38 Z" fill="#CFE2D6"/><path d="M0 -10 L8 7 Q0 2 -8 7 Z" fill="#fff"/><path d="M0 4 L11 20 Q0 14 -11 20 Z" fill="#fff"/></g>
-          <!-- house 2 (tall) -->
-          <g transform="translate(312,54)"><rect x="0" y="0" width="60" height="70" fill="#FBFDFF"/><path d="M-8 3 L30 -20 L68 3 Z" fill="#fff"/><path d="M-8 3 L30 -20 L26 3 Z" fill="#E9F1FB"/><rect class="xmas-win" x="10" y="12" width="14" height="16" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="36" y="12" width="14" height="16" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="10" y="36" width="14" height="16" rx="2" fill="#FFC83D"/><rect x="34" y="40" width="16" height="30" rx="2" fill="#E0063A"/></g>
-          <!-- church -->
-          <g transform="translate(440,44)"><rect x="0" y="0" width="64" height="80" fill="#FBFDFF"/><path d="M-8 2 L32 -26 L72 2 Z" fill="#fff"/><path d="M-8 2 L32 -26 L32 2 Z" fill="#E9F1FB"/><path d="M30 -26 L28 -48 L36 -48 Z" fill="#FBFDFF"/><path d="M32 -58 C 33 -52 34 -51 40 -50 C 34 -49 33 -48 32 -42 C 31 -48 30 -49 24 -50 C 30 -51 31 -52 32 -58 Z" fill="#FFC83D"/><rect class="xmas-win" x="24" y="22" width="16" height="26" rx="8" fill="#FFC83D"/><rect x="26" y="52" width="12" height="28" rx="2" fill="#E0063A"/></g>
-          <!-- house 3 (wide) -->
-          <g transform="translate(548,66)"><rect x="0" y="0" width="96" height="58" fill="#FBFDFF"/><path d="M-10 3 L48 -24 L106 3 Z" fill="#fff"/><path d="M-10 3 L48 -24 L42 3 Z" fill="#E9F1FB"/><rect x="74" y="-22" width="9" height="16" fill="#D9A679"/><rect x="71" y="-25" width="15" height="6" rx="3" fill="#fff"/><rect class="xmas-win" x="14" y="16" width="16" height="18" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="66" y="16" width="16" height="18" rx="2" fill="#FFC83D"/><rect x="40" y="30" width="16" height="28" rx="2" fill="#E0063A"/></g>
-          <!-- snowman -->
-          <g transform="translate(688,90)"><ellipse cx="0" cy="22" rx="13" ry="12" fill="#fff"/><ellipse cx="0" cy="6" rx="9.5" ry="9" fill="#fff"/><circle cx="-3.3" cy="3.5" r="1.3" fill="#20314B"/><circle cx="3.3" cy="3.5" r="1.3" fill="#20314B"/><path d="M0 6 l6 2.2 -6 1.6 z" fill="#E0063A"/><circle cx="0" cy="18" r="1.4" fill="#20314B"/><circle cx="0" cy="24" r="1.4" fill="#20314B"/></g>
-          <!-- tree -->
-          <g transform="translate(742,78)"><rect x="-3" y="34" width="6" height="12" fill="#C79A6E"/><path d="M0 -10 L18 22 L-18 22 Z" fill="#DCEAE0"/><path d="M0 4 L23 38 L-23 38 Z" fill="#CFE2D6"/><path d="M0 -10 L8 7 Q0 2 -8 7 Z" fill="#fff"/><path d="M0 4 L11 20 Q0 14 -11 20 Z" fill="#fff"/></g>
-          <!-- house 4 -->
-          <g transform="translate(800,68)"><rect x="0" y="0" width="84" height="56" fill="#FBFDFF"/><path d="M-9 3 L42 -22 L93 3 Z" fill="#fff"/><path d="M-9 3 L42 -22 L36 3 Z" fill="#E9F1FB"/><rect x="62" y="-20" width="9" height="15" fill="#D9A679"/><rect x="59" y="-23" width="15" height="6" rx="3" fill="#fff"/><rect class="xmas-win" x="13" y="15" width="15" height="17" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="56" y="15" width="15" height="17" rx="2" fill="#FFC83D"/><rect x="35" y="30" width="15" height="26" rx="2" fill="#E0063A"/></g>
-          <!-- house 5 (tall) -->
-          <g transform="translate(928,52)"><rect x="0" y="0" width="58" height="72" fill="#FBFDFF"/><path d="M-8 3 L29 -20 L66 3 Z" fill="#fff"/><path d="M-8 3 L29 -20 L25 3 Z" fill="#E9F1FB"/><rect class="xmas-win" x="10" y="12" width="14" height="16" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="34" y="12" width="14" height="16" rx="2" fill="#FFC83D"/><rect x="33" y="42" width="15" height="30" rx="2" fill="#E0063A"/></g>
-          <!-- right trees -->
-          <g transform="translate(1035,80)"><rect x="-3" y="34" width="6" height="12" fill="#C79A6E"/><path d="M0 -10 L18 22 L-18 22 Z" fill="#DCEAE0"/><path d="M0 4 L23 38 L-23 38 Z" fill="#CFE2D6"/><path d="M0 -10 L8 7 Q0 2 -8 7 Z" fill="#fff"/><path d="M0 4 L11 20 Q0 14 -11 20 Z" fill="#fff"/></g>
-          <!-- house 6 -->
-          <g transform="translate(1104,72)"><rect x="0" y="0" width="86" height="52" fill="#FBFDFF"/><path d="M-9 3 L43 -22 L95 3 Z" fill="#fff"/><path d="M-9 3 L43 -22 L37 3 Z" fill="#E9F1FB"/><rect class="xmas-win" x="14" y="14" width="15" height="17" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="58" y="14" width="15" height="17" rx="2" fill="#FFC83D"/><rect x="37" y="26" width="15" height="26" rx="2" fill="#E0063A"/></g>
-        </svg>
-      </div>
-
       <!-- full-bleed banner carousel (BookMyShow style): spans the full viewport, centred slide with peeking neighbours -->
-      <div x-data="hero" class="pt-1.5 lg:pt-2">
+      <div x-data="hero" class="pt-2.5 lg:pt-3">
         <div class="group/hero relative">
           <!-- slides are injected by the hero component (plain DOM, so Swiper's loop fully controls them) -->
           <div x-ref="swiper" class="swiper hero-swiper w-full overflow-visible">
@@ -107,6 +69,56 @@
                       class="h-1.5 rounded-full bg-current transition-all" :class="i === n ? 'w-6 opacity-100' : 'w-1.5 opacity-30'"></button>
             </template>
           </div>
+        </div>
+      </div>
+
+      <!-- winter: a snowy village gathers along the bottom; snow falling from the band settles here and a horse-drawn carriage glides past. Melts into the page's white. -->
+      <div aria-hidden="true" class="pointer-events-none relative z-[1] mt-2 h-[104px] w-full overflow-hidden sm:h-[132px] lg:h-[152px]">
+        <svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" class="h-full w-full">
+          <!-- distant frosted pines -->
+          <g opacity=".5"><path d="M150 118 L166 150 L134 150 Z" fill="#CFE0D6"/><path d="M620 116 L636 150 L604 150 Z" fill="#CFE0D6"/><path d="M1000 118 L1016 150 L984 150 Z" fill="#CFE0D6"/></g>
+          <!-- tree -->
+          <g transform="translate(228,107)"><rect x="-3" y="36" width="6" height="12" fill="#6B4A2E"/><path d="M0 -12 L20 24 L-20 24 Z" fill="#2E5A43"/><path d="M0 2 L24 40 L-24 40 Z" fill="#27503B"/><path d="M0 -12 L9 6 Q0 1 -9 6 Z" fill="#E7EFFA"/><path d="M0 2 L12 22 Q0 15 -12 22 Z" fill="#E7EFFA"/></g>
+          <!-- house 1 -->
+          <g transform="translate(88,100)"><rect x="0" y="0" width="84" height="55" fill="#21395B"/><path d="M-9 4 L42 -21 L93 4 Z" fill="#E7EFFA"/><path d="M-9 4 L42 -21 L93 4" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect x="62" y="-18" width="9" height="14" fill="#21395B"/><rect x="59" y="-21" width="15" height="6" rx="3" fill="#fff"/><rect class="xmas-win" x="12" y="14" width="15" height="17" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="57" y="14" width="15" height="17" rx="2" fill="#FFC83D"/><rect x="35" y="30" width="15" height="25" rx="2" fill="#E0063A"/></g>
+          <!-- house 2 (tall) -->
+          <g transform="translate(300,85)"><rect x="0" y="0" width="58" height="70" fill="#21395B"/><path d="M-8 4 L29 -19 L66 4 Z" fill="#E7EFFA"/><path d="M-8 4 L29 -19 L66 4" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect class="xmas-win" x="10" y="12" width="14" height="16" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="34" y="12" width="14" height="16" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="10" y="36" width="14" height="16" rx="2" fill="#FFC83D"/><rect x="33" y="40" width="16" height="30" rx="2" fill="#E0063A"/></g>
+          <!-- church -->
+          <g transform="translate(440,70)"><rect x="0" y="0" width="64" height="85" fill="#21395B"/><path d="M-8 3 L32 -25 L72 3 Z" fill="#E7EFFA"/><path d="M-8 3 L32 -25 L72 3" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M30 -25 L28 -48 L36 -48 Z" fill="#21395B"/><path d="M32 -58 C 33 -52 34 -51 40 -50 C 34 -49 33 -48 32 -42 C 31 -48 30 -49 24 -50 C 30 -51 31 -52 32 -58 Z" fill="#FFC83D"/><rect class="xmas-win" x="24" y="24" width="16" height="26" rx="8" fill="#FFC83D"/><rect x="26" y="57" width="12" height="28" rx="2" fill="#E0063A"/></g>
+          <!-- house 3 (wide) -->
+          <g transform="translate(560,96)"><rect x="0" y="0" width="98" height="59" fill="#21395B"/><path d="M-10 4 L49 -22 L108 4 Z" fill="#E7EFFA"/><path d="M-10 4 L49 -22 L108 4" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect x="76" y="-20" width="9" height="16" fill="#21395B"/><rect x="73" y="-23" width="15" height="6" rx="3" fill="#fff"/><rect class="xmas-win" x="14" y="16" width="16" height="18" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="68" y="16" width="16" height="18" rx="2" fill="#FFC83D"/><rect x="41" y="31" width="16" height="28" rx="2" fill="#E0063A"/></g>
+          <!-- snowman -->
+          <g transform="translate(700,120)"><ellipse cx="0" cy="22" rx="13" ry="12" fill="#F4F8FF" stroke="#D5E1F0" stroke-width="1.5"/><ellipse cx="0" cy="5" rx="9.5" ry="9" fill="#F4F8FF" stroke="#D5E1F0" stroke-width="1.5"/><circle cx="-3.3" cy="2.5" r="1.3" fill="#21395B"/><circle cx="3.3" cy="2.5" r="1.3" fill="#21395B"/><path d="M0 5 l6 2.2 -6 1.6 z" fill="#E0063A"/><circle cx="0" cy="18" r="1.4" fill="#21395B"/></g>
+          <!-- house 4 -->
+          <g transform="translate(792,99)"><rect x="0" y="0" width="84" height="56" fill="#21395B"/><path d="M-9 4 L42 -21 L93 4 Z" fill="#E7EFFA"/><path d="M-9 4 L42 -21 L93 4" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect x="62" y="-18" width="9" height="14" fill="#21395B"/><rect x="59" y="-21" width="15" height="6" rx="3" fill="#fff"/><rect class="xmas-win" x="13" y="15" width="15" height="17" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="56" y="15" width="15" height="17" rx="2" fill="#FFC83D"/><rect x="35" y="31" width="15" height="25" rx="2" fill="#E0063A"/></g>
+          <!-- tree -->
+          <g transform="translate(920,109)"><rect x="-3" y="36" width="6" height="12" fill="#6B4A2E"/><path d="M0 -12 L20 24 L-20 24 Z" fill="#2E5A43"/><path d="M0 2 L24 40 L-24 40 Z" fill="#27503B"/><path d="M0 -12 L9 6 Q0 1 -9 6 Z" fill="#E7EFFA"/><path d="M0 2 L12 22 Q0 15 -12 22 Z" fill="#E7EFFA"/></g>
+          <!-- house 5 -->
+          <g transform="translate(990,102)"><rect x="0" y="0" width="80" height="53" fill="#21395B"/><path d="M-9 4 L40 -20 L89 4 Z" fill="#E7EFFA"/><path d="M-9 4 L40 -20 L89 4" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect class="xmas-win" x="13" y="14" width="15" height="17" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="54" y="14" width="15" height="17" rx="2" fill="#FFC83D"/><rect x="34" y="29" width="15" height="26" rx="2" fill="#E0063A"/></g>
+          <!-- house 6 -->
+          <g transform="translate(1116,104)"><rect x="0" y="0" width="84" height="51" fill="#21395B"/><path d="M-9 4 L42 -20 L93 4 Z" fill="#E7EFFA"/><path d="M-9 4 L42 -20 L93 4" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect class="xmas-win" x="14" y="14" width="15" height="17" rx="2" fill="#FFC83D"/><rect class="xmas-win" x="57" y="14" width="15" height="17" rx="2" fill="#FFC83D"/><rect x="37" y="28" width="15" height="24" rx="2" fill="#E0063A"/></g>
+          <!-- accumulated snow drifts in front (two layers for depth), melting into the page -->
+          <path d="M0 150 Q 150 136 300 146 T 600 144 T 900 140 T 1200 146 L1200 200 L0 200 Z" fill="#EEF4FD"/>
+          <path d="M0 160 Q 180 146 360 156 T 720 152 T 1080 156 T 1200 154 L1200 200 L0 200 Z" fill="#FFFFFF"/>
+        </svg>
+        <!-- horse-drawn carriage gliding across the snow -->
+        <div class="xmas-ride">
+          <svg viewBox="0 0 150 80" class="h-auto w-full" fill="#21395B" aria-hidden="true">
+            <circle cx="30" cy="60" r="12" fill="none" stroke="#21395B" stroke-width="3.5"/><circle cx="30" cy="60" r="2.6"/>
+            <path d="M18 60 H42 M30 48 V72 M22 52 L38 68 M38 52 L22 68" stroke="#21395B" stroke-width="1.1"/>
+            <path d="M12 52 Q10 36 28 36 L52 36 Q60 36 60 48 L60 52 Z"/>
+            <path d="M49 36 L53 21 L60 21 L60 48 Z"/>
+            <path d="M60 47 L85 52" stroke="#21395B" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="104" cy="46" rx="19" ry="10"/>
+            <path d="M118 42 Q128 38 130 26 Q131 21 126 22 Q122 32 112 38 Z"/>
+            <path d="M126 24 Q136 21 137 29 Q137 34 130 33 Q125 30 124 27 Z"/>
+            <path d="M128 20 l2 -5 3 4 z"/>
+            <path d="M85 42 Q78 46 80 58 Q85 50 90 48 Z"/>
+            <rect x="90" y="54" width="3.6" height="20" rx="1.8"/>
+            <rect x="100" y="54" width="3.6" height="20" rx="1.8" transform="rotate(14 101.8 58)"/>
+            <rect x="112" y="54" width="3.6" height="20" rx="1.8"/>
+            <rect x="118" y="54" width="3.6" height="20" rx="1.8" transform="rotate(-14 119.8 58)"/>
+          </svg>
         </div>
       </div>
     </section>
