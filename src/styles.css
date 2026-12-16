@@ -163,7 +163,29 @@
   @keyframes xmasSway { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
   /* tree-top stars gently glow */
   .xmas-star { animation: xmasGlow 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  @media (prefers-reduced-motion: reduce) { .xmas-bulb, .xmas-sway, .xmas-star, .xmas-win { animation: none; } }
+  /* reindeer sleigh: rides right, turns round at the edge, rides back left; gentle bob + trotting legs */
+  .sleigh-ride { left: 0; animation: sleighRide 30s linear infinite; }
+  @keyframes sleighRide {
+    0%    { transform: translateX(-260px) scaleX(1); }
+    49%   { transform: translateX(calc(100vw + 20px)) scaleX(1); }
+    50%   { transform: translateX(calc(100vw + 20px)) scaleX(-1); }
+    99%   { transform: translateX(-260px) scaleX(-1); }
+    100%  { transform: translateX(-260px) scaleX(1); }
+  }
+  .sleigh-bob { animation: sleighBob .9s ease-in-out infinite; }
+  @keyframes sleighBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+  /* each leg swings from its own hip; diagonal pairs move together (a trot) */
+  .sleigh-leg-a, .sleigh-leg-b { transform-box: fill-box; transform-origin: 50% 0; animation: sleighTrot .4s ease-in-out infinite alternate; }
+  .sleigh-leg-b { animation-direction: alternate-reverse; }
+  @keyframes sleighTrot { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
+  /* snow kicked up behind the runners: drifts back, grows, fades */
+  .sleigh-puff { transform-box: fill-box; transform-origin: center; animation: sleighPuff 1.05s ease-out infinite; }
+  @keyframes sleighPuff { 0% { opacity: .95; transform: translateX(0) scale(.6); } 100% { opacity: 0; transform: translateX(-14px) translateY(-3px) scale(1.7); } }
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-bulb, .xmas-sway, .xmas-star, .xmas-win, .sleigh-bob, .sleigh-leg-a, .sleigh-leg-b, .sleigh-puff { animation: none; }
+    .sleigh-puff { opacity: 0; }
+    .sleigh-ride { animation: none; transform: translateX(6vw); }
+  }
 
   /* BookMyShow-style banner: let neighbours peek past the swiper box and dim them */
   .hero-swiper { overflow: visible; }
