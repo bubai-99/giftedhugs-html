@@ -178,8 +178,8 @@ const SEASON_FX = {
   // Christmas / winter — gentle falling snow with parallax depth + twinkle
   winter: {
     seed(W, H) {
-      const L = [{ r: [1.8, 2.8], a: [.28, .42], v: [.26, .46], sw: [.3, .7] }, { r: [2.8, 4], a: [.42, .58], v: [.46, .72], sw: [.5, 1] }, { r: [4, 5.6], a: [.58, .8], v: [.72, 1.1], sw: [.8, 1.5] }]
-      const n = Math.round(Math.min(72, Math.max(24, (W * H) / 18000)))
+      const L = [{ r: [1.8, 2.8], a: [.18, .3], v: [.26, .46], sw: [.3, .7] }, { r: [2.8, 4], a: [.42, .58], v: [.46, .72], sw: [.5, 1] }, { r: [4, 5.6], a: [.58, .8], v: [.72, 1.1], sw: [.8, 1.5] }]
+      const n = Math.round(Math.min(50, Math.max(16, (W * H) / 25000)))
       return Array.from({ length: n }, (_, i) => { const l = L[i % 3]; return { x: _rnd(0, W), y: _rnd(0, H), r: _rnd(...l.r), a: _rnd(...l.a), v: _rnd(...l.v), sw: _rnd(...l.sw), ph: _rnd(0, 6.28), tw: _rnd(.5, 1), rot: _rnd(0, 6.28), vr: _rnd(-.012, .012) } }).sort((a, b) => a.r - b.r)
     },
     step(ctx, W, H, flakes, _pal, reduced) {

@@ -9,7 +9,36 @@
         <a href="/track-order.html" class="!text-current hover:opacity-75">Track order</a>
         <a href="#" class="!text-current hover:opacity-75">Help</a>
       </div>
-      <div class="font-semibold">Free delivery over £50 · 30-day returns</div>
+      <!-- rotating announcements (links): slide every 4s, arrows step through, pauses on hover/focus, no auto-rotate for reduced motion -->
+      <div x-data="{ msgs: [
+                       { label: 'Free delivery over £50', href: '/shop.html' },
+                       { label: '30-day easy returns', href: '/track-order.html' },
+                       { label: 'Gift wrapped free with a handwritten note', href: '/personalise.html' } ],
+                     n: 0, dir: 1, t: null,
+                     go(d) { this.dir = d; this.n = (this.n + d + this.msgs.length) % this.msgs.length },
+                     play() { this.stop(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this.t = setInterval(() => this.go(1), 4000) },
+                     stop() { clearInterval(this.t) },
+                     pos(k) { if (k === this.n) return 'translate-y-0 opacity-100'
+                              const left = (this.n - this.dir + this.msgs.length) % this.msgs.length
+                              return (k === left) === (this.dir > 0) ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-full opacity-0 pointer-events-none' } }"
+           x-init="play()" @mouseenter="stop()" @mouseleave="play()" @focusin="stop()" @focusout="play()"
+           class="flex items-center gap-1" role="region" aria-roledescription="carousel" aria-label="Announcements">
+        <button type="button" @click="go(-1)" class="grid h-6 w-6 place-items-center rounded-full transition hover:bg-black/5" aria-label="Previous announcement">
+          <i class="ti ti-chevron-left text-[14px]" aria-hidden="true"></i>
+        </button>
+        <div class="relative h-9 w-[300px] overflow-hidden text-center font-semibold" aria-live="polite">
+          <template x-for="(m, k) in msgs" :key="k">
+            <a :href="m.href" class="group absolute inset-0 flex items-center justify-center !text-current transition duration-500 ease-soft"
+               :class="pos(k)" :aria-hidden="k !== n" :tabindex="k === n ? 0 : -1">
+              <!-- one continuous 1px line that grows in from the left on hover/focus -->
+              <span class="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-px transition-[background-size] duration-300 ease-soft group-hover:bg-[length:100%_1px] group-focus-visible:bg-[length:100%_1px]" x-text="m.label"></span>
+            </a>
+          </template>
+        </div>
+        <button type="button" @click="go(1)" class="grid h-6 w-6 place-items-center rounded-full transition hover:bg-black/5" aria-label="Next announcement">
+          <i class="ti ti-chevron-right text-[14px]" aria-hidden="true"></i>
+        </button>
+      </div>
       <div class="flex gap-5">
         <span>GBP £</span>
         <a href="/login.html" class="!text-current hover:opacity-75">Sign in</a>
