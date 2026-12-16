@@ -93,7 +93,7 @@ Alpine.data('hero', () => ({
     const eager = i ? 'lazy' : 'eager'
     const chips = (s.chips || []).map(c => `<a href="/category.html" class="hidden rounded-full bg-white/90 px-4 py-2.5 text-xs font-semibold !text-ink hover:bg-white sm:inline-flex">${c}</a>`).join('')
     return `<div class="swiper-slide">
-      <div class="relative isolate flex h-full flex-col overflow-hidden rounded-3xl md:grid md:min-h-[360px] md:grid-cols-[1.05fr_.95fr] lg:min-h-[400px]" style="background:${s.card}">
+      <div class="relative isolate flex h-full flex-col overflow-hidden rounded-3xl md:grid md:min-h-[320px] md:grid-cols-[1.05fr_.95fr] lg:min-h-[360px]" style="background:${s.card}">
         <!-- phone: image sits as the top of the card (not washed behind the text) -->
         <div class="relative h-40 w-full shrink-0 overflow-hidden sm:h-52 md:hidden">
           <img src="${s.img}" alt="" loading="${eager}" class="h-full w-full object-cover" />

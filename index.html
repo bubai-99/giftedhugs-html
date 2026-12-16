@@ -17,7 +17,8 @@
     <!-- hero band: reaches up behind the (transparent) header so the band + hearts run under both, then fades into the page -->
     <section class="relative isolate -mt-px overflow-x-clip pb-6 lg:pb-8">
       <div class="absolute inset-x-0 -top-40 bottom-0 -z-20 bg-[var(--band)] transition-colors duration-700"></div>
-      <div class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-b from-transparent to-paper"></div>
+      <!-- band fades into the page by the banner's vertical middle (~50% of the section) -->
+      <div class="absolute inset-x-0 inset-y-0 -z-10 bg-gradient-to-b from-transparent from-[12%] via-paper via-[50%] to-paper"></div>
       <canvas x-data="hearts" class="pointer-events-none absolute inset-x-0 -top-40 bottom-0 -z-10 h-[calc(100%+10rem)] w-full"></canvas>
 
       <!-- category tab bar above the banner: sits straight on the band (colours follow --band-ink), icon + label; active tab = white tile + bold label -->
@@ -61,8 +62,8 @@
             <i class="ti ti-chevron-right text-[22px]" aria-hidden="true"></i>
           </button>
 
-          <!-- 3 dots for the 3 unique slides (slider holds 6 duplicated slides for a smooth loop) -->
-          <div class="hero-dots mt-4 flex items-center justify-center gap-1.5" :class="cur.txt">
+          <!-- 3 dots for the 3 unique slides (slider holds 6 duplicated slides for a smooth loop); fixed brand-red, doesn't change per slide -->
+          <div class="hero-dots mt-4 flex items-center justify-center gap-1.5 text-red-600">
             <template x-for="(s, n) in slides" :key="n">
               <button type="button" @click="goTo(n)" :aria-label="`Go to slide ${n + 1}`" :aria-current="i === n ? 'true' : 'false'"
                       class="h-1.5 rounded-full bg-current transition-all" :class="i === n ? 'w-6 opacity-100' : 'w-1.5 opacity-30'"></button>
