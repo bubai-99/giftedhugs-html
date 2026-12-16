@@ -171,20 +171,9 @@ Alpine.data('hearts', () => ({
     const parts = Array.from({ length: Math.round(Math.min(45, Math.max(16, (W * H) / 30000))) }, (_, i) => spawn(i))
       .sort((p, q) => p.r - q.r) // far layer drawn first
 
-    // click burst: a soft ring wave plus a pop of spinning hearts and dots that drift down and fade
+    // click burst disabled by request — keep the arrays so the render loop below stays unchanged
     let bursts = [], waves = []
     const BURST_LIFE = 80
-    window.addEventListener('click', (e) => {
-      if (reduceMotion || !inCanvas(e)) return
-      if (e.target.closest('a,button,input,select,textarea,label,[role="button"],.swiper-pagination,[x-ref="panel"],[data-no-burst]')) return
-      const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, n = 12
-      waves.push({ x, y, life: 36, ci: 0 })
-      for (let i = 0; i < n; i++) {
-        const an = (i / n) * 6.28 + rnd(-0.25, 0.25), sp = rnd(2.2, 5)
-        bursts.push({ x, y, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - 1.8, r: rnd(5, 11), ci: i % 4, t: i % 3 ? 'heart' : 'dot', rot: rnd(-0.6, 0.6), vr: rnd(-0.08, 0.08), life: BURST_LIFE })
-      }
-      if (bursts.length > 160) bursts.splice(0, bursts.length - 160)
-    })
 
     const heart = (r) => { ctx.beginPath(); ctx.moveTo(0, r * 0.35); ctx.bezierCurveTo(-r * 1.1, -r * 0.45, -r * 0.45, -r * 1.15, 0, -r * 0.45); ctx.bezierCurveTo(r * 0.45, -r * 1.15, r * 1.1, -r * 0.45, 0, r * 0.35); ctx.fill() }
     const draw = (p, a, s = 1) => {
@@ -228,6 +217,53 @@ Alpine.data('hearts', () => ({
         const s = age < 0.15 ? 0.4 + (age / 0.15) * 0.8 : 1.2 - (age - 0.15) * 0.5 // quick pop, then slowly shrink
         draw(b, Math.min(0.9, b.life / 35), s)
       }
+      raf = requestAnimationFrame(tick)
+    }
+    run()
+  },
+}))
+
+/* ---------- seasonal snow canvas (premium, complements the rising hearts) ---------- */
+Alpine.data('snow', () => ({
+  init() {
+    const c = this.$el, ctx = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1)
+    let W = 0, H = 0, raf, visible = true
+    const size = () => { const r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0) }
+    size(); new ResizeObserver(size).observe(c)
+    const rnd = (a, b) => a + Math.random() * (b - a)
+    // one soft white flake sprite, pre-rendered once — far cheaper than a per-frame radial gradient
+    const SS = 40, sprite = document.createElement('canvas'); sprite.width = sprite.height = SS
+    const sctx = sprite.getContext('2d'), sg = sctx.createRadialGradient(SS / 2, SS / 2, 0, SS / 2, SS / 2, SS / 2)
+    sg.addColorStop(0, 'rgba(255,255,255,1)'); sg.addColorStop(0.45, 'rgba(255,255,255,.55)'); sg.addColorStop(1, 'rgba(255,255,255,0)')
+    sctx.fillStyle = sg; sctx.fillRect(0, 0, SS, SS)
+    // three depth layers: far = tiny/faint/slow, near = bigger/brighter/faster (parallax)
+    const LAYERS = [
+      { r: [1.2, 2], a: [0.22, 0.36], v: [0.22, 0.4], sway: [0.25, 0.6] },
+      { r: [2, 3], a: [0.34, 0.5], v: [0.4, 0.62], sway: [0.45, 0.9] },
+      { r: [3, 4.6], a: [0.46, 0.68], v: [0.62, 0.95], sway: [0.7, 1.3] },
+    ]
+    const flake = (i, y) => { const L = LAYERS[i % 3]; return { x: rnd(0, W), y: y ?? rnd(0, H), r: rnd(...L.r), a: rnd(...L.a), v: rnd(...L.v), sway: rnd(...L.sway), ph: rnd(0, 6.28), tw: rnd(0.5, 1) } }
+    let flakes = []
+    const seed = () => { const n = Math.round(Math.min(95, Math.max(28, (W * H) / 14000))); flakes = Array.from({ length: n }, (_, i) => flake(i)).sort((a, b) => a.r - b.r) }
+    seed()
+    // only animate while the hero is on screen and the tab is visible
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; run() }).observe(c)
+    document.addEventListener('visibilitychange', () => run())
+    const run = () => { cancelAnimationFrame(raf); if (visible && !document.hidden) raf = requestAnimationFrame(tick) }
+    const tick = () => {
+      ctx.clearRect(0, 0, W, H)
+      for (const f of flakes) {
+        if (!reduceMotion) { f.ph += 0.01; f.y += f.v; f.x += Math.sin(f.ph) * f.sway * 0.5 }
+        if (f.y > H + 8) { f.y = -8; f.x = rnd(0, W) }
+        if (f.x < -8) f.x = W + 8; else if (f.x > W + 8) f.x = -8
+        const twinkle = 0.78 + Math.sin(f.ph * 1.6) * 0.22 * f.tw
+        // fade as it nears the bottom, where the band melts into the page
+        const melt = Math.min(1, Math.max(0, (H - f.y) / (H * 0.32)))
+        const s = f.r * 2.6
+        ctx.globalAlpha = f.a * twinkle * melt
+        ctx.drawImage(sprite, f.x - s / 2, f.y - s / 2, s, s)
+      }
+      ctx.globalAlpha = 1
       raf = requestAnimationFrame(tick)
     }
     run()
