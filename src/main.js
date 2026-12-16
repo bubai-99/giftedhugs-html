@@ -91,22 +91,22 @@ Alpine.data('hero', () => ({
   get cur() { return this.slides[this.i] },
   slideHTML(s, i) {
     const eager = i ? 'lazy' : 'eager'
-    const chips = (s.chips || []).map(c => `<a href="/category.html" class="hidden rounded-full bg-white/25 px-4 py-2.5 text-xs font-medium ring-1 ring-inset ring-white/50 backdrop-blur-md transition hover:bg-white/45 sm:inline-flex ${s.txt}">${c}</a>`).join('')
+    const chips = (s.chips || []).slice(0, 2).map(c => `<a href="/category.html" class="hidden rounded-full bg-white/25 px-4 py-2.5 text-xs font-medium ring-1 ring-inset ring-white/50 backdrop-blur-md transition hover:bg-white/45 sm:inline-flex ${s.txt}">${c}</a>`).join('')
     return `<div class="swiper-slide">
-      <div class="relative isolate flex min-h-[400px] flex-col overflow-hidden rounded-3xl shadow-[0_18px_40px_-24px_rgba(11,31,58,.45)] ring-1 ring-inset ring-white/25 md:grid md:min-h-[320px] md:grid-cols-[1.05fr_.95fr] lg:min-h-[360px]" style="background:${s.card}">
+      <div class="relative isolate flex min-h-[400px] flex-col overflow-hidden rounded-3xl shadow-[0_18px_40px_-24px_rgba(11,31,58,.45)] ring-1 ring-inset ring-white/25 md:grid md:min-h-[320px] md:grid-cols-[.82fr_1.18fr] lg:min-h-[360px]" style="background:${s.card}">
         <!-- phone: product emerges from the top-right corner and melts into the card background -->
         <img src="${s.img}" alt="" loading="${eager}" class="pointer-events-none absolute right-0 top-0 h-[82%] w-full object-cover object-[65%_22%] [mask-image:radial-gradient(130%_118%_at_82%_4%,#000_42%,transparent_74%)] md:hidden" />
         <div class="hero-copy relative z-[1] mt-auto grid gap-2 px-6 pb-5 pt-6 sm:px-8 md:mt-0 md:content-center md:gap-3 md:py-8 lg:py-9">
           <div class="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[.24em] sm:text-xs ${s.sub}"><span class="h-px w-7 bg-current opacity-60"></span>${s.eyebrow}</div>
-          <h1 class="font-display text-[30px] font-semibold leading-[1.03] tracking-tight sm:text-[40px] lg:text-[50px] ${s.txt}">
+          <h1 class="font-display text-[30px] font-semibold leading-[1.03] tracking-tight sm:text-[36px] lg:text-[42px] ${s.txt}">
             <span class="block">${s.h1}</span><span class="block font-normal italic opacity-90">${s.h2}</span>
           </h1>
-          <p class="max-w-[34ch] text-[13.5px] leading-relaxed sm:text-[15px] ${s.sub}">${s.body}</p>
+          <p class="max-w-[36ch] text-[13.5px] leading-relaxed sm:text-[14px] ${s.sub}">${s.body}</p>
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="/shop.html" class="group/cta btn btn-md gap-2 ${s.cta}">${s.label}<i class="ti ti-arrow-right text-base transition-transform group-hover/cta:translate-x-1" aria-hidden="true"></i></a>${chips}
           </div>
         </div>
-        <div class="ph hidden !bg-transparent md:grid"><img src="${s.img}" alt="" loading="${eager}" class="ph-img" /></div>
+        <div class="ph hidden ![background:none] md:grid"><img src="${s.img}" alt="" loading="${eager}" class="ph-img [mask-image:linear-gradient(to_right,transparent,#000_30%)]" /></div>
       </div>
     </div>`
   },

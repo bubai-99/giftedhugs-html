@@ -140,7 +140,7 @@ export const mega = {
 export const heroSlides = [
   {
     band: '#E8BE1E', bandInk: '#0B1F3A', pal: ['#E0063A', '#FFFFFF', '#0B1F3A', '#FFF1C7'],
-    card: 'linear-gradient(100deg,#F5C518 0%,#F6DC7A 34%,#FDEFC4 72%,#FFE3E9 100%)',
+    card: 'linear-gradient(100deg,#F5C518 0%,#F6DC7A 34%,#F3E38E 62%,#E6DE5B 100%)',
     scrim: 'linear-gradient(165deg,rgba(245,197,24,.94) 0%,rgba(245,197,24,.84) 48%,rgba(245,197,24,.5) 100%)', // phone: wash over the photo behind the text
     txt: 'text-ink', sub: 'text-ink-muted', hl: 'bg-ink text-sunny', cta: 'btn-dark',
     img: '/assets/photos/hero-1.webp',
@@ -150,17 +150,17 @@ export const heroSlides = [
   },
   {
     band: '#132B50', bandInk: '#E3E9F2', pal: ['#FF1A4B', '#FFFFFF', '#FFC83D', '#8FB0E0'],
-    card: 'linear-gradient(100deg,#1F3E6B 0%,#2D5286 45%,#8FB0E0 100%)',
+    card: 'linear-gradient(100deg,#123F6C 0%,#0A4C7C 50%,#005681 100%)',
     scrim: 'linear-gradient(165deg,rgba(31,62,107,.94) 0%,rgba(31,62,107,.84) 48%,rgba(31,62,107,.5) 100%)', // phone: wash over the photo behind the text
     txt: 'text-white', sub: 'text-white/80', hl: 'bg-sunny text-ink', cta: 'btn-sunny',
-    img: '/assets/photos/hero-2.webp',
+    img: '/assets/photos/hero-gift.webp',
     eyebrow: 'The gifting edit', h1: 'Gifts that', h2: 'hug back',
     body: 'Wrapped free with a handwritten note — for birthdays, thank-yous and just-becauses.',
     label: 'Find a gift', chips: ['For her', 'For him', 'Under £30'],
   },
   {
     band: '#D81B47', bandInk: '#FFF1F3', pal: ['#FFFFFF', '#FFC83D', '#0B1F3A', '#FFD0DA'],
-    card: 'linear-gradient(100deg,#F04C6E 0%,#F58FA4 48%,#FFE3E9 100%)',
+    card: 'linear-gradient(100deg,#F04C6E 0%,#F58FA4 48%,#DDB4BC 76%,#BFCAC7 100%)',
     scrim: 'linear-gradient(165deg,rgba(240,76,110,.94) 0%,rgba(240,76,110,.84) 48%,rgba(240,76,110,.5) 100%)', // phone: wash over the photo behind the text
     txt: 'text-white', sub: 'text-white/90', hl: 'bg-ink text-white', cta: 'btn-dark',
     img: '/assets/photos/hero-3.webp',
