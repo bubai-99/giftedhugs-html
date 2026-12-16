@@ -42,30 +42,9 @@
       <!-- full-bleed banner carousel (BookMyShow style): centred slide with peeking neighbours, arrows + dots -->
       <div x-data="hero" class="container-gh pt-2">
         <div class="group/hero relative">
+          <!-- slides are injected by the hero component (plain DOM, so Swiper's loop fully controls them) -->
           <div x-ref="swiper" class="swiper hero-swiper w-full overflow-visible">
-            <div class="swiper-wrapper">
-              <template x-for="(s, i) in slides" :key="i">
-                <div class="swiper-slide">
-                  <div class="relative isolate grid h-full min-h-[300px] grid-cols-1 overflow-hidden rounded-3xl md:min-h-[360px] md:grid-cols-[1.05fr_.95fr] lg:min-h-[400px]" :style="'background:' + s.card">
-                    <!-- phone: the photo sits behind the text, under a wash of the slide colour (side by side from md up) -->
-                    <img :src="s.img" alt="" :loading="i ? 'lazy' : 'eager'" class="absolute inset-0 -z-10 h-full w-full object-cover md:hidden" />
-                    <div class="absolute inset-0 -z-10 md:hidden" :style="'background:' + s.scrim"></div>
-                    <div class="grid content-center gap-3 px-6 py-8 sm:px-10 lg:py-9">
-                      <div class="text-lg font-medium sm:text-xl" :class="s.sub" x-text="s.eyebrow"></div>
-                      <h1 class="font-display text-[40px] font-semibold leading-[1] tracking-tight sm:text-[50px]" :class="s.txt">
-                        <span class="inline-block px-3 pb-1" :class="s.hl" x-text="s.h1"></span><br /><span x-text="s.h2"></span>
-                      </h1>
-                      <p class="max-w-[34ch] text-[15px] leading-relaxed" :class="s.sub" x-text="s.body"></p>
-                      <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <a href="/shop.html" class="btn btn-md" :class="s.cta" x-text="s.label"></a>
-                        <template x-for="c in s.chips"><a href="/category.html" class="hidden rounded-full bg-white/90 px-4 py-2.5 text-xs font-semibold !text-ink hover:bg-white sm:inline-flex" x-text="c"></a></template>
-                      </div>
-                    </div>
-                    <div class="ph hidden !bg-transparent md:grid" style="background: repeating-linear-gradient(135deg, rgba(11,31,58,.05) 0 12px, transparent 12px 24px)"><img :src="s.img" alt="" :loading="i ? 'lazy' : 'eager'" class="ph-img" /></div>
-                  </div>
-                </div>
-              </template>
-            </div>
+            <div class="swiper-wrapper"></div>
           </div>
 
           <!-- prev / next arrows: hidden on phones, fade in on hover from md up -->
@@ -76,7 +55,13 @@
             <i class="ti ti-chevron-right text-[22px]" aria-hidden="true"></i>
           </button>
 
-          <div x-ref="dots" class="swiper-pagination hero-dots !relative !bottom-0 !mt-4 !w-full" :class="cur.txt"></div>
+          <!-- 3 dots for the 3 unique slides (slider holds 6 duplicated slides for a smooth loop) -->
+          <div class="hero-dots mt-4 flex items-center justify-center gap-1.5" :class="cur.txt">
+            <template x-for="(s, n) in slides" :key="n">
+              <button type="button" @click="goTo(n)" :aria-label="`Go to slide ${n + 1}`" :aria-current="i === n ? 'true' : 'false'"
+                      class="h-1.5 rounded-full bg-current transition-all" :class="i === n ? 'w-6 opacity-100' : 'w-1.5 opacity-30'"></button>
+            </template>
+          </div>
         </div>
       </div>
     </section>
