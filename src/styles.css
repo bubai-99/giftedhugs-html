@@ -145,6 +145,12 @@
   .swiper-pagination-bullet { @apply h-1.5 w-1.5 bg-current opacity-30 transition-all; }
   .swiper-pagination-bullet-active { @apply w-6 rounded-full opacity-100; }
 
+  /* winter village: warm windows that softly twinkle */
+  .xmas-win { filter: drop-shadow(0 0 2.5px rgba(255,200,61,.85)); animation: xmasGlow 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .xmas-win:nth-of-type(3n) { animation-delay: .7s; }
+  .xmas-win:nth-of-type(3n+1) { animation-delay: 1.5s; }
+  @keyframes xmasGlow { 0%, 100% { opacity: .95; } 50% { opacity: .5; } }
+
   /* BookMyShow-style banner: let neighbours peek past the swiper box and dim them */
   .hero-swiper { overflow: visible; }
   .hero-swiper .swiper-slide { height: auto; opacity: .45; transition: opacity .45s ease, transform .45s ease; }
