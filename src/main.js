@@ -127,6 +127,9 @@ Alpine.data('hero', () => ({
           640: { slidesPerView: 1.1, spaceBetween: 16 },
           768: { slidesPerView: 1.12, spaceBetween: 20 },
           1024: { slidesPerView: 1.18, spaceBetween: 24 },
+          // large desktops: smaller side peeks so the centre card stays dominant
+          1440: { slidesPerView: 1.12, spaceBetween: 26 },
+          1760: { slidesPerView: 1.08, spaceBetween: 28 },
         },
         autoplay: reduceMotion ? false : { delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true },
         navigation: { prevEl: this.$refs.prev, nextEl: this.$refs.next },
@@ -149,14 +152,24 @@ Alpine.data('hero', () => ({
    Each effect is { seed(W,H) -> particles, step(ctx,W,H,particles,pal,reduced) }. */
 const _rnd = (a, b) => a + Math.random() * (b - a)
 
-// soft white radial flake sprite, built once and reused by the snow effect
+// six-armed snowflake sprite, built once and reused by the snow effect
 let _flakeSprite
 const flakeSprite = () => {
   if (_flakeSprite) return _flakeSprite
-  const SS = 40, s = document.createElement('canvas'); s.width = s.height = SS
-  const g = s.getContext('2d'), rg = g.createRadialGradient(SS / 2, SS / 2, 0, SS / 2, SS / 2, SS / 2)
-  rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(0.45, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)')
-  g.fillStyle = rg; g.fillRect(0, 0, SS, SS)
+  const SS = 48, s = document.createElement('canvas'); s.width = s.height = SS
+  const g = s.getContext('2d'), c = SS / 2, R = SS / 2 - 5
+  g.translate(c, c)
+  g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineJoin = 'round'
+  g.shadowColor = 'rgba(255,255,255,.85)'; g.shadowBlur = 2.5
+  for (let i = 0; i < 6; i++) {
+    g.save(); g.rotate(i * Math.PI / 3)
+    g.lineWidth = 2.6; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -R); g.stroke()               // arm
+    g.lineWidth = 1.9
+    g.beginPath(); g.moveTo(0, -R * 0.5); g.lineTo(-R * 0.3, -R * 0.68); g.moveTo(0, -R * 0.5); g.lineTo(R * 0.3, -R * 0.68); g.stroke() // lower branches
+    g.beginPath(); g.moveTo(0, -R * 0.8); g.lineTo(-R * 0.22, -R * 0.95); g.moveTo(0, -R * 0.8); g.lineTo(R * 0.22, -R * 0.95); g.stroke() // upper branches
+    g.restore()
+  }
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 1.8, 0, 6.28); g.fill()
   return (_flakeSprite = s)
 }
 
@@ -164,21 +177,21 @@ const SEASON_FX = {
   // Christmas / winter — gentle falling snow with parallax depth + twinkle
   winter: {
     seed(W, H) {
-      const L = [{ r: [1.8, 2.8], a: [.4, .55], v: [.26, .46], sw: [.3, .7] }, { r: [2.8, 4], a: [.55, .72], v: [.46, .72], sw: [.5, 1] }, { r: [4, 6], a: [.72, .95], v: [.72, 1.1], sw: [.8, 1.5] }]
-      const n = Math.round(Math.min(140, Math.max(44, (W * H) / 9000)))
-      return Array.from({ length: n }, (_, i) => { const l = L[i % 3]; return { x: _rnd(0, W), y: _rnd(0, H), r: _rnd(...l.r), a: _rnd(...l.a), v: _rnd(...l.v), sw: _rnd(...l.sw), ph: _rnd(0, 6.28), tw: _rnd(.5, 1) } }).sort((a, b) => a.r - b.r)
+      const L = [{ r: [1.8, 2.8], a: [.28, .42], v: [.26, .46], sw: [.3, .7] }, { r: [2.8, 4], a: [.42, .58], v: [.46, .72], sw: [.5, 1] }, { r: [4, 5.6], a: [.58, .8], v: [.72, 1.1], sw: [.8, 1.5] }]
+      const n = Math.round(Math.min(72, Math.max(24, (W * H) / 18000)))
+      return Array.from({ length: n }, (_, i) => { const l = L[i % 3]; return { x: _rnd(0, W), y: _rnd(0, H), r: _rnd(...l.r), a: _rnd(...l.a), v: _rnd(...l.v), sw: _rnd(...l.sw), ph: _rnd(0, 6.28), tw: _rnd(.5, 1), rot: _rnd(0, 6.28), vr: _rnd(-.012, .012) } }).sort((a, b) => a.r - b.r)
     },
     step(ctx, W, H, flakes, _pal, reduced) {
       const sp = flakeSprite()
       for (const f of flakes) {
-        if (!reduced) { f.ph += .01; f.y += f.v; f.x += Math.sin(f.ph) * f.sw * .5 }
+        if (!reduced) { f.ph += .01; f.y += f.v; f.x += Math.sin(f.ph) * f.sw * .5; f.rot += f.vr }
         if (f.y > H + 8) { f.y = -8; f.x = _rnd(0, W) }
         if (f.x < -8) f.x = W + 8; else if (f.x > W + 8) f.x = -8
         const tw = .78 + Math.sin(f.ph * 1.6) * .22 * f.tw
         const melt = Math.min(1, Math.max(0, (H - f.y) / (H * .32))) // fade into the page near the bottom
         const s = f.r * 2.6
         ctx.globalAlpha = f.a * tw * melt
-        ctx.drawImage(sp, f.x - s / 2, f.y - s / 2, s, s)
+        ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.drawImage(sp, -s / 2, -s / 2, s, s); ctx.restore()
       }
       ctx.globalAlpha = 1
     },
