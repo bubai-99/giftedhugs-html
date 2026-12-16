@@ -150,12 +150,12 @@
   .xmas-win:nth-of-type(3n) { animation-delay: .7s; }
   .xmas-win:nth-of-type(3n+1) { animation-delay: 1.5s; }
   @keyframes xmasGlow { 0%, 100% { opacity: .95; } 50% { opacity: .5; } }
-  /* horse-drawn carriage gliding across the snow, with a gentle trot bob */
-  .xmas-ride { position: absolute; bottom: 4%; left: 0; width: 96px; animation: xmasRide 24s linear infinite; }
-  .xmas-ride > svg { animation: xmasBob .5s ease-in-out infinite; }
-  @keyframes xmasRide { from { transform: translateX(-20vw); } to { transform: translateX(118vw); } }
-  @keyframes xmasBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
-  @media (min-width: 1024px) { .xmas-ride { width: 128px; } }
+  /* hanging string lights: bulbs softly pulse, staggered down the strand */
+  .xmas-bulb { animation: bulbGlow 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .xmas-bulb:nth-child(4n) { animation-delay: .5s; }
+  .xmas-bulb:nth-child(4n+1) { animation-delay: 1s; }
+  .xmas-bulb:nth-child(4n+2) { animation-delay: 1.5s; }
+  @keyframes bulbGlow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 
   /* BookMyShow-style banner: let neighbours peek past the swiper box and dim them */
   .hero-swiper { overflow: visible; }
