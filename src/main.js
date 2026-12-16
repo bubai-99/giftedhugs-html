@@ -143,129 +143,81 @@ Alpine.data('hero', () => ({
   },
 }))
 
-/* ---------- floating hearts canvas ---------- */
-Alpine.data('hearts', () => ({
-  init() {
-    const c = this.$el, ctx = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1)
-    let W = 0, H = 0, mx = -9999, my = -9999, pal = D.heroSlides[0].pal, raf
-    const size = () => { const r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0) }
-    size(); new ResizeObserver(size).observe(c)
-    window.addEventListener('gh:palette', (e) => (pal = e.detail))
-    // pointer + click listen on the window: the canvas also runs behind the header, which sits outside its section
-    const inCanvas = (e) => { const r = c.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom }
-    window.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top }, { passive: true })
-    document.documentElement.addEventListener('pointerleave', () => { mx = my = -9999 })
-    const rnd = (a, b) => a + Math.random() * (b - a)
-    // three depth layers: far = small, faint, slow · near = big, stronger, faster (parallax)
-    const types = ['heart', 'dot', 'heart', 'ring', 'heart']
-    const LAYERS = [
-      { r: [4, 7], a: [0.16, 0.24], v: [0.2, 0.32], sway: 0.2 },
-      { r: [6, 10], a: [0.24, 0.34], v: [0.35, 0.55], sway: 0.32 },
-      { r: [9, 14], a: [0.32, 0.44], v: [0.55, 0.8], sway: 0.45 },
-    ]
-    const spawn = (i, y) => {
-      const L = LAYERS[i % 3]
-      return { x: rnd(0, W), y: y ?? rnd(0, H), r: rnd(...L.r), a: rnd(...L.a), v: rnd(...L.v), sway: L.sway, ph: rnd(0, 6.28), t: types[i % types.length], ci: i % 4, px: 0, py: 0 }
-    }
-    // density follows the canvas area (≈ 35 on desktop, ≈ 16 on a phone)
-    const parts = Array.from({ length: Math.round(Math.min(45, Math.max(16, (W * H) / 30000))) }, (_, i) => spawn(i))
-      .sort((p, q) => p.r - q.r) // far layer drawn first
+/* ---------- ambient seasonal background ----------
+   One canvas over the hero band. Swap the look per season by pointing
+   ACTIVE_SEASON at another key in SEASON_FX (or map it from the date).
+   Each effect is { seed(W,H) -> particles, step(ctx,W,H,particles,pal,reduced) }. */
+const _rnd = (a, b) => a + Math.random() * (b - a)
 
-    // click burst disabled by request — keep the arrays so the render loop below stays unchanged
-    let bursts = [], waves = []
-    const BURST_LIFE = 80
+// soft white radial flake sprite, built once and reused by the snow effect
+let _flakeSprite
+const flakeSprite = () => {
+  if (_flakeSprite) return _flakeSprite
+  const SS = 40, s = document.createElement('canvas'); s.width = s.height = SS
+  const g = s.getContext('2d'), rg = g.createRadialGradient(SS / 2, SS / 2, 0, SS / 2, SS / 2, SS / 2)
+  rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(0.45, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)')
+  g.fillStyle = rg; g.fillRect(0, 0, SS, SS)
+  return (_flakeSprite = s)
+}
 
-    const heart = (r) => { ctx.beginPath(); ctx.moveTo(0, r * 0.35); ctx.bezierCurveTo(-r * 1.1, -r * 0.45, -r * 0.45, -r * 1.15, 0, -r * 0.45); ctx.bezierCurveTo(r * 0.45, -r * 1.15, r * 1.1, -r * 0.45, 0, r * 0.35); ctx.fill() }
-    const draw = (p, a, s = 1) => {
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot ?? Math.sin(p.ph || 0) * 0.25); ctx.scale(s, s); ctx.globalAlpha = a
-      ctx.fillStyle = ctx.strokeStyle = pal[p.ci]
-      if (p.t === 'ring') { ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, p.r * 0.8, 0, 6.28); ctx.stroke() }
-      else if (p.t === 'dot') { ctx.beginPath(); ctx.arc(0, 0, p.r * 0.42, 0, 6.28); ctx.fill() }
-      else heart(p.r * 1.2)
-      ctx.restore()
-    }
-
-    // only animate while the hero is on screen and the tab is visible
-    let visible = true
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; run() }).observe(c)
-    document.addEventListener('visibilitychange', () => run())
-    const run = () => { cancelAnimationFrame(raf); if (visible && !document.hidden) raf = requestAnimationFrame(tick) }
-
-    const tick = () => {
-      ctx.clearRect(0, 0, W, H)
-      for (const p of parts) {
-        const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy) || 1
-        if (d < 140) { const f = ((140 - d) / 140) * 1.6; p.px += (dx / d) * f; p.py += (dy / d) * f }
-        p.px *= 0.9; p.py *= 0.9
-        if (!reduceMotion) { p.ph += 0.012 + p.v * 0.01; p.y -= p.v; p.x += Math.sin(p.ph) * p.sway + p.px; p.y += p.py }
-        if (p.y < -30) { p.y = H + 30; p.x = rnd(0, W) }
-        if (p.x < -30) p.x = W + 30; else if (p.x > W + 30) p.x = -30
-        // fade in while rising out of the bottom of the band, where it blends into the page
-        const fade = Math.min(1, Math.max(0, (H - p.y) / (H * 0.3)))
-        draw(p, p.a * fade)
-      }
-      waves = waves.filter((w) => w.life > 0)
-      for (const w of waves) {
-        const k = 1 - w.life / 36, e = 1 - (1 - k) ** 3
-        ctx.save(); ctx.globalAlpha = (1 - k) * 0.5; ctx.strokeStyle = pal[w.ci]; ctx.lineWidth = 2.5 * (1 - k) + 0.5
-        ctx.beginPath(); ctx.arc(w.x, w.y, 6 + e * 46, 0, 6.28); ctx.stroke(); ctx.restore(); w.life--
-      }
-      bursts = bursts.filter((b) => b.life > 0)
-      for (const b of bursts) {
-        b.vx *= 0.97; b.vy = b.vy * 0.97 + 0.08; b.x += b.vx; b.y += b.vy; b.rot += b.vr; b.life--
-        const age = 1 - b.life / BURST_LIFE
-        const s = age < 0.15 ? 0.4 + (age / 0.15) * 0.8 : 1.2 - (age - 0.15) * 0.5 // quick pop, then slowly shrink
-        draw(b, Math.min(0.9, b.life / 35), s)
-      }
-      raf = requestAnimationFrame(tick)
-    }
-    run()
-  },
-}))
-
-/* ---------- seasonal snow canvas (premium, complements the rising hearts) ---------- */
-Alpine.data('snow', () => ({
-  init() {
-    const c = this.$el, ctx = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1)
-    let W = 0, H = 0, raf, visible = true
-    const size = () => { const r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0) }
-    size(); new ResizeObserver(size).observe(c)
-    const rnd = (a, b) => a + Math.random() * (b - a)
-    // one soft white flake sprite, pre-rendered once — far cheaper than a per-frame radial gradient
-    const SS = 40, sprite = document.createElement('canvas'); sprite.width = sprite.height = SS
-    const sctx = sprite.getContext('2d'), sg = sctx.createRadialGradient(SS / 2, SS / 2, 0, SS / 2, SS / 2, SS / 2)
-    sg.addColorStop(0, 'rgba(255,255,255,1)'); sg.addColorStop(0.45, 'rgba(255,255,255,.55)'); sg.addColorStop(1, 'rgba(255,255,255,0)')
-    sctx.fillStyle = sg; sctx.fillRect(0, 0, SS, SS)
-    // three depth layers: far = tiny/faint/slow, near = bigger/brighter/faster (parallax)
-    const LAYERS = [
-      { r: [1.2, 2], a: [0.22, 0.36], v: [0.22, 0.4], sway: [0.25, 0.6] },
-      { r: [2, 3], a: [0.34, 0.5], v: [0.4, 0.62], sway: [0.45, 0.9] },
-      { r: [3, 4.6], a: [0.46, 0.68], v: [0.62, 0.95], sway: [0.7, 1.3] },
-    ]
-    const flake = (i, y) => { const L = LAYERS[i % 3]; return { x: rnd(0, W), y: y ?? rnd(0, H), r: rnd(...L.r), a: rnd(...L.a), v: rnd(...L.v), sway: rnd(...L.sway), ph: rnd(0, 6.28), tw: rnd(0.5, 1) } }
-    let flakes = []
-    const seed = () => { const n = Math.round(Math.min(95, Math.max(28, (W * H) / 14000))); flakes = Array.from({ length: n }, (_, i) => flake(i)).sort((a, b) => a.r - b.r) }
-    seed()
-    // only animate while the hero is on screen and the tab is visible
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; run() }).observe(c)
-    document.addEventListener('visibilitychange', () => run())
-    const run = () => { cancelAnimationFrame(raf); if (visible && !document.hidden) raf = requestAnimationFrame(tick) }
-    const tick = () => {
-      ctx.clearRect(0, 0, W, H)
+const SEASON_FX = {
+  // Christmas / winter — gentle falling snow with parallax depth + twinkle
+  winter: {
+    seed(W, H) {
+      const L = [{ r: [1.2, 2], a: [.22, .36], v: [.22, .4], sw: [.25, .6] }, { r: [2, 3], a: [.34, .5], v: [.4, .62], sw: [.45, .9] }, { r: [3, 4.6], a: [.46, .68], v: [.62, .95], sw: [.7, 1.3] }]
+      const n = Math.round(Math.min(95, Math.max(28, (W * H) / 14000)))
+      return Array.from({ length: n }, (_, i) => { const l = L[i % 3]; return { x: _rnd(0, W), y: _rnd(0, H), r: _rnd(...l.r), a: _rnd(...l.a), v: _rnd(...l.v), sw: _rnd(...l.sw), ph: _rnd(0, 6.28), tw: _rnd(.5, 1) } }).sort((a, b) => a.r - b.r)
+    },
+    step(ctx, W, H, flakes, _pal, reduced) {
+      const sp = flakeSprite()
       for (const f of flakes) {
-        if (!reduceMotion) { f.ph += 0.01; f.y += f.v; f.x += Math.sin(f.ph) * f.sway * 0.5 }
-        if (f.y > H + 8) { f.y = -8; f.x = rnd(0, W) }
+        if (!reduced) { f.ph += .01; f.y += f.v; f.x += Math.sin(f.ph) * f.sw * .5 }
+        if (f.y > H + 8) { f.y = -8; f.x = _rnd(0, W) }
         if (f.x < -8) f.x = W + 8; else if (f.x > W + 8) f.x = -8
-        const twinkle = 0.78 + Math.sin(f.ph * 1.6) * 0.22 * f.tw
-        // fade as it nears the bottom, where the band melts into the page
-        const melt = Math.min(1, Math.max(0, (H - f.y) / (H * 0.32)))
+        const tw = .78 + Math.sin(f.ph * 1.6) * .22 * f.tw
+        const melt = Math.min(1, Math.max(0, (H - f.y) / (H * .32))) // fade into the page near the bottom
         const s = f.r * 2.6
-        ctx.globalAlpha = f.a * twinkle * melt
-        ctx.drawImage(sprite, f.x - s / 2, f.y - s / 2, s, s)
+        ctx.globalAlpha = f.a * tw * melt
+        ctx.drawImage(sp, f.x - s / 2, f.y - s / 2, s, s)
       }
       ctx.globalAlpha = 1
-      raf = requestAnimationFrame(tick)
-    }
+    },
+  },
+  // default (non-seasonal) — understated palette motes drifting gently up
+  default: {
+    seed(W, H) {
+      const L = [{ r: [2, 3.2], a: [.1, .18], v: [.15, .26] }, { r: [3, 4.5], a: [.14, .22], v: [.26, .4] }, { r: [4.5, 6.5], a: [.18, .28], v: [.4, .6] }]
+      const n = Math.round(Math.min(40, Math.max(14, (W * H) / 32000)))
+      return Array.from({ length: n }, (_, i) => { const l = L[i % 3]; return { x: _rnd(0, W), y: _rnd(0, H), r: _rnd(...l.r), a: _rnd(...l.a), v: _rnd(...l.v), sw: _rnd(.2, .5), ph: _rnd(0, 6.28), ci: i % 4 } }).sort((a, b) => a.r - b.r)
+    },
+    step(ctx, W, H, parts, pal, reduced) {
+      for (const p of parts) {
+        if (!reduced) { p.ph += .012; p.y -= p.v; p.x += Math.sin(p.ph) * p.sw }
+        if (p.y < -20) { p.y = H + 20; p.x = _rnd(0, W) }
+        const fade = Math.min(1, Math.max(0, (H - p.y) / (H * .3)))
+        ctx.globalAlpha = p.a * fade
+        ctx.fillStyle = pal[p.ci]
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * .5, 0, 6.28); ctx.fill()
+      }
+      ctx.globalAlpha = 1
+    },
+  },
+}
+const ACTIVE_SEASON = 'winter' // ← change per season; unknown keys fall back to `default`
+
+Alpine.data('ambient', () => ({
+  init() {
+    const c = this.$el, ctx = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1)
+    const fx = SEASON_FX[ACTIVE_SEASON] || SEASON_FX.default
+    let W = 0, H = 0, raf, visible = true, state = [], pal = D.heroSlides[0].pal
+    const size = () => { const r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); state = fx.seed(W, H) }
+    size(); new ResizeObserver(size).observe(c)
+    window.addEventListener('gh:palette', (e) => (pal = e.detail))
+    // only animate while the hero is on screen and the tab is visible
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; run() }).observe(c)
+    document.addEventListener('visibilitychange', () => run())
+    const run = () => { cancelAnimationFrame(raf); if (visible && !document.hidden) raf = requestAnimationFrame(tick) }
+    const tick = () => { ctx.clearRect(0, 0, W, H); fx.step(ctx, W, H, state, pal, reduceMotion); raf = requestAnimationFrame(tick) }
     run()
   },
 }))
