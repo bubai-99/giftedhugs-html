@@ -83,8 +83,8 @@
             <i class="ti ti-chevron-right text-[22px]" aria-hidden="true"></i>
           </button>
 
-          <!-- 3 dots for the 3 unique slides (slider holds 6 duplicated slides for a smooth loop); fixed brand-red, doesn't change per slide -->
-          <div class="hero-dots mt-3 flex items-center justify-center gap-1.5 text-red-600">
+          <!-- 3 dots for the 3 unique slides; a white rounded pill over the bottom of the banner -->
+          <div class="hero-dots absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 items-center justify-center gap-1.5 rounded-full bg-white/95 px-3 py-2 text-red-600 shadow-lift backdrop-blur-sm">
             <template x-for="(s, n) in slides" :key="n">
               <button type="button" @click="goTo(n)" :aria-label="`Go to slide ${n + 1}`" :aria-current="i === n ? 'true' : 'false'"
                       class="h-1.5 rounded-full bg-current transition-all" :class="i === n ? 'w-6 opacity-100' : 'w-1.5 opacity-30'"></button>
@@ -93,8 +93,8 @@
         </div>
       </div>
 
-      <!-- winter: a small snowy village gathers along the bottom; the front drift uses the page's paper colour so it melts in -->
-      <div aria-hidden="true" class="pointer-events-none relative z-[1] -mt-3 h-[58px] w-full overflow-hidden sm:-mt-1 sm:h-[80px] lg:mt-0 lg:h-[98px]">
+      <!-- winter: the snowy village rises over the bottom of the banner (like the lights over the top), then melts into the page -->
+      <div aria-hidden="true" class="pointer-events-none relative z-[2] -mt-12 h-[70px] w-full overflow-hidden sm:-mt-16 sm:h-[96px] lg:-mt-20 lg:h-[116px]">
         <svg viewBox="0 0 1800 200" preserveAspectRatio="xMidYMax slice" class="h-full w-full">
           <!-- distant frosted pines -->
           <g opacity=".5"><path d="M380 124 L394 150 L366 150 Z" fill="#CFE0D6"/><path d="M1140 124 L1154 150 L1126 150 Z" fill="#CFE0D6"/></g>
