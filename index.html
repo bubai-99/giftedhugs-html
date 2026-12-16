@@ -148,10 +148,11 @@
             <h2 class="font-display text-[30px] font-semibold leading-tight">Get 10% off your first order</h2>
             <p class="mt-1.5 text-sm text-ink-muted">New arrivals and gift reminders. One email a fortnight.</p>
           </div>
-          <form class="flex gap-2 rounded-full bg-white p-1.5 shadow-pill" @submit.prevent="$store.toast.show('You’re subscribed — check your inbox')" x-data>
+          <!-- phones: stack the field over a full-width button; sm+ : inline pill -->
+          <form class="flex flex-col gap-2 rounded-3xl bg-white p-2 shadow-pill sm:flex-row sm:rounded-full sm:p-1.5" @submit.prevent="$store.toast.show('You’re subscribed — check your inbox')" x-data>
             <label for="nl" class="sr-only">Email</label>
-            <input id="nl" type="email" required placeholder="you@example.com" class="min-w-0 flex-1 rounded-full bg-transparent px-4 text-[15px] outline-none" />
-            <button class="btn btn-md btn-primary">Subscribe</button>
+            <input id="nl" type="email" required placeholder="you@example.com" class="min-w-0 flex-1 rounded-full bg-transparent px-4 py-3 text-[15px] outline-none sm:py-0" />
+            <button class="btn btn-md btn-primary w-full justify-center sm:w-auto">Subscribe</button>
           </form>
         </div>
       </div>
