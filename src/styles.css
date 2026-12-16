@@ -156,6 +156,14 @@
   .xmas-bulb:nth-child(4n+1) { animation-delay: 1s; }
   .xmas-bulb:nth-child(4n+2) { animation-delay: 1.5s; }
   @keyframes bulbGlow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  /* hanging baubles + star: a slow pendulum sway from the top of their string */
+  .xmas-sway { animation: xmasSway 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+  .xmas-sway:nth-of-type(2n) { animation-duration: 6.2s; animation-delay: -1.4s; }
+  .xmas-sway:nth-of-type(3n) { animation-duration: 4.4s; animation-delay: -2.6s; }
+  @keyframes xmasSway { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+  /* tree-top stars gently glow */
+  .xmas-star { animation: xmasGlow 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @media (prefers-reduced-motion: reduce) { .xmas-bulb, .xmas-sway, .xmas-star, .xmas-win { animation: none; } }
 
   /* BookMyShow-style banner: let neighbours peek past the swiper box and dim them */
   .hero-swiper { overflow: visible; }
@@ -170,4 +178,9 @@
     .hero-swiper .swiper-slide:not(.swiper-slide-active) { opacity: 0; }
   }
   .hero-dots { @apply flex items-center justify-center gap-1.5; }
+  /* fine paper grain over the header/hero band; soft-light so it reads on any band colour */
+  .band-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px; opacity: .5; mix-blend-mode: soft-light;
+  }
 }
