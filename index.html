@@ -24,7 +24,8 @@
       <nav x-data="site" class="container-gh pb-1 lg:pb-0" aria-label="Popular categories">
         <div class="relative -mx-1.5 sm:mx-0">
           <!-- phone: fades out on the right so it reads as scrollable -->
-          <div class="no-scrollbar flex snap-x overflow-x-auto px-1.5 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-40px),transparent)] sm:justify-between sm:px-2 sm:[mask-image:none] lg:px-4">
+          <!-- sm+: cancel each item's horizontal padding with a matching negative row margin so the first/last items line up with the container edges -->
+          <div class="no-scrollbar flex snap-x overflow-x-auto px-1.5 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-40px),transparent)] sm:-mx-1.5 sm:justify-between sm:px-0 sm:[mask-image:none] lg:-mx-2.5">
             <template x-for="(c, i) in [{ name: 'For you', icon: 'sparkles', href: '/index.html', active: true }, ...categories]" :key="c.name">
               <a :href="c.href" :aria-current="c.active && 'page'" class="mega-item group relative flex min-w-[64px] flex-none snap-start flex-col items-center gap-0.5 rounded-xl px-1.5 pb-3 pt-1.5 text-center outline-none !text-[var(--band-ink)] focus-visible:ring-2 focus-visible:ring-[var(--band-ink)] lg:min-w-0 lg:flex-row lg:gap-1.5 lg:px-2.5 lg:pb-3 lg:pt-1.5" :style="`animation-delay:${80 + i * 40}ms`">
                 <span class="relative grid h-9 w-11 flex-none place-items-center rounded-xl transition duration-300 ease-soft group-active:scale-95 lg:w-10"
