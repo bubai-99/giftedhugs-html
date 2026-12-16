@@ -134,39 +134,65 @@
   <div x-show="mega" x-cloak x-transition.opacity.duration.300ms data-no-burst class="fixed inset-0 -z-30 bg-ink/40 backdrop-blur-[2px]" @mouseenter="close()" @click="close()"></div>
 
   <!-- mobile drawer -->
-  <div x-show="drawer" x-cloak class="fixed inset-0 z-[60] lg:hidden" @keydown.escape.window="drawer = false">
-    <div x-show="drawer" x-transition.opacity class="absolute inset-0 bg-ink/50" @click="drawer = false"></div>
+  <!-- locks page scroll while open; header (logo, close) stays put, the list scrolls, sign-in sits at the bottom -->
+  <div x-show="drawer" x-cloak class="fixed inset-0 z-[60] lg:hidden" @keydown.escape.window="drawer = false"
+       x-effect="document.documentElement.classList.toggle('overflow-hidden', drawer)">
+    <div x-show="drawer" x-transition.opacity class="absolute inset-0 bg-ink/50 backdrop-blur-[2px]" @click="drawer = false"></div>
     <aside x-show="drawer" x-transition:enter="transition duration-300 ease-soft" x-transition:enter-start="-translate-x-full" x-transition:leave="transition duration-200" x-transition:leave-end="-translate-x-full"
-           class="absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col overflow-y-auto bg-white text-ink">
-      <div class="flex items-center justify-between border-b border-line px-5 py-4">
-        <img src="/assets/giftedhugs-logo.png" alt="GiftedHugs" class="h-8 w-auto" />
-        <button class="icon-btn" @click="drawer = false" aria-label="Close menu"><i class="ti ti-x text-[18px]" aria-hidden="true"></i></button>
+           class="absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-white text-ink shadow-lift" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="flex flex-none items-center justify-between border-b border-line px-4 py-2.5">
+        <a href="/index.html" aria-label="GiftedHugs home"><img src="/assets/giftedhugs-logo.png" alt="GiftedHugs" class="h-9 w-auto" /></a>
+        <button type="button" class="icon-btn h-8 w-8 bg-sunk !text-ink" @click="drawer = false" aria-label="Close menu"><i class="ti ti-x text-[16px]" aria-hidden="true"></i></button>
       </div>
-      <nav class="grid px-3 py-2">
-        <template x-for="m in menu" :key="m.key">
-          <div class="border-b border-line">
-            <button type="button" class="flex w-full items-center justify-between px-2 py-4 text-[15px] font-semibold" :class="m.key === 'sale' && 'text-red-600'" @click="m.mega ? (drawerOpen = drawerOpen === m.key ? null : m.key) : (location.href = m.href)">
-              <span x-text="m.label"></span>
-              <i class="ti ti-chevron-down text-[12px] transition" x-show="m.mega" :class="drawerOpen === m.key && 'rotate-180'" aria-hidden="true"></i>
-            </button>
-            <div x-show="drawerOpen === m.key" x-collapse>
-              <template x-if="m.mega">
-                <div class="grid gap-4 px-2 pb-5">
-                  <template x-for="c in megaData[m.key].cols">
-                    <div>
-                      <div class="mb-2 text-[11px] font-bold uppercase tracking-[.1em] text-ink-soft" x-text="c.title"></div>
-                      <div class="grid gap-2"><template x-for="l in c.links"><a href="/category.html" class="text-sm !text-ink" x-text="l.label"></a></template></div>
-                    </div>
-                  </template>
-                </div>
-              </template>
+
+      <div class="no-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <!-- quiet list: plain line icons, no row dividers; one accent each for Live (dot) and Sale (red label + discount) -->
+        <nav class="grid px-2.5 py-2" aria-label="Mobile">
+          <template x-for="m in menu" :key="m.key">
+            <div>
+              <button type="button" class="flex w-full items-center gap-3 rounded-xl px-1.5 py-2.5 text-left text-[15px] font-medium transition active:bg-sunk"
+                      :class="m.key === 'sale' ? '!text-red-600' : '!text-ink'"
+                      :aria-expanded="m.mega ? (drawerOpen === m.key).toString() : null"
+                      @click="m.mega ? (drawerOpen = drawerOpen === m.key ? null : m.key) : (location.href = m.href)">
+                <i class="ti w-6 flex-none text-center text-[20px]" :class="'ti-' + ({ new: 'sparkles', women: 'woman', men: 'man', home: 'home-heart', beauty: 'perfume', live: 'video', sale: 'tag' })[m.key]" aria-hidden="true"></i>
+                <span class="flex flex-1 items-center gap-1.5">
+                  <span x-text="m.label"></span>
+                  <span x-show="m.key === 'live'" class="h-1.5 w-1.5 rounded-full bg-red-600" aria-label="live now"></span>
+                </span>
+                <span x-show="m.key === 'sale'" class="text-xs font-semibold">Up to −30%</span>
+                <i class="ti text-[14px] text-ink-faint transition-transform duration-200" :class="m.mega ? ('ti-chevron-down ' + (drawerOpen === m.key ? 'rotate-180' : '')) : 'ti-chevron-right'" aria-hidden="true"></i>
+              </button>
+              <div x-show="drawerOpen === m.key" x-collapse>
+                <template x-if="m.mega">
+                  <!-- line on the icon centre (6px + 12px), text on the parent label (6px + 24px + 12px) -->
+                  <div class="mb-2 ml-[17px] grid gap-3 border-l-2 border-line pb-1 pl-[23px]">
+                    <template x-for="c in megaData[m.key].cols">
+                      <div>
+                        <div class="mb-2 text-[11px] font-bold uppercase tracking-[.1em] text-ink-soft" x-text="c.title"></div>
+                        <div class="grid gap-2"><template x-for="l in c.links"><a href="/category.html" class="text-sm !text-ink-muted active:!text-red-600" x-text="l.label"></a></template></div>
+                      </div>
+                    </template>
+                  </div>
+                </template>
+              </div>
             </div>
-          </div>
-        </template>
-      </nav>
-      <div class="mt-auto grid gap-2 p-5 text-sm">
-        <a href="/login.html" class="btn btn-md btn-primary">Sign in</a>
-        <a href="/track-order.html" class="btn btn-md btn-outline">Track an order</a>
+          </template>
+        </nav>
+
+        <!-- quick links: a quieter second list, set apart by one divider -->
+        <div class="mx-4 border-t border-line"></div>
+        <div class="grid px-2.5 py-2 text-[14px]">
+          <a href="/account.html?s=saved" class="flex items-center gap-3 rounded-xl px-1.5 py-2 !text-ink-muted active:bg-sunk"><i class="ti ti-heart w-6 text-center text-[18px]" aria-hidden="true"></i><span class="flex-1">Saved</span>
+            <span class="text-xs font-semibold text-ink-soft" x-text="$store.wish.ids.length" x-show="$store.wish.ids.length"></span></a>
+          <a href="/account.html" class="flex items-center gap-3 rounded-xl px-1.5 py-2 !text-ink-muted active:bg-sunk"><i class="ti ti-user w-6 text-center text-[18px]" aria-hidden="true"></i>Account</a>
+          <a href="/track-order.html" class="flex items-center gap-3 rounded-xl px-1.5 py-2 !text-ink-muted active:bg-sunk"><i class="ti ti-truck-delivery w-6 text-center text-[18px]" aria-hidden="true"></i>Track order</a>
+          <a href="#" class="flex items-center gap-3 rounded-xl px-1.5 py-2 !text-ink-muted active:bg-sunk"><i class="ti ti-help-circle w-6 text-center text-[18px]" aria-hidden="true"></i>Help</a>
+        </div>
+      </div>
+
+      <div class="flex-none border-t border-line px-4 pt-3 pb-[calc(.75rem+env(safe-area-inset-bottom))]">
+        <a href="/login.html" class="btn btn-md btn-dark w-full">Sign in</a>
+        <p class="mt-2 text-center text-[11px] text-ink-soft">Free delivery over £50 · 30-day returns</p>
       </div>
     </aside>
   </div>

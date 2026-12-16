@@ -161,6 +161,9 @@
   .hero-swiper { overflow: visible; }
   .hero-swiper .swiper-slide { height: auto; opacity: .45; transition: opacity .45s ease, transform .45s ease; }
   .hero-swiper .swiper-slide-active { opacity: 1; }
+  /* peeking side slides show only their colour + photo, never half-cut text */
+  .hero-swiper .hero-copy { transition: opacity .35s ease; }
+  .hero-swiper .swiper-slide:not(.swiper-slide-active) .hero-copy { opacity: 0; }
   /* phones: single slide with a side margin; neighbours fully hidden */
   @media (max-width: 639px) {
     .hero-swiper { padding: 0 16px; }

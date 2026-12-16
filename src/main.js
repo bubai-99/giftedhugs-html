@@ -96,7 +96,7 @@ Alpine.data('hero', () => ({
       <div class="relative isolate flex min-h-[400px] flex-col overflow-hidden rounded-3xl md:grid md:min-h-[320px] md:grid-cols-[1.05fr_.95fr] lg:min-h-[360px]" style="background:${s.card}">
         <!-- phone: product emerges from the top-right corner and melts into the card background -->
         <img src="${s.img}" alt="" loading="${eager}" class="pointer-events-none absolute right-0 top-0 h-[82%] w-full object-cover object-[65%_22%] [mask-image:radial-gradient(130%_118%_at_82%_4%,#000_42%,transparent_74%)] md:hidden" />
-        <div class="relative z-[1] mt-auto grid gap-2 px-6 pb-5 pt-6 sm:px-8 md:mt-0 md:content-center md:gap-3 md:py-8 lg:py-9">
+        <div class="hero-copy relative z-[1] mt-auto grid gap-2 px-6 pb-5 pt-6 sm:px-8 md:mt-0 md:content-center md:gap-3 md:py-8 lg:py-9">
           <div class="text-base font-medium sm:text-lg md:text-xl ${s.sub}">${s.eyebrow}</div>
           <h1 class="font-display text-[30px] font-semibold leading-[1.03] tracking-tight sm:text-[40px] lg:text-[50px] ${s.txt}">
             <span class="inline-block px-3 pb-1 ${s.hl}">${s.h1}</span><br /><span>${s.h2}</span>

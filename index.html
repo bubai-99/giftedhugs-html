@@ -22,7 +22,7 @@
       <canvas x-data="ambient" class="pointer-events-none absolute inset-x-0 -top-40 bottom-0 -z-10 h-[calc(100%+10rem)] w-full"></canvas>
 
       <!-- category tab bar above the banner: sits straight on the band (colours follow --band-ink), icon + label; active tab = bold label + underline -->
-      <nav x-data="site" class="container-gh pt-0 pb-0 sm:pt-0.5 sm:pb-1 lg:pt-1.5 lg:pb-0" aria-label="Popular categories">
+      <nav x-data="site" class="container-gh pt-0 pb-0 sm:pt-0.5 sm:pb-1 lg:hidden" aria-label="Popular categories"><!-- phones + tablets only: on desktop the header nav pill already lists these -->
         <div class="relative -mx-1.5 sm:mx-0">
           <!-- phone: fades out on the right so it reads as scrollable -->
           <!-- sm+: cancel each item's horizontal padding with a matching negative row margin so the first/last items line up with the container edges -->
