@@ -15,14 +15,14 @@
   <!-- @include header {"active":"new","band":"hidden"} -->
   <main>
     <!-- hero band: reaches up behind the (transparent) header so the band + hearts run under both, then fades into the page -->
-    <section class="relative isolate -mt-px overflow-x-clip pb-6 lg:pb-8">
+    <section class="relative isolate -mt-px overflow-x-clip pb-3 lg:pb-4">
       <div class="absolute inset-x-0 -top-40 bottom-0 -z-20 bg-[var(--band)] transition-colors duration-700"></div>
       <!-- band fades into the page by the banner's vertical middle (~50% of the section) -->
-      <div class="absolute inset-x-0 inset-y-0 -z-10 bg-gradient-to-b from-transparent from-[12%] via-paper via-[50%] to-paper"></div>
+      <div class="absolute inset-x-0 inset-y-0 -z-10 bg-gradient-to-b from-transparent from-[12%] via-paper via-[54%] to-paper"></div>
       <canvas x-data="hearts" class="pointer-events-none absolute inset-x-0 -top-40 bottom-0 -z-10 h-[calc(100%+10rem)] w-full"></canvas>
 
       <!-- category tab bar above the banner: sits straight on the band (colours follow --band-ink), icon + label; active tab = white tile + bold label -->
-      <nav x-data="site" class="container-gh pb-1 lg:pb-0" aria-label="Popular categories">
+      <nav x-data="site" class="container-gh pt-2 pb-1 lg:pt-3 lg:pb-0" aria-label="Popular categories">
         <div class="relative -mx-1.5 sm:mx-0">
           <!-- phone: fades out on the right so it reads as scrollable -->
           <!-- sm+: cancel each item's horizontal padding with a matching negative row margin so the first/last items line up with the container edges -->
@@ -47,7 +47,7 @@
       </nav>
 
       <!-- full-bleed banner carousel (BookMyShow style): spans the full viewport, centred slide with peeking neighbours -->
-      <div x-data="hero" class="pt-2">
+      <div x-data="hero" class="pt-4 lg:pt-5">
         <div class="group/hero relative">
           <!-- slides are injected by the hero component (plain DOM, so Swiper's loop fully controls them) -->
           <div x-ref="swiper" class="swiper hero-swiper w-full overflow-visible">
