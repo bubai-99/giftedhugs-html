@@ -22,61 +22,52 @@
 
       <!-- category tab bar above the banner: sits straight on the band (colours follow --band-ink), icon + label; active tab = white tile + bold label -->
       <nav x-data="site" class="container-gh pb-1 lg:pb-0" aria-label="Popular categories">
-        <div class="-mx-1.5 sm:mx-0">
+        <div class="relative -mx-1.5 sm:mx-0">
           <!-- phone: fades out on the right so it reads as scrollable -->
-          <div class="no-scrollbar flex snap-x overflow-x-auto px-1.5 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-40px),transparent)] sm:justify-between sm:px-2 sm:[mask-image:none] lg:px-4">
+          <!-- sm+: cancel each item's horizontal padding with a matching negative row margin so the first/last items line up with the container edges -->
+          <div class="no-scrollbar flex snap-x overflow-x-auto px-1.5 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-40px),transparent)] sm:-mx-1.5 sm:justify-between sm:px-0 sm:[mask-image:none] lg:-mx-2.5">
             <template x-for="(c, i) in [{ name: 'For you', icon: 'sparkles', href: '/index.html', active: true }, ...categories]" :key="c.name">
-              <a :href="c.href" :aria-current="c.active && 'page'" class="mega-item group relative flex min-w-[64px] flex-none snap-start flex-col items-center gap-0.5 rounded-xl px-1.5 py-1.5 text-center outline-none !text-[var(--band-ink)] focus-visible:ring-2 focus-visible:ring-[var(--band-ink)] lg:min-w-0 lg:flex-row lg:gap-1.5 lg:px-2 lg:py-1" :style="`animation-delay:${80 + i * 40}ms`">
+              <a :href="c.href" :aria-current="c.active && 'page'" class="mega-item group relative flex min-w-[64px] flex-none snap-start flex-col items-center gap-0.5 rounded-xl px-1.5 pb-3 pt-1.5 text-center outline-none !text-[var(--band-ink)] focus-visible:ring-2 focus-visible:ring-[var(--band-ink)] lg:min-w-0 lg:flex-row lg:gap-1.5 lg:px-2.5 lg:pb-3 lg:pt-1.5" :style="`animation-delay:${80 + i * 40}ms`">
                 <span class="relative grid h-9 w-11 flex-none place-items-center rounded-xl transition duration-300 ease-soft group-active:scale-95 lg:w-10"
                       :class="c.active ? 'bg-white/55 shadow-[0_2px_10px_rgba(11,31,58,.08)]' : 'group-hover:bg-white/30'">
                   <i class="ti relative text-[22px] transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:-rotate-6" :class="'ti-' + c.icon" aria-hidden="true"></i>
                   <span x-show="c.badge" class="absolute -right-2 -top-0.5 rounded-full bg-red-600 px-1 py-0.5 text-[8px] font-bold leading-none text-white ring-2 ring-white" x-text="c.badge"></span>
                 </span>
                 <span class="max-w-[76px] truncate text-xs leading-tight transition-opacity duration-200 lg:max-w-none lg:text-[13px]" :class="c.active ? 'font-bold' : 'font-medium opacity-80 group-hover:opacity-100'" x-text="c.name"></span>
+                <!-- underline indicator: solid for the active tab, grows in faintly on hover; sits on the section divider below -->
+                <span class="pointer-events-none absolute inset-x-2 bottom-0 h-[2.5px] origin-center rounded-full bg-[var(--band-ink)] transition-all duration-300 ease-soft"
+                      :class="c.active ? 'scale-x-100 opacity-100' : 'scale-x-50 opacity-0 group-hover:scale-x-100 group-hover:opacity-40'"></span>
               </a>
             </template>
           </div>
+          <!-- subtle divider under the whole category bar; full viewport width, follows the band ink colour at low opacity -->
+          <div class="pointer-events-none absolute bottom-0 left-1/2 h-px w-screen -translate-x-1/2 bg-[var(--band-ink)] opacity-[.15]"></div>
         </div>
       </nav>
 
-      <div x-data="hero" class="container-gh grid gap-4 pt-2 lg:grid-cols-[minmax(0,2.1fr)_minmax(260px,1fr)] lg:gap-5">
-        <div x-ref="swiper" class="swiper w-full overflow-hidden rounded-4xl">
-          <div class="swiper-wrapper">
-            <template x-for="(s, i) in slides" :key="i">
-              <div class="swiper-slide">
-                <div class="relative isolate grid h-full min-h-[380px] grid-cols-1 overflow-hidden md:grid-cols-[1.05fr_.95fr] lg:min-h-[400px]" :style="'background:' + s.card">
-                  <!-- phone: the photo sits behind the text, under a wash of the slide colour (side by side from md up) -->
-                  <img :src="s.img" alt="" :loading="i ? 'lazy' : 'eager'" class="absolute inset-0 -z-10 h-full w-full object-cover md:hidden" />
-                  <div class="absolute inset-0 -z-10 md:hidden" :style="'background:' + s.scrim"></div>
-                  <div class="grid content-center gap-3 px-6 py-8 sm:px-10 lg:py-9">
-                    <div class="text-lg font-medium sm:text-xl" :class="s.sub" x-text="s.eyebrow"></div>
-                    <h1 class="font-display text-[40px] font-semibold leading-[1] tracking-tight sm:text-[50px]" :class="s.txt">
-                      <span class="inline-block px-3 pb-1" :class="s.hl" x-text="s.h1"></span><br /><span x-text="s.h2"></span>
-                    </h1>
-                    <p class="max-w-[34ch] text-[15px] leading-relaxed" :class="s.sub" x-text="s.body"></p>
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
-                      <a href="/shop.html" class="btn btn-md" :class="s.cta" x-text="s.label"></a>
-                      <template x-for="c in s.chips"><a href="/category.html" class="hidden rounded-full bg-white/90 px-4 py-2.5 text-xs font-semibold !text-ink hover:bg-white sm:inline-flex" x-text="c"></a></template>
-                    </div>
-                  </div>
-                  <div class="ph hidden !bg-transparent md:grid" style="background: repeating-linear-gradient(135deg, rgba(11,31,58,.05) 0 12px, transparent 12px 24px)"><img :src="s.img" alt="" :loading="i ? 'lazy' : 'eager'" class="ph-img" /></div>
-                </div>
-              </div>
+      <!-- full-bleed banner carousel (BookMyShow style): spans the full viewport, centred slide with peeking neighbours -->
+      <div x-data="hero" class="pt-2">
+        <div class="group/hero relative">
+          <!-- slides are injected by the hero component (plain DOM, so Swiper's loop fully controls them) -->
+          <div x-ref="swiper" class="swiper hero-swiper w-full overflow-visible">
+            <div class="swiper-wrapper"></div>
+          </div>
+
+          <!-- prev / next arrows: hidden on phones, fade in on hover from md up -->
+          <button x-ref="prev" type="button" aria-label="Previous slide" class="absolute left-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink shadow-lift transition hover:bg-white md:grid md:opacity-0 md:group-hover/hero:opacity-100 lg:left-8">
+            <i class="ti ti-chevron-left text-[22px]" aria-hidden="true"></i>
+          </button>
+          <button x-ref="next" type="button" aria-label="Next slide" class="absolute right-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink shadow-lift transition hover:bg-white md:grid md:opacity-0 md:group-hover/hero:opacity-100 lg:right-8">
+            <i class="ti ti-chevron-right text-[22px]" aria-hidden="true"></i>
+          </button>
+
+          <!-- 3 dots for the 3 unique slides (slider holds 6 duplicated slides for a smooth loop) -->
+          <div class="hero-dots mt-4 flex items-center justify-center gap-1.5" :class="cur.txt">
+            <template x-for="(s, n) in slides" :key="n">
+              <button type="button" @click="goTo(n)" :aria-label="`Go to slide ${n + 1}`" :aria-current="i === n ? 'true' : 'false'"
+                      class="h-1.5 rounded-full bg-current transition-all" :class="i === n ? 'w-6 opacity-100' : 'w-1.5 opacity-30'"></button>
             </template>
           </div>
-          <div x-ref="dots" class="swiper-pagination !bottom-4 !left-6 !w-auto sm:!left-10" :class="cur.txt"></div>
-        </div>
-
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-[1.25fr_1fr] lg:gap-4">
-          <a href="/product.html" class="grid content-between gap-2.5 rounded-4xl bg-white p-4 !text-ink transition hover:-translate-y-0.5">
-            <div class="ph min-h-[110px] rounded-2xl lg:min-h-[88px]"><img src="/assets/photos/side-trainer.webp" alt="White trainers" class="ph-img" /></div>
-            <div><div class="text-[17px] font-semibold">The trainer, reissued</div><div class="mt-1 text-[13px] text-ink-muted">Six colours, back in stock</div></div>
-            <span class="btn btn-sm btn-dark justify-self-start">Shop now</span>
-          </a>
-          <a href="/shop.html" class="grid content-between gap-2.5 rounded-4xl bg-red-50 p-4 !text-ink transition hover:-translate-y-0.5">
-            <div><div class="flex items-center gap-1.5 text-[15px] font-semibold"><i class="ti ti-gift text-[18px] text-red-600" aria-hidden="true"></i>Free gift wrapping</div><div class="mt-1 text-xs text-red-900">Every order, with a handwritten note</div></div>
-            <div class="flex items-center gap-2"><div class="ph h-14 flex-1 rounded-xl lg:h-12"><img src="/assets/photos/side-join.webp" alt="" class="ph-img" /></div><span class="btn btn-sm btn-primary">Find a gift</span></div>
-          </a>
         </div>
       </div>
     </section>
