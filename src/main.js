@@ -93,15 +93,17 @@ Alpine.data('hero', () => ({
     const eager = i ? 'lazy' : 'eager'
     const chips = (s.chips || []).map(c => `<a href="/category.html" class="hidden rounded-full bg-white/90 px-4 py-2.5 text-xs font-semibold !text-ink hover:bg-white sm:inline-flex">${c}</a>`).join('')
     return `<div class="swiper-slide">
-      <div class="relative isolate grid h-full min-h-[300px] grid-cols-1 overflow-hidden rounded-3xl md:min-h-[360px] md:grid-cols-[1.05fr_.95fr] lg:min-h-[400px]" style="background:${s.card}">
-        <img src="${s.img}" alt="" loading="${eager}" class="absolute inset-0 -z-10 h-full w-full object-cover md:hidden" />
-        <div class="absolute inset-0 -z-10 md:hidden" style="background:${s.scrim}"></div>
-        <div class="grid content-center gap-3 px-6 py-8 sm:px-10 lg:py-9">
-          <div class="text-lg font-medium sm:text-xl ${s.sub}">${s.eyebrow}</div>
-          <h1 class="font-display text-[40px] font-semibold leading-[1] tracking-tight sm:text-[50px] ${s.txt}">
+      <div class="relative isolate flex h-full flex-col overflow-hidden rounded-3xl md:grid md:min-h-[360px] md:grid-cols-[1.05fr_.95fr] lg:min-h-[400px]" style="background:${s.card}">
+        <!-- phone: image sits as the top of the card (not washed behind the text) -->
+        <div class="relative h-40 w-full shrink-0 overflow-hidden sm:h-52 md:hidden">
+          <img src="${s.img}" alt="" loading="${eager}" class="h-full w-full object-cover" />
+        </div>
+        <div class="grid content-center gap-2.5 px-6 py-6 sm:px-8 md:gap-3 md:py-8 lg:py-9">
+          <div class="text-base font-medium sm:text-lg md:text-xl ${s.sub}">${s.eyebrow}</div>
+          <h1 class="font-display text-[32px] font-semibold leading-[1] tracking-tight sm:text-[40px] lg:text-[50px] ${s.txt}">
             <span class="inline-block px-3 pb-1 ${s.hl}">${s.h1}</span><br /><span>${s.h2}</span>
           </h1>
-          <p class="max-w-[34ch] text-[15px] leading-relaxed ${s.sub}">${s.body}</p>
+          <p class="max-w-[34ch] text-[14px] leading-relaxed sm:text-[15px] ${s.sub}">${s.body}</p>
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="/shop.html" class="btn btn-md ${s.cta}">${s.label}</a>${chips}
           </div>
@@ -122,8 +124,9 @@ Alpine.data('hero', () => ({
       this.sw = new Swiper(this.$refs.swiper, {
         modules: [Autoplay, Navigation, A11y],
         // BookMyShow-style: one centred slide with neighbours peeking in on both edges
-        slidesPerView: 1, spaceBetween: 16, centeredSlides: true, speed: 600, loop: true,
+        slidesPerView: 1.08, spaceBetween: 12, centeredSlides: true, speed: 600, loop: true,
         breakpoints: {
+          640: { slidesPerView: 1.1, spaceBetween: 16 },
           768: { slidesPerView: 1.12, spaceBetween: 20 },
           1024: { slidesPerView: 1.18, spaceBetween: 24 },
         },
