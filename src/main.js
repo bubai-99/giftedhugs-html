@@ -93,17 +93,15 @@ Alpine.data('hero', () => ({
     const eager = i ? 'lazy' : 'eager'
     const chips = (s.chips || []).map(c => `<a href="/category.html" class="hidden rounded-full bg-white/90 px-4 py-2.5 text-xs font-semibold !text-ink hover:bg-white sm:inline-flex">${c}</a>`).join('')
     return `<div class="swiper-slide">
-      <div class="relative isolate flex h-full flex-col overflow-hidden rounded-3xl md:grid md:min-h-[320px] md:grid-cols-[1.05fr_.95fr] lg:min-h-[360px]" style="background:${s.card}">
-        <!-- phone: image sits as the top of the card (not washed behind the text) -->
-        <div class="relative h-40 w-full shrink-0 overflow-hidden sm:h-52 md:hidden">
-          <img src="${s.img}" alt="" loading="${eager}" class="h-full w-full object-cover" />
-        </div>
-        <div class="grid content-center gap-2.5 px-6 py-6 sm:px-8 md:gap-3 md:py-8 lg:py-9">
+      <div class="relative isolate flex min-h-[360px] flex-col overflow-hidden rounded-3xl md:grid md:min-h-[320px] md:grid-cols-[1.05fr_.95fr] lg:min-h-[360px]" style="background:${s.card}">
+        <!-- phone: product emerges from the top-right corner and melts into the card background -->
+        <img src="${s.img}" alt="" loading="${eager}" class="pointer-events-none absolute right-0 top-0 h-[62%] w-[90%] object-cover object-[65%_25%] [mask-image:radial-gradient(125%_115%_at_88%_6%,#000_40%,transparent_76%)] md:hidden" />
+        <div class="relative z-[1] mt-auto grid gap-2 px-6 pb-7 pt-6 sm:px-8 md:mt-0 md:content-center md:gap-3 md:py-8 lg:py-9">
           <div class="text-base font-medium sm:text-lg md:text-xl ${s.sub}">${s.eyebrow}</div>
-          <h1 class="font-display text-[32px] font-semibold leading-[1] tracking-tight sm:text-[40px] lg:text-[50px] ${s.txt}">
+          <h1 class="font-display text-[30px] font-semibold leading-[1.03] tracking-tight sm:text-[40px] lg:text-[50px] ${s.txt}">
             <span class="inline-block px-3 pb-1 ${s.hl}">${s.h1}</span><br /><span>${s.h2}</span>
           </h1>
-          <p class="max-w-[34ch] text-[14px] leading-relaxed sm:text-[15px] ${s.sub}">${s.body}</p>
+          <p class="max-w-[34ch] text-[13.5px] leading-relaxed sm:text-[15px] ${s.sub}">${s.body}</p>
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="/shop.html" class="btn btn-md ${s.cta}">${s.label}</a>${chips}
           </div>
