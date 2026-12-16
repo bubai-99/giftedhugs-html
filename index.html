@@ -39,13 +39,13 @@
               </a>
             </template>
           </div>
-          <!-- subtle divider under the whole category bar; follows the band ink colour at low opacity -->
-          <div class="pointer-events-none absolute inset-x-1.5 bottom-0 h-px bg-[var(--band-ink)] opacity-[.15] sm:inset-x-2 lg:inset-x-4"></div>
+          <!-- subtle divider under the whole category bar; full viewport width, follows the band ink colour at low opacity -->
+          <div class="pointer-events-none absolute bottom-0 left-1/2 h-px w-screen -translate-x-1/2 bg-[var(--band-ink)] opacity-[.15]"></div>
         </div>
       </nav>
 
-      <!-- full-bleed banner carousel (BookMyShow style): centred slide with peeking neighbours, arrows + dots -->
-      <div x-data="hero" class="container-gh pt-2">
+      <!-- full-bleed banner carousel (BookMyShow style): spans the full viewport, centred slide with peeking neighbours -->
+      <div x-data="hero" class="pt-2">
         <div class="group/hero relative">
           <!-- slides are injected by the hero component (plain DOM, so Swiper's loop fully controls them) -->
           <div x-ref="swiper" class="swiper hero-swiper w-full overflow-visible">
@@ -53,10 +53,10 @@
           </div>
 
           <!-- prev / next arrows: hidden on phones, fade in on hover from md up -->
-          <button x-ref="prev" type="button" aria-label="Previous slide" class="absolute left-2 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink shadow-lift transition hover:bg-white md:grid md:opacity-0 md:group-hover/hero:opacity-100 lg:-left-3">
+          <button x-ref="prev" type="button" aria-label="Previous slide" class="absolute left-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink shadow-lift transition hover:bg-white md:grid md:opacity-0 md:group-hover/hero:opacity-100 lg:left-8">
             <i class="ti ti-chevron-left text-[22px]" aria-hidden="true"></i>
           </button>
-          <button x-ref="next" type="button" aria-label="Next slide" class="absolute right-2 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink shadow-lift transition hover:bg-white md:grid md:opacity-0 md:group-hover/hero:opacity-100 lg:-right-3">
+          <button x-ref="next" type="button" aria-label="Next slide" class="absolute right-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink shadow-lift transition hover:bg-white md:grid md:opacity-0 md:group-hover/hero:opacity-100 lg:right-8">
             <i class="ti ti-chevron-right text-[22px]" aria-hidden="true"></i>
           </button>
 
