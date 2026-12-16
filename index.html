@@ -27,10 +27,10 @@
           <!-- sm+: cancel each item's horizontal padding with a matching negative row margin so the first/last items line up with the container edges -->
           <div class="no-scrollbar flex snap-x overflow-x-auto px-1.5 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-40px),transparent)] sm:-mx-1.5 sm:justify-between sm:px-0 sm:[mask-image:none] lg:-mx-2.5">
             <template x-for="(c, i) in [{ name: 'For you', icon: 'sparkles', href: '/index.html', active: true }, ...categories]" :key="c.name">
-              <a :href="c.href" :aria-current="c.active && 'page'" class="mega-item group relative flex min-w-[64px] flex-none snap-start flex-col items-center gap-0.5 rounded-xl px-1.5 pb-3 pt-1.5 text-center outline-none !text-[var(--band-ink)] focus-visible:ring-2 focus-visible:ring-[var(--band-ink)] lg:min-w-0 lg:flex-row lg:gap-1.5 lg:px-2.5 lg:pb-3 lg:pt-1.5" :style="`animation-delay:${80 + i * 40}ms`">
-                <span class="relative grid h-9 w-11 flex-none place-items-center rounded-xl transition duration-300 ease-soft group-active:scale-95 lg:w-10"
+              <a :href="c.href" :aria-current="c.active && 'page'" class="mega-item group relative flex min-w-[64px] flex-none snap-start flex-col items-center gap-0.5 rounded-xl px-1.5 pb-2 pt-0.5 text-center outline-none !text-[var(--band-ink)] focus-visible:ring-2 focus-visible:ring-[var(--band-ink)] lg:min-w-0 lg:flex-row lg:gap-1.5 lg:px-2.5 lg:pb-2.5 lg:pt-1" :style="`animation-delay:${80 + i * 40}ms`">
+                <span class="relative grid h-8 w-11 flex-none place-items-center rounded-xl transition duration-300 ease-soft group-active:scale-95 lg:w-10"
                       :class="c.active ? 'bg-white/55 shadow-[0_2px_10px_rgba(11,31,58,.08)]' : 'group-hover:bg-white/30'">
-                  <i class="ti relative text-[22px] transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 group-hover:-rotate-6" :class="'ti-' + c.icon" aria-hidden="true"></i>
+                  <i class="ti relative text-[22px] transition-transform duration-300 ease-soft group-hover:-translate-y-0.5" :class="'ti-' + c.icon" aria-hidden="true"></i>
                   <span x-show="c.badge" class="absolute -right-2 -top-0.5 rounded-full bg-red-600 px-1 py-0.5 text-[8px] font-bold leading-none text-white ring-2 ring-white" x-text="c.badge"></span>
                 </span>
                 <span class="max-w-[76px] truncate text-xs leading-tight transition-opacity duration-200 lg:max-w-none lg:text-[13px]" :class="c.active ? 'font-bold' : 'font-medium opacity-80 group-hover:opacity-100'" x-text="c.name"></span>
@@ -40,8 +40,8 @@
               </a>
             </template>
           </div>
-          <!-- subtle divider under the whole category bar; full viewport width, follows the band ink colour at low opacity -->
-          <div class="pointer-events-none absolute bottom-0 left-1/2 h-px w-screen -translate-x-1/2 bg-[var(--band-ink)] opacity-[.15]"></div>
+          <!-- subtle divider under the whole category bar; full viewport width, ends fade out so it melts into the band -->
+          <div class="pointer-events-none absolute bottom-0 left-1/2 h-px w-screen -translate-x-1/2 bg-[var(--band-ink)] opacity-[.1] [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]"></div>
         </div>
       </nav>
 

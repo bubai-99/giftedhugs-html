@@ -18,25 +18,25 @@
   </div>
 
   <!-- main row (keeps its height when it turns into the fixed bar) -->
-  <div class="h-[72px] lg:h-[78px]">
+  <div class="h-[58px] lg:h-[68px]">
     <div class="inset-x-0 top-0 z-50" :class="stuck ? 'fixed animate-drop text-ink' : 'relative'">
       <!-- the one frosted sheet behind header + mega panel (normal: from the top of the utility strip, over the band); grows to the panel's measured height -->
       <div class="pointer-events-none absolute inset-x-0 -z-10 border-b border-line bg-white/80 shadow-[0_8px_30px_rgba(11,31,58,.10)] backdrop-blur-xl backdrop-saturate-150 transition-[height,opacity] duration-500 ease-soft"
            :class="stuck || mega ? 'opacity-100' : 'opacity-0'"
            :style="`top: ${stuck ? 0 : -36}px; height: calc(100% + ${(stuck ? 0 : 36) + (mega ? panelH : 0)}px)`"></div>
-      <div class="container-gh flex h-[72px] items-center gap-3 lg:h-[78px]">
+      <div class="container-gh flex h-[58px] items-center gap-3 lg:h-[68px]">
         <button type="button" class="icon-btn bg-white text-ink shadow-pill lg:hidden" @click="drawer = true" aria-label="Open menu">
           <i class="ti ti-menu-2 text-[20px]" aria-hidden="true"></i>
         </button>
 
-        <a href="/index.html" class="logo-pill h-12 lg:h-[52px]" aria-label="GiftedHugs home">
-          <img src="/assets/giftedhugs-logo.png" alt="GiftedHugs" class="h-10 w-auto lg:h-11" />
+        <a href="/index.html" class="logo-pill h-11" aria-label="GiftedHugs home">
+          <img src="/assets/giftedhugs-logo.png" alt="GiftedHugs" class="h-9 w-auto lg:h-10" />
         </a>
 
-        <nav class="mx-auto hidden h-[52px] items-center gap-0.5 rounded-full bg-white p-1.5 text-[13px] font-medium shadow-pill lg:flex" aria-label="Main">
+        <nav class="mx-auto hidden h-[46px] items-center gap-0.5 rounded-full bg-white p-1.5 text-[13px] font-medium shadow-pill lg:flex" aria-label="Main">
           <template x-for="m in menu" :key="m.key">
             <a :href="m.href" @mouseenter="m.mega ? open(m.key) : close()" @focus="m.mega ? open(m.key) : close()"
-               class="flex items-center gap-1.5 rounded-full px-3.5 py-2.5 transition"
+               class="flex items-center gap-1.5 rounded-full px-3.5 py-2 transition"
                :class="m.key === active ? '!bg-ink !text-white font-semibold' : mega === m.key ? 'bg-red-50 !text-red-600 font-semibold' : m.key === 'sale' ? '!text-red-600 font-semibold hover:bg-red-50' : '!text-ink-muted hover:bg-sunk hover:!text-ink'">
               <span x-text="m.label"></span>
               <span x-show="m.key === 'live'" class="h-1.5 w-1.5 rounded-full bg-red-600"></span>
@@ -45,7 +45,7 @@
           </template>
         </nav>
 
-        <div class="ml-auto flex items-center gap-1 rounded-full bg-white p-1 text-ink shadow-pill lg:ml-0">
+        <div class="ml-auto flex items-center gap-1 rounded-full bg-white p-0.5 text-ink shadow-pill lg:ml-0">
           <a href="/search.html" class="icon-btn !text-ink" aria-label="Search">
             <i class="ti ti-search text-[18px]" aria-hidden="true"></i>
           </a>
