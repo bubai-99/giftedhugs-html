@@ -33,7 +33,7 @@
                   <i class="ti relative text-[20px] sm:text-[22px] transition-transform duration-300 ease-soft group-hover:-translate-y-0.5" :class="'ti-' + c.icon" aria-hidden="true"></i>
                   <span x-show="c.badge" class="absolute -right-2 -top-0.5 rounded-full bg-red-600 px-1 py-0.5 text-[8px] font-bold leading-none text-white ring-2 ring-white" x-text="c.badge"></span>
                 </span>
-                <span class="max-w-[76px] truncate text-xs leading-tight transition-opacity duration-200 lg:max-w-none lg:text-[13px]" :class="c.active ? 'font-bold' : 'font-medium opacity-80 group-hover:opacity-100'" x-text="c.name"></span>
+                <span class="max-w-[76px] truncate text-xs leading-tight transition-opacity duration-200 lg:max-w-none lg:text-[13px]" :class="c.active ? 'font-semibold' : 'font-medium'" x-text="c.name"></span>
                 <!-- underline indicator: solid for the active tab, grows in faintly on hover; sits on the section divider below -->
                 <span class="pointer-events-none absolute inset-x-2 bottom-0 h-[2.5px] origin-center rounded-full bg-[var(--band-ink)] transition-all duration-300 ease-soft"
                       :class="c.active ? 'scale-x-100 opacity-100' : 'scale-x-50 opacity-0 group-hover:scale-x-100 group-hover:opacity-40'"></span>
