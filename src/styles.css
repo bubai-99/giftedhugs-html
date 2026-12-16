@@ -161,5 +161,10 @@
   .hero-swiper { overflow: visible; }
   .hero-swiper .swiper-slide { height: auto; opacity: .45; transition: opacity .45s ease, transform .45s ease; }
   .hero-swiper .swiper-slide-active { opacity: 1; }
+  /* phones: single slide with a side margin; neighbours fully hidden */
+  @media (max-width: 639px) {
+    .hero-swiper { padding: 0 16px; }
+    .hero-swiper .swiper-slide:not(.swiper-slide-active) { opacity: 0; }
+  }
   .hero-dots { @apply flex items-center justify-center gap-1.5; }
 }

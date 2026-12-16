@@ -121,15 +121,16 @@ Alpine.data('hero', () => ({
     this.$nextTick(() => {
       this.sw = new Swiper(this.$refs.swiper, {
         modules: [Autoplay, Navigation, A11y],
-        // BookMyShow-style: one centred slide with neighbours peeking in on both edges
-        slidesPerView: 1.08, spaceBetween: 12, centeredSlides: true, speed: 600, loop: true,
+        // phones: one full slide, no peeks (side margin comes from .hero-swiper padding in styles.css);
+        // sm+: one centred slide with neighbours peeking in on both edges
+        slidesPerView: 1, spaceBetween: 16, centeredSlides: true, speed: 600, loop: true,
         breakpoints: {
           640: { slidesPerView: 1.1, spaceBetween: 16 },
           768: { slidesPerView: 1.12, spaceBetween: 20 },
-          1024: { slidesPerView: 1.18, spaceBetween: 24 },
+          1024: { slidesPerView: 1.3, spaceBetween: 24 },
           // large desktops: smaller side peeks so the centre card stays dominant
-          1440: { slidesPerView: 1.12, spaceBetween: 26 },
-          1760: { slidesPerView: 1.08, spaceBetween: 28 },
+          1440: { slidesPerView: 1.26, spaceBetween: 26 },
+          1760: { slidesPerView: 1.22, spaceBetween: 28 },
         },
         autoplay: reduceMotion ? false : { delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true },
         navigation: { prevEl: this.$refs.prev, nextEl: this.$refs.next },
