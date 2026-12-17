@@ -69,6 +69,47 @@ Alpine.store('toast', {
   show(m) { this.msg = m; this.on = true; clearTimeout(this.t); this.t = setTimeout(() => (this.on = false), 2600) },
 })
 
+/* ---------- global search modal (opened from the header search button, every page) ---------- */
+Alpine.store('search', {
+  on: false, q: '',
+  all: D.products,
+  recent: saved('gh-recent', []),
+  popular: ['Knitwear', 'Cashmere jumper', 'Candles', 'Personalised mug', 'Gifts under £30', 'Christmas', 'Leather belt', 'Bedding'],
+  categories: [['Women', '/category.html'], ['Men', '/category.html'], ['Home & living', '/category.html'], ['Beauty', '/category.html'], ['Personalise', '/personalise.html'], ['Sale', '/sale.html']],
+  trending: D.rails.trending.map(D.byId).filter(Boolean).slice(0, 6),
+  open() {
+    this.on = true
+    // prefill with what was last searched: the ?q= on the results page, else the last saved query
+    if (!this.q) this.q = new URLSearchParams(location.search).get('q') || saved('gh-lastq', '') || ''
+  },
+  close() { this.on = false; this.q = '' },
+  // live product matches as you type (name / category / material / colour)
+  get results() {
+    const q = this.q.trim().toLowerCase()
+    if (!q) return []
+    return this.all.filter((p) => `${p.name} ${p.cat} ${p.material || ''} ${p.colour || ''}`.toLowerCase().includes(q)).slice(0, 8)
+  },
+  get matchCount() {
+    const q = this.q.trim().toLowerCase()
+    if (!q) return 0
+    return this.all.filter((p) => `${p.name} ${p.cat} ${p.material || ''} ${p.colour || ''}`.toLowerCase().includes(q)).length
+  },
+  // category suggestions that match the query
+  get suggestions() {
+    const q = this.q.trim().toLowerCase()
+    if (!q) return []
+    return [...new Set(this.all.map((p) => p.cat))].filter((c) => c.toLowerCase().includes(q)).slice(0, 3)
+  },
+  remember(t) {
+    t = (t || '').trim(); if (!t) return
+    this.recent = [t, ...this.recent.filter((x) => x.toLowerCase() !== t.toLowerCase())].slice(0, 6)
+    localStorage.setItem('gh-recent', JSON.stringify(this.recent))
+  },
+  forget(t) { this.recent = this.recent.filter((x) => x !== t); localStorage.setItem('gh-recent', JSON.stringify(this.recent)) },
+  clearRecent() { this.recent = []; localStorage.removeItem('gh-recent') },
+  go(term) { const q = (term ?? this.q).trim(); if (q) { this.remember(q); localStorage.setItem('gh-lastq', JSON.stringify(q)) } window.location.href = '/search.html' + (q ? '?q=' + encodeURIComponent(q) : '') },
+})
+
 /* ---------- header: mega menu + compact sticky bar ---------- */
 Alpine.data('siteHeader', (active) => ({
   active, menu: D.menu, megaData: D.mega, mega: null, stuck: false, drawer: false, drawerOpen: null, panelH: 0,

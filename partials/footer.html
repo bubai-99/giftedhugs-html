@@ -110,3 +110,128 @@
 <div x-data x-show="$store.toast.on" x-cloak x-transition class="fixed bottom-24 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white shadow-sheet lg:bottom-8">
   <span x-text="$store.toast.msg"></span> · <a href="/cart.html" class="!text-sunny underline">View bag</a>
 </div>
+
+<!-- search: full-screen on phones (Flipkart style), centred sheet on desktop; opened from the header search button -->
+<div x-data x-show="$store.search.on" x-cloak class="fixed inset-0 z-[80]" @keydown.escape.window="$store.search.close()"
+     x-effect="document.documentElement.classList.toggle('overflow-hidden', $store.search.on)">
+  <!-- backdrop: desktop only (phones are a full-screen opaque panel) -->
+  <div x-show="$store.search.on" x-transition.opacity.duration.200ms class="absolute inset-0 hidden bg-ink/50 backdrop-blur-[2px] sm:block" @click="$store.search.close()"></div>
+
+  <div x-show="$store.search.on"
+       x-transition:enter="transition duration-300 ease-soft" x-transition:enter-start="opacity-0 translate-y-3 sm:translate-y-0 sm:-translate-y-4"
+       x-transition:leave="transition duration-200 ease-soft" x-transition:leave-end="opacity-0 sm:-translate-y-4"
+       class="absolute inset-0 flex flex-col bg-white sm:inset-x-0 sm:bottom-auto sm:top-6 sm:mx-auto sm:max-h-[86vh] sm:w-full sm:max-w-2xl sm:rounded-3xl sm:shadow-sheet"
+       role="dialog" aria-modal="true" aria-label="Search"
+       x-effect="$store.search.on && $nextTick(() => { if ($refs.q) { $refs.q.focus(); $refs.q.select() } })">
+    <!-- top bar -->
+    <form @submit.prevent="$store.search.go()" class="flex flex-none items-center gap-2 border-b border-line p-3 sm:border-0 sm:p-4 sm:pb-0">
+      <button type="button" @click="$store.search.close()" class="icon-btn flex-none !text-ink sm:hidden" aria-label="Back"><i class="ti ti-arrow-left text-[20px]" aria-hidden="true"></i></button>
+      <div class="flex min-w-0 flex-1 items-center gap-2.5 rounded-full border border-line bg-sunk px-4 py-2.5 focus-within:border-ink sm:py-3">
+        <i class="ti ti-search hidden text-[20px] text-ink-soft sm:block" aria-hidden="true"></i>
+        <input x-ref="q" x-model="$store.search.q" type="text" enterkeyhint="search" autocomplete="off" placeholder="Search gifts, names, occasions…" class="min-w-0 flex-1 bg-transparent text-[15px] outline-none" aria-label="Search" />
+        <button type="button" x-show="$store.search.q" @click="$store.search.q = ''; $refs.q.focus()" class="flex-none text-ink-soft transition hover:text-ink" aria-label="Clear search"><i class="ti ti-x text-[18px]" aria-hidden="true"></i></button>
+      </div>
+      <button type="submit" class="btn btn-sm btn-primary hidden flex-none sm:inline-flex">Search</button>
+      <button type="button" @click="$store.search.close()" class="icon-btn hidden flex-none !text-ink sm:grid" aria-label="Close search"><i class="ti ti-x text-[20px]" aria-hidden="true"></i></button>
+    </form>
+
+    <!-- scrollable body -->
+    <div class="no-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:px-6 sm:pb-6 sm:pt-5">
+
+      <!-- ===== live results (while typing) ===== -->
+      <div x-show="$store.search.q.trim().length" class="space-y-5">
+        <!-- search-for-query action -->
+        <button type="button" @click="$store.search.go()" class="flex w-full items-center gap-3 rounded-xl p-1 text-left transition hover:bg-sunk">
+          <span class="grid h-9 w-9 flex-none place-items-center rounded-full bg-ink text-white"><i class="ti ti-search text-[16px]" aria-hidden="true"></i></span>
+          <span class="min-w-0 flex-1 truncate text-[14px]">Search for “<span class="font-semibold" x-text="$store.search.q"></span>”</span>
+          <span x-show="$store.search.matchCount" class="flex-none text-[12px] text-ink-soft"><span x-text="$store.search.matchCount"></span> items</span>
+        </button>
+
+        <!-- category suggestions -->
+        <div x-show="$store.search.suggestions.length">
+          <div class="eyebrow mb-2 text-ink-soft">Categories</div>
+          <div class="flex flex-wrap gap-2">
+            <template x-for="c in $store.search.suggestions" :key="c">
+              <button type="button" @click="$store.search.go(c)" class="inline-flex items-center gap-1.5 rounded-full bg-sunk px-3.5 py-2 text-[13px] font-medium transition hover:bg-line active:scale-95"><i class="ti ti-tag text-[13px] text-ink-soft" aria-hidden="true"></i><span x-text="c"></span></button>
+            </template>
+          </div>
+        </div>
+
+        <!-- product matches -->
+        <template x-if="$store.search.results.length">
+          <div>
+            <div class="eyebrow mb-2 text-ink-soft">Products</div>
+            <div class="grid gap-1">
+              <template x-for="p in $store.search.results" :key="p.id">
+                <a :href="'/product.html?id=' + p.id" class="flex items-center gap-3 rounded-xl p-2 !text-ink transition hover:bg-sunk active:scale-[.99]">
+                  <div class="ph h-12 w-12 flex-none overflow-hidden rounded-lg"><img :src="p.img" :alt="p.name" loading="lazy" class="ph-img" /></div>
+                  <div class="min-w-0 flex-1"><div class="truncate text-[13px] font-semibold" x-text="p.name"></div><div class="mt-0.5 text-[11px] uppercase tracking-wide text-ink-soft" x-text="p.cat"></div></div>
+                  <div class="flex-none text-[13px] font-bold" x-text="$money(p.price)"></div>
+                </a>
+              </template>
+            </div>
+            <button type="button" x-show="$store.search.matchCount > $store.search.results.length" @click="$store.search.go()" class="mt-2 w-full rounded-full bg-sunk py-2.5 text-[13px] font-semibold !text-ink transition hover:bg-line">See all <span x-text="$store.search.matchCount"></span> results</button>
+          </div>
+        </template>
+
+        <!-- empty -->
+        <div x-show="!$store.search.results.length" class="py-10 text-center">
+          <i class="ti ti-search-off text-[28px] text-ink-faint" aria-hidden="true"></i>
+          <p class="mt-2 text-sm text-ink-soft">No matches for “<span x-text="$store.search.q"></span>”.<br/>Press enter to search everything.</p>
+        </div>
+      </div>
+
+      <!-- ===== discovery (empty query) ===== -->
+      <div x-show="!$store.search.q.trim().length" class="space-y-6">
+        <!-- recent searches -->
+        <div x-show="$store.search.recent.length">
+          <div class="mb-2.5 flex items-center justify-between">
+            <div class="eyebrow text-ink-soft">Recent</div>
+            <button type="button" @click="$store.search.clearRecent()" class="text-[11px] font-semibold text-red-600 hover:text-red-800">Clear all</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <template x-for="t in $store.search.recent" :key="t">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white py-2 pl-3 pr-2 text-[13px] font-medium">
+                <button type="button" @click="$store.search.go(t)" class="flex items-center gap-1.5"><i class="ti ti-history text-[14px] text-ink-faint" aria-hidden="true"></i><span x-text="t"></span></button>
+                <button type="button" @click="$store.search.forget(t)" class="text-ink-faint transition hover:text-ink" aria-label="Remove"><i class="ti ti-x text-[13px]" aria-hidden="true"></i></button>
+              </span>
+            </template>
+          </div>
+        </div>
+
+        <!-- popular searches -->
+        <div>
+          <div class="eyebrow mb-2.5 text-ink-soft">Popular searches</div>
+          <div class="flex flex-wrap gap-2">
+            <template x-for="t in $store.search.popular" :key="t">
+              <button type="button" @click="$store.search.go(t)" class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-[13px] font-medium transition hover:border-ink hover:bg-sunk active:scale-95"><i class="ti ti-trending-up text-[13px] text-red-600" aria-hidden="true"></i><span x-text="t"></span></button>
+            </template>
+          </div>
+        </div>
+
+        <!-- browse -->
+        <div>
+          <div class="eyebrow mb-2.5 text-ink-soft">Browse</div>
+          <div class="flex flex-wrap gap-2">
+            <template x-for="c in $store.search.categories" :key="c[0]">
+              <a :href="c[1]" class="rounded-full bg-sunk px-3.5 py-2 text-[13px] font-medium !text-ink transition hover:bg-line active:scale-95" x-text="c[0]"></a>
+            </template>
+          </div>
+        </div>
+
+        <!-- trending products -->
+        <div>
+          <div class="eyebrow mb-3 text-ink-soft">Trending now</div>
+          <div class="grid grid-cols-3 gap-3 sm:grid-cols-6">
+            <template x-for="p in $store.search.trending" :key="p.id">
+              <a :href="'/product.html?id=' + p.id" class="group">
+                <div class="ph aspect-square overflow-hidden rounded-xl"><img :src="p.img" :alt="p.name" loading="lazy" class="ph-img transition duration-500 ease-soft group-hover:scale-105" /></div>
+                <div class="mt-1.5 truncate text-[11px] font-medium text-ink-muted" x-text="p.name"></div>
+              </a>
+            </template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

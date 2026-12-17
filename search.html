@@ -17,7 +17,7 @@
     <section class="container-gh pt-6">
       <form action="/search.html" class="flex items-center gap-3 rounded-full border border-line bg-white py-2 pl-5 pr-2 shadow-pill">
         <span class="text-red-600">✦</span><label for="q" class="sr-only">Search</label>
-        <input id="q" name="q" value="Warm patterned knitwear for a rainy commute" class="min-w-0 flex-1 bg-transparent text-[15px] font-medium outline-none" />
+        <input id="q" name="q" value="Warm patterned knitwear for a rainy commute" x-data x-init="$el.value = new URLSearchParams(location.search).get('q') || $el.value" class="min-w-0 flex-1 bg-transparent text-[15px] font-medium outline-none" />
         <span class="hidden text-xs text-ink-soft sm:inline">248 results</span><button class="btn btn-sm btn-primary">Search</button>
       </form>
     </section>
