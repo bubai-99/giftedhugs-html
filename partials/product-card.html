@@ -1,4 +1,4 @@
-<a :href="'/product.html?id=' + p.id" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white !text-ink transition duration-200 ease-soft hover:-translate-y-0.5 hover:shadow-lift active:scale-[.985]">
+<a :href="'/product.html?id=' + p.id" class="group flex h-full flex-col overflow-hidden rounded-[20px] bg-white !text-ink shadow-[0_4px_16px_rgba(11,31,58,.06)] ring-1 ring-black/[.03] transition duration-200 ease-soft hover:-translate-y-0.5 hover:shadow-lift active:scale-[.985]">
   <div class="ph aspect-square">
     <img :src="p.img" :alt="p.name" loading="lazy" class="ph-img transition-transform duration-500 ease-soft group-hover:scale-[1.04]" />
     <span x-show="p.badge" class="badge absolute left-3 top-3" :class="p.badgeCls" x-text="p.badge"></span>

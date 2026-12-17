@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Anton&family=Caveat:wght@700&family=Shrikhand&display=swap" rel="stylesheet" />
   <script type="module" src="/src/main.js"></script>
 </head>
-<body style="--band:#E8BE1E; --band-ink:#0B1F3A">
+<body style="--band:#F1DB8C; --band-ink:#0B1F3A">
   <!-- @include header {"active":"new","band":"hidden"} -->
   <main>
     <!-- hero band: reaches up behind the (transparent) header so the band + hearts run under both, then fades into the page -->
@@ -146,6 +146,39 @@
       </div>
     </section>
 
+    <!-- soft "collection" cards: a tinted card holding a 2×2 product grid; scrolls with a peek on phones, 3-up on desktop (ref: "Continue shopping deals") -->
+    <section x-data="collections" class="pt-10 lg:pt-12">
+      <div class="container-gh">
+        <div class="mb-5 flex items-end justify-between gap-4">
+          <div><div class="eyebrow mb-1.5 text-red-600">Handpicked</div><h2 class="h-section">Collections for you</h2></div>
+          <a href="/shop.html" class="link whitespace-nowrap text-[13px]">View all</a>
+        </div>
+        <div class="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0">
+          <template x-for="s in sets" :key="s.title">
+          <article class="flex w-[300px] flex-none snap-start flex-col rounded-[28px] p-4 shadow-[0_14px_34px_rgba(11,31,58,.09)] sm:w-[340px] lg:w-auto" :style="`background:${s.bg}`">
+            <div class="mb-3 px-1">
+              <div class="text-[11px] font-bold uppercase tracking-[.12em]" :class="s.ei" x-text="s.sub"></div>
+              <h3 class="font-display text-[20px] font-semibold leading-tight" :class="s.ink" x-text="s.title"></h3>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <template x-for="p in s.items" :key="p.id">
+                <a :href="'/product.html?id=' + p.id" class="group relative overflow-hidden rounded-2xl bg-white shadow-[0_3px_10px_rgba(11,31,58,.06)] transition active:scale-[.97]">
+                  <div class="ph aspect-square">
+                    <img :src="p.img" :alt="p.name" loading="lazy" class="ph-img transition-transform duration-500 ease-soft group-hover:scale-[1.05]" />
+                    <span x-show="p.was" class="absolute left-2 top-2 rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white" x-text="p.was ? '−' + Math.round((1 - p.price / p.was) * 100) + '%' : ''"></span>
+                  </div>
+                </a>
+              </template>
+            </div>
+            <a :href="s.href" class="mt-3 flex items-center justify-center gap-1 rounded-full bg-white/70 py-2.5 text-[13px] font-semibold !text-ink shadow-sm backdrop-blur-sm transition hover:bg-white active:scale-[.98]">
+              Shop all <i class="ti ti-arrow-right text-[15px]" aria-hidden="true"></i>
+            </a>
+          </article>
+        </template>
+        </div>
+      </div>
+    </section>
+
     <!-- @include rail {"key":"deals","title":"Today's best deals for you","eyebrow":"Ends Sunday"} -->
 
     <!-- @include studio {"mode":"featured","htag":"h2","spacing":"mt-10 lg:mt-12"} -->
@@ -183,7 +216,7 @@
           <div class="rounded-2xl bg-white/95 p-5"><div class="eyebrow text-red-600">The edit</div><div class="mt-2 font-display text-[28px] font-semibold leading-tight">How we choose what we sell</div><p class="mb-3 mt-2 text-[13px] text-ink-muted">Four questions every product answers before it reaches the shelf.</p><a href="#" class="link text-[13px]">Read the standard →</a></div>
         </div>
         <div class="grid gap-5">
-          <div class="grid gap-2 rounded-3xl bg-red-600 p-7 text-white"><div class="eyebrow text-white/80">Mid-season</div><div class="font-display text-[30px] font-semibold leading-tight">Up to 30% off selected</div><div class="text-[13px] text-white/85">Ends Sunday. No code needed.</div><a href="/sale.html" class="btn btn-md btn-ghost mt-2 justify-self-start">Shop the sale</a></div>
+          <div class="grid gap-2 rounded-3xl p-7 text-ink shadow-[0_14px_34px_rgba(11,31,58,.09)] ring-1 ring-black/[.03]" style="background:linear-gradient(160deg,#FFE3E9 0%,#FFF2F5 70%)"><div class="eyebrow text-red-800">Mid-season</div><div class="font-display text-[30px] font-semibold leading-tight">Up to 30% off selected</div><div class="text-[13px] text-ink-muted">Ends Sunday. No code needed.</div><a href="/sale.html" class="btn btn-md btn-primary mt-2 justify-self-start">Shop the sale</a></div>
           <div class="grid gap-2 rounded-3xl bg-ink p-7 text-white"><div class="eyebrow text-sunny">App only</div><div class="font-display text-[30px] font-semibold leading-tight">Early access, every Thursday</div><div class="text-[13px] text-white/75">Get the app and shop new in 24 hours ahead.</div><a href="#" class="btn btn-md btn-sunny mt-2 justify-self-start">Get the app</a></div>
         </div>
       </div>

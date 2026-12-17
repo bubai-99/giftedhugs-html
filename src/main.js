@@ -258,6 +258,31 @@ Alpine.data('rail', (key) => {
 Alpine.data('list', (ids) => ({ items: ids ? ids.map(D.byId) : D.products }))
 Alpine.data('site', () => ({ categories: D.categories, occasions: D.occasions, promises: D.promises, reviews: D.reviews, timeline: D.timeline }))
 
+/* ---------- footer: phone-only auto-rotating promise carousel ---------- */
+Alpine.data('footerCarousel', (len) => ({
+  i: 0, t: null,
+  init() { this.start() },
+  go(n) { this.i = n; this.start() },
+  start() { this.stop(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this.t = setInterval(() => { this.i = (this.i + 1) % len }, 3500) },
+  stop() { clearInterval(this.t) },
+  destroy() { this.stop() },
+}))
+
+/* ---------- home: soft "collection" cards (a tinted card holding a 2×2 product grid) ---------- */
+Alpine.data('collections', () => ({
+  sets: [
+    { title: 'Mid-season deals', sub: 'Up to 30% off', href: '/sale.html',
+      bg: 'linear-gradient(160deg,#FFE3E9 0%,#FFF2F5 70%)', ink: 'text-ink', ei: 'text-red-800',
+      items: [6, 7, 10, 8].map(D.byId) },
+    { title: 'Under £30, wrapped free', sub: 'Little treats', href: '/shop.html',
+      bg: 'linear-gradient(160deg,#FFF1C7 0%,#FFF9E9 70%)', ink: 'text-ink', ei: 'text-sunny-700',
+      items: [9, 5, 11, 14].map(D.byId) },
+    { title: 'Personalise it', sub: 'Made in 3–5 days', href: '/personalise.html',
+      bg: 'linear-gradient(160deg,#E7EEFA 0%,#F4F8FF 70%)', ink: 'text-ink', ei: 'text-ink-muted',
+      items: [27, 28, 37, 29].map(D.byId) },
+  ],
+}))
+
 /* ---------- category: filters ---------- */
 Alpine.data('catalogue', () => ({
   all: D.products.filter((p) => p.dept === 'women'), sort: 'rec', limit: 12, max: 260, mobile: false,

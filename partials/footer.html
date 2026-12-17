@@ -1,16 +1,40 @@
 <footer x-data="site" class="mt-10 bg-ink text-white lg:mt-12 pb-24 lg:pb-0">
   <div class="container-gh pt-10">
-    <div class="grid gap-3 border-b border-white/10 pb-8 sm:grid-cols-2 lg:grid-cols-4">
-      <template x-for="t in promises">
-        <div class="flex items-center gap-3 rounded-2xl bg-white/[.06] px-4 py-4 ring-1 ring-inset ring-white/10">
-          <span class="grid h-8 w-8 flex-none place-items-center rounded-full bg-red-600 text-white"><i class="ti ti-check text-[14px]" aria-hidden="true"></i></span>
-          <div><div class="text-[13px] font-semibold" x-text="t.title"></div><div class="mt-0.5 text-[11px] text-white/60" x-text="t.body"></div></div>
+    <div class="border-b border-white/10 pb-8">
+      <!-- phones: one trust card at a time, auto-rotating, with dots -->
+      <div x-data="footerCarousel(promises.length)" class="sm:hidden" @mouseenter="stop()" @mouseleave="start()">
+        <div class="overflow-hidden">
+          <div class="flex transition-transform duration-500 ease-soft" :style="`transform:translateX(-${i * 100}%)`">
+            <template x-for="t in promises" :key="t.title">
+              <div class="w-full flex-none">
+                <div class="flex items-center gap-3 rounded-2xl bg-white/[.06] px-4 py-4 ring-1 ring-inset ring-white/10">
+                  <span class="grid h-8 w-8 flex-none place-items-center rounded-full bg-red-600 text-white"><i class="ti ti-check text-[14px]" aria-hidden="true"></i></span>
+                  <div><div class="text-[13px] font-semibold" x-text="t.title"></div><div class="mt-0.5 text-[11px] text-white/60" x-text="t.body"></div></div>
+                </div>
+              </div>
+            </template>
+          </div>
         </div>
-      </template>
+        <div class="mt-3 flex justify-center gap-1.5">
+          <template x-for="(t, n) in promises" :key="t.title">
+            <button type="button" @click="go(n)" :aria-label="`Show ${t.title}`" :aria-current="i === n" class="h-1.5 rounded-full bg-white transition-all" :class="i === n ? 'w-5 opacity-100' : 'w-1.5 opacity-30'"></button>
+          </template>
+        </div>
+      </div>
+      <!-- tablet + desktop: the full grid -->
+      <div class="hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4">
+        <template x-for="t in promises" :key="t.title">
+          <div class="flex items-center gap-3 rounded-2xl bg-white/[.06] px-4 py-4 ring-1 ring-inset ring-white/10">
+            <span class="grid h-8 w-8 flex-none place-items-center rounded-full bg-red-600 text-white"><i class="ti ti-check text-[14px]" aria-hidden="true"></i></span>
+            <div><div class="text-[13px] font-semibold" x-text="t.title"></div><div class="mt-0.5 text-[11px] text-white/60" x-text="t.body"></div></div>
+          </div>
+        </template>
+      </div>
     </div>
 
-    <div class="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
-      <div>
+    <!-- mobile: link groups collapse into accordions (CSS forces them open from lg up) -->
+    <div class="grid gap-x-8 gap-y-0 py-10 lg:gap-y-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+      <div class="mb-6 lg:mb-0">
         <span class="inline-flex rounded-2xl bg-white px-3 py-1.5"><img src="/assets/giftedhugs-logo.png" alt="GiftedHugs" class="h-12 w-auto lg:h-14" /></span>
         <p class="mt-3 max-w-[34ch] text-[13px] leading-relaxed text-white/65">Everything for the home, the wardrobe and the everyday. Chosen once, kept for years — with help from real people, seven days a week.</p>
         <div class="mt-5 flex gap-2">
@@ -20,10 +44,38 @@
           <a href="#" class="grid h-9 w-9 place-items-center rounded-full bg-white/10 !text-white transition hover:bg-red-600" aria-label="YouTube"><i class="ti ti-brand-youtube text-[16px]" aria-hidden="true"></i></a>
         </div>
       </div>
-      <div><div class="mb-3.5 text-sm font-bold">About GiftedHugs</div><ul class="grid gap-2.5 text-[13px]"><li><a href="#" class="!text-white/65 transition hover:!text-white">Company info</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Our standard</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Sustainability</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Careers</a></li></ul></div>
-      <div><div class="mb-3.5 text-sm font-bold">Orders</div><ul class="grid gap-2.5 text-[13px]"><li><a href="/track-order.html" class="!text-white/65 transition hover:!text-white">Track order</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Delivery &amp; collection</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Returns</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Gift cards</a></li></ul></div>
-      <div><div class="mb-3.5 text-sm font-bold">Shop</div><ul class="grid gap-2.5 text-[13px]"><li><a href="/category.html" class="!text-white/65 transition hover:!text-white">Women</a></li><li><a href="/category.html" class="!text-white/65 transition hover:!text-white">Men</a></li><li><a href="/category.html" class="!text-white/65 transition hover:!text-white">Home &amp; living</a></li><li><a href="/sale.html" class="!text-white/65 transition hover:!text-white">Sale</a></li></ul></div>
-      <div><div class="mb-3.5 text-sm font-bold">Help</div><ul class="grid gap-2.5 text-[13px]"><li><a href="#" class="!text-white/65 transition hover:!text-white">Help centre</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Contact us</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Size guide</a></li><li><a href="/personalise.html" class="!text-white/65 transition hover:!text-white">Personalise a gift</a></li></ul></div>
+
+      <div x-data="{ open: false }" class="border-t border-white/10 lg:border-0">
+        <button type="button" @click="open = !open" :aria-expanded="open" class="flex w-full items-center justify-between py-4 text-left lg:pointer-events-none lg:mb-3.5 lg:py-0">
+          <span class="text-sm font-bold">About GiftedHugs</span>
+          <i class="ti ti-chevron-down text-[16px] text-white/50 transition-transform duration-200 lg:hidden" :class="open && 'rotate-180'" aria-hidden="true"></i>
+        </button>
+        <ul class="grid gap-2.5 overflow-hidden text-[13px] transition-all duration-300 ease-soft lg:!mb-0 lg:!max-h-none lg:!opacity-100" :class="open ? 'mb-4 max-h-64 opacity-100' : 'max-h-0 opacity-0'"><li><a href="#" class="!text-white/65 transition hover:!text-white">Company info</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Our standard</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Sustainability</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Careers</a></li></ul>
+      </div>
+
+      <div x-data="{ open: false }" class="border-t border-white/10 lg:border-0">
+        <button type="button" @click="open = !open" :aria-expanded="open" class="flex w-full items-center justify-between py-4 text-left lg:pointer-events-none lg:mb-3.5 lg:py-0">
+          <span class="text-sm font-bold">Orders</span>
+          <i class="ti ti-chevron-down text-[16px] text-white/50 transition-transform duration-200 lg:hidden" :class="open && 'rotate-180'" aria-hidden="true"></i>
+        </button>
+        <ul class="grid gap-2.5 overflow-hidden text-[13px] transition-all duration-300 ease-soft lg:!mb-0 lg:!max-h-none lg:!opacity-100" :class="open ? 'mb-4 max-h-64 opacity-100' : 'max-h-0 opacity-0'"><li><a href="/track-order.html" class="!text-white/65 transition hover:!text-white">Track order</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Delivery &amp; collection</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Returns</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Gift cards</a></li></ul>
+      </div>
+
+      <div x-data="{ open: false }" class="border-t border-white/10 lg:border-0">
+        <button type="button" @click="open = !open" :aria-expanded="open" class="flex w-full items-center justify-between py-4 text-left lg:pointer-events-none lg:mb-3.5 lg:py-0">
+          <span class="text-sm font-bold">Shop</span>
+          <i class="ti ti-chevron-down text-[16px] text-white/50 transition-transform duration-200 lg:hidden" :class="open && 'rotate-180'" aria-hidden="true"></i>
+        </button>
+        <ul class="grid gap-2.5 overflow-hidden text-[13px] transition-all duration-300 ease-soft lg:!mb-0 lg:!max-h-none lg:!opacity-100" :class="open ? 'mb-4 max-h-64 opacity-100' : 'max-h-0 opacity-0'"><li><a href="/category.html" class="!text-white/65 transition hover:!text-white">Women</a></li><li><a href="/category.html" class="!text-white/65 transition hover:!text-white">Men</a></li><li><a href="/category.html" class="!text-white/65 transition hover:!text-white">Home &amp; living</a></li><li><a href="/sale.html" class="!text-white/65 transition hover:!text-white">Sale</a></li></ul>
+      </div>
+
+      <div x-data="{ open: false }" class="border-t border-white/10 lg:border-0">
+        <button type="button" @click="open = !open" :aria-expanded="open" class="flex w-full items-center justify-between py-4 text-left lg:pointer-events-none lg:mb-3.5 lg:py-0">
+          <span class="text-sm font-bold">Help</span>
+          <i class="ti ti-chevron-down text-[16px] text-white/50 transition-transform duration-200 lg:hidden" :class="open && 'rotate-180'" aria-hidden="true"></i>
+        </button>
+        <ul class="grid gap-2.5 overflow-hidden text-[13px] transition-all duration-300 ease-soft lg:!mb-0 lg:!max-h-none lg:!opacity-100" :class="open ? 'mb-4 max-h-64 opacity-100' : 'max-h-0 opacity-0'"><li><a href="#" class="!text-white/65 transition hover:!text-white">Help centre</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Contact us</a></li><li><a href="#" class="!text-white/65 transition hover:!text-white">Size guide</a></li><li><a href="/personalise.html" class="!text-white/65 transition hover:!text-white">Personalise a gift</a></li></ul>
+      </div>
     </div>
 
     <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-6">

@@ -139,7 +139,7 @@ export const mega = {
 // Banner slides: band = header/hero background, card = slide gradient
 export const heroSlides = [
   {
-    band: '#E8BE1E', bandInk: '#0B1F3A', pal: ['#E0063A', '#FFFFFF', '#0B1F3A', '#FFF1C7'],
+    band: '#F1DB8C', bandInk: '#0B1F3A', pal: ['#E0063A', '#FFFFFF', '#0B1F3A', '#FFF1C7'],
     card: 'linear-gradient(100deg,#F5C518 0%,#F6DC7A 34%,#F3E38E 62%,#E6DE5B 100%)',
     scrim: 'linear-gradient(165deg,rgba(245,197,24,.94) 0%,rgba(245,197,24,.84) 48%,rgba(245,197,24,.5) 100%)', // phone: wash over the photo behind the text
     txt: 'text-ink', sub: 'text-ink-muted', hl: 'bg-ink text-sunny', cta: 'btn-dark',
