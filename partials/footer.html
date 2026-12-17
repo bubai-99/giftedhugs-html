@@ -69,7 +69,7 @@
         <ul class="grid gap-2.5 overflow-hidden text-[13px] transition-all duration-300 ease-soft lg:!mb-0 lg:!max-h-none lg:!opacity-100" :class="open ? 'mb-4 max-h-64 opacity-100' : 'max-h-0 opacity-0'"><li><a href="/category.html" class="!text-white/65 transition hover:!text-white">Women</a></li><li><a href="/category.html" class="!text-white/65 transition hover:!text-white">Men</a></li><li><a href="/category.html" class="!text-white/65 transition hover:!text-white">Home &amp; living</a></li><li><a href="/sale.html" class="!text-white/65 transition hover:!text-white">Sale</a></li></ul>
       </div>
 
-      <div x-data="{ open: false }" class="border-t border-white/10 lg:border-0">
+      <div x-data="{ open: false }" class="border-y border-white/10 lg:border-0">
         <button type="button" @click="open = !open" :aria-expanded="open" class="flex w-full items-center justify-between py-4 text-left lg:pointer-events-none lg:mb-3.5 lg:py-0">
           <span class="text-sm font-bold">Help</span>
           <i class="ti ti-chevron-down text-[16px] text-white/50 transition-transform duration-200 lg:hidden" :class="open && 'rotate-180'" aria-hidden="true"></i>
@@ -78,9 +78,9 @@
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-6">
+    <div class="flex flex-wrap items-center justify-center gap-4 py-6 lg:justify-between lg:border-t lg:border-white/10">
       <span class="text-xs font-semibold uppercase tracking-[.18em] text-white/50">We accept</span>
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap justify-center gap-2 lg:justify-start">
         <span class="grid h-8 w-12 place-items-center rounded-md shadow-sm" style="background:#FFFFFF" title="Visa"><svg viewBox="0 7.6 24 8.8" class="h-3.5 w-auto" role="img" aria-label="Visa"><path fill="#1A1F71" d="M9.112 8.262L5.97 15.758H3.92L2.374 9.775c-.094-.368-.175-.503-.461-.658C1.447 8.864.677 8.627 0 8.479l.046-.217h3.3a.904.904 0 01.894.764l.817 4.338 2.018-5.102zm8.033 5.049c.008-1.979-2.736-2.088-2.717-2.972.006-.269.262-.555.822-.628a3.66 3.66 0 011.913.336l.34-1.59a5.207 5.207 0 00-1.814-.333c-1.917 0-3.266 1.02-3.278 2.479-.012 1.079.963 1.68 1.698 2.04.756.367 1.01.603 1.006.931-.005.504-.602.725-1.16.734-.975.015-1.54-.263-1.992-.473l-.351 1.642c.453.208 1.289.39 2.156.398 2.037 0 3.37-1.006 3.377-2.564m5.061 2.447H24l-1.565-7.496h-1.656a.883.883 0 00-.826.55l-2.909 6.946h2.036l.405-1.12h2.488zm-2.163-2.656l1.02-2.815.588 2.815zm-8.16-4.84l-1.603 7.496H8.34l1.605-7.496z"/></svg></span>
         <span class="grid h-8 w-12 place-items-center rounded-md bg-white shadow-sm" title="Mastercard"><svg viewBox="0 0 38 24" class="h-5 w-auto" role="img" aria-label="Mastercard"><circle cx="13" cy="12" r="9" fill="#EB001B"/><circle cx="25" cy="12" r="9" fill="#F79E1B"/><path d="M19 5.3a9 9 0 0 1 0 13.4a9 9 0 0 1 0-13.4z" fill="#FF5F00"/></svg></span>
         <span class="grid h-8 w-12 place-items-center rounded-md shadow-sm" style="background:#FFFFFF" title="PayPal"><svg viewBox="0 0 24 24" class="h-5 w-auto" role="img" aria-label="PayPal"><path fill="#003087" d="M7.016 19.198h-4.2a.562.562 0 0 1-.555-.65L5.093.584A.692.692 0 0 1 5.776 0h7.222c3.417 0 5.904 2.488 5.846 5.5-.006.25-.027.5-.066.747A6.794 6.794 0 0 1 12.071 12H8.743a.69.69 0 0 0-.682.583l-.325 2.056-.013.083-.692 4.39-.015.087zM19.79 6.142c-.01.087-.01.175-.023.261a7.76 7.76 0 0 1-7.695 6.598H9.007l-.283 1.795-.013.083-.692 4.39-.134.843-.014.088H6.86l-.497 3.15a.562.562 0 0 0 .555.65h3.612c.34 0 .63-.249.683-.585l.952-6.031a.692.692 0 0 1 .683-.584h2.126a6.793 6.793 0 0 0 6.707-5.752c.306-1.95-.466-3.744-1.89-4.906z"/></svg></span>
@@ -88,9 +88,9 @@
         <span class="grid h-8 w-12 place-items-center rounded-md shadow-sm" style="background:#FFB3C7" title="Klarna"><svg viewBox="0 0 24 24" class="h-5 w-auto" role="img" aria-label="Klarna"><path fill="#0A0B09" d="M4.592 2v20H0V2h4.592zm11.46 0c0 4.194-1.583 8.105-4.415 11.068l-.278.283L17.702 22h-5.668l-6.893-9.4 1.779-1.332c2.858-2.14 4.535-5.378 4.637-8.924L11.562 2h4.49zM21.5 17a2.5 2.5 0 110 5 2.5 2.5 0 010-5z"/></svg></span>
       </div>
     </div>
-    <div class="flex flex-wrap justify-between gap-3 border-t border-white/10 py-5 text-xs text-white/50">
+    <div class="flex flex-wrap justify-center gap-3 border-t border-white/10 py-5 text-center text-xs text-white/50 lg:justify-between lg:text-left">
       <span>© 2026 GiftedHugs Ltd. All rights reserved.</span>
-      <div class="flex flex-wrap gap-5"><a href="#" class="!text-white/50 hover:!text-white">Privacy</a><a href="#" class="!text-white/50 hover:!text-white">Terms</a><a href="#" class="!text-white/50 hover:!text-white">Cookies</a><a href="#" class="!text-white/50 hover:!text-white">Accessibility</a></div>
+      <div class="flex flex-wrap justify-center gap-5 lg:justify-start"><a href="#" class="!text-white/50 hover:!text-white">Privacy</a><a href="#" class="!text-white/50 hover:!text-white">Terms</a><a href="#" class="!text-white/50 hover:!text-white">Cookies</a><a href="#" class="!text-white/50 hover:!text-white">Accessibility</a></div>
     </div>
   </div>
 </footer>
